@@ -1,0 +1,234 @@
+{
+  "country": "SG",
+  "name": "Singapore",
+  "aliases": ["Singapore", "SG"],
+  "last_verified": "2026-12-28",
+  "notes": "Singapore has one number to remember: 1799, the 24/7 ScamShield helpline, which checks whether something is a scam and can connect you straight to seven banks to freeze an account. Police reports are filed online; 1800 255 0000 is the police hotline and 999 is for emergencies. The banks' Money Lock keeps savings out of reach of any digital transfer, the Singpass helpdesk has a 24/7 scam line, and the PDPC takes complaints once you have raised the matter with the organisation.",
+  "actions": [
+    {
+      "id": "sg-verify-notice",
+      "title": "Check the notice is real before you do anything it asks",
+      "kind": "verify_notice",
+      "when": "today",
+      "priority": 3,
+      "triggers": ["*"],
+      "why": "Breach notices are copied by scammers within days, and a '+65' number or a familiar sender name proves nothing. A genuine notice tells you what happened; it does not ask for a Singpass login through a link, an OTP, or your card or bank details.",
+      "steps": [
+        "Do not call numbers or click links in the message. Reach the organisation through its own app or website.",
+        "Government officers and bank staff never ask you to transfer money, share bank log-in details or give an OTP over a call. Government SMSes come from the gov.sg sender ID.",
+        "Not sure? Call 1799, the ScamShield helpline, any time, or check the message in the ScamShield app.",
+        "Report scam calls and messages in the ScamShield app so they are blocked for everyone."
+      ],
+      "channel": { "name": "ScamShield helpline", "phone": "1799 (from overseas +65 6869 1799)", "url": "https://www.scamshield.gov.sg", "cost": "24/7" },
+      "sources": [
+        "https://scamshield.gov.sg/scamshield-helpline",
+        "https://www.police.gov.sg/media-hub/news/2024/09/20240927_launch_of_scamshield_suite_at_national_crime_prevention_council_gala_dinner_2024"
+      ]
+    },
+    {
+      "id": "sg-cards-and-accounts",
+      "title": "Cards: block and reissue. Account details: tell the bank, use the kill switch if money is moving",
+      "when": "today",
+      "priority": 1,
+      "triggers": ["payment_card_partial", "payment_card_full", "bank_account", "financial_transactions", "kyc_documents", "account_number"],
+      "why": "A card number is used online within hours; a new card is the only fix. Account numbers make a 'bank security team' call convincing. Every major bank now has a kill switch that freezes your own account at once, and Money Lock keeps savings beyond the reach of any digital transfer, even by someone holding your login.",
+      "steps": [
+        "Card details exposed: block the card in the bank's app and ask for a replacement. Check the last 90 days of transactions.",
+        "Account details exposed: tell your bank, ask for extra verification on phone requests, and turn on notifications for every transaction.",
+        "If you see transfers you didn't make, use the bank's kill switch in the app or call the bank; 1799 can connect you to DBS/POSB, UOB, OCBC, Citibank, Maybank, Standard Chartered or HSBC.",
+        "Move the savings you don't need day to day into Money Lock (DBS digiVault, OCBC Money Lock, UOB LockAway and the other banks' versions); they can only be released at a branch or ATM in person."
+      ],
+      "channel": { "name": "ScamShield helpline (bank connection)", "phone": "1799", "url": "https://www.moneysense.gov.sg/scams/moneylock/" },
+      "script": "My name is [name]. My details were exposed in the [organisation] data breach reported on [date]. Please note my account as at risk, apply extra verification to phone requests, and turn on alerts for every transaction. [If cards:] Please block and reissue my card.",
+      "sources": [
+        "https://www.scamshield.gov.sg/check-for-scams/scamshield-helpline/",
+        "https://www.moneysense.gov.sg/i-suspect-i-ve-been-scammed-what-should-i-do/",
+        "https://www.moneysense.gov.sg/scams/moneylock/"
+      ]
+    },
+    {
+      "id": "sg-singpass-nric",
+      "title": "NRIC or Singpass may be affected: secure Singpass and check what's been done in your name",
+      "when": "today",
+      "priority": 1,
+      "triggers": ["national_id", "passport", "passport_partial", "kyc_documents", "password_hashed", "password_plaintext", "tax_id", "drivers_license"],
+      "why": "Your NRIC number plus a reused password is the way into Singpass, and Singpass is the way into your CPF, tax, HDB and bank records. The Singpass helpdesk has a 24/7 scam line and can check and reset your account.",
+      "steps": [
+        "Change your Singpass password, make sure two-factor login uses the Singpass app (not SMS), and review your login history in the app for logins you didn't make.",
+        "Any sign of misuse: call the Singpass helpdesk on +65 6335 3533 and press 9 for scam support, available 24/7.",
+        "Check your CPF and IRAS accounts for changes you didn't make (contact details, bank account for refunds, nominations).",
+        "An NRIC number alone cannot be 'changed'; the protection is that nobody can use it without your Singpass or a face-to-face check. Keep the breach notice in case you ever need to show a number was misused."
+      ],
+      "channel": { "name": "Singpass helpdesk", "phone": "+65 6335 3533 (press 9 for 24/7 scam support)", "url": "https://www.singpass.gov.sg" },
+      "sources": ["https://ask.gov.sg/scamshield/questions/cmei5xyyc005wvf4enfgp61bn"]
+    },
+    {
+      "id": "sg-credit-report",
+      "title": "Check your credit report for loans or cards taken in your name",
+      "when": "this_week",
+      "priority": 2,
+      "triggers": ["national_id", "kyc_documents", "date_of_birth", "passport"],
+      "why": "An NRIC copy with your date of birth is what fraudsters use to apply for credit. Credit Bureau Singapore holds the record of applications and facilities in your name; an application you never made shows there.",
+      "steps": [
+        "Request your credit report from Credit Bureau Singapore (creditbureau.com.sg); there is a small fee unless you have just been declined for credit.",
+        "Query any enquiry or facility you don't recognise with the lender in writing, and attach your police report.",
+        "Check again in three months."
+      ],
+      "channel": { "name": "Credit Bureau Singapore", "url": "https://www.creditbureau.com.sg" },
+      "sources": []
+    },
+    {
+      "id": "sg-sim-swap",
+      "title": "Protect your mobile number from a SIM swap",
+      "when": "today",
+      "priority": 2,
+      "triggers": ["phone", "national_id", "date_of_birth", "customer_number"],
+      "why": "With your number and NRIC details a fraudster can ask the telco for a replacement SIM and receive your bank's SMS codes. Ask the telco to lock that down, and move to app-based authentication where you can.",
+      "steps": [
+        "Ask Singtel, StarHub, M1, Simba or your provider to require in-person ID for SIM replacement and number porting, and to add a PIN to your account.",
+        "Switch bank and Singpass two-factor codes to the app rather than SMS.",
+        "If your phone loses network for no reason, call the telco from another phone and tell your bank straight away."
+      ],
+      "sources": []
+    },
+    {
+      "id": "sg-passwords",
+      "title": "Change that password everywhere you reused it",
+      "when": "today",
+      "priority": 1,
+      "triggers": ["password_hashed", "password_plaintext", "security_qna", "internal_credentials"],
+      "why": "A leaked email-and-password pair is tried against every major site within hours.",
+      "steps": [
+        "Change it on the breached account, then everywhere you used the same or a similar password. Email and Singpass first, then banking, then shopping.",
+        "Use a different password per account; a password manager does the remembering.",
+        "Turn on two-step verification, preferably an authenticator app rather than SMS."
+      ],
+      "sources": []
+    },
+    {
+      "id": "sg-email-lockdown",
+      "title": "Lock down the email account itself",
+      "when": "today",
+      "priority": 2,
+      "triggers": ["email", "password_hashed", "password_plaintext"],
+      "why": "Your email resets every other password. If it goes, everything else follows.",
+      "steps": [
+        "Turn on two-step verification for the email account.",
+        "Check recovery phone and email are yours; look for forwarding rules or filters you did not create.",
+        "Sign out all other sessions."
+      ],
+      "sources": []
+    },
+    {
+      "id": "sg-health-insurance",
+      "title": "Health or insurance data: ask the organisation exactly what, then the PDPC if needed",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": ["health_records", "insurance_details"],
+      "why": "Health and policy details can't be reset, and a caller who quotes them sounds real. The protection is knowing what is out and holding the organisation to account.",
+      "steps": [
+        "Write to the organisation's data protection officer asking which categories of your data were involved and whether the PDPC was notified.",
+        "Treat calls about claims, MediSave, insurance payouts or appointments that quote your details with suspicion; call back on the published number.",
+        "If the answer is inadequate, complain to the PDPC."
+      ],
+      "channel": { "name": "Personal Data Protection Commission", "url": "https://www.pdpc.gov.sg/complaint" },
+      "sources": ["https://www.pdpc.gov.sg/complaint"]
+    },
+    {
+      "id": "sg-not-disclosed",
+      "title": "Nothing disclosed yet: protect the account and watch the official channel",
+      "when": "today",
+      "priority": 2,
+      "triggers": ["not_disclosed"],
+      "why": "Until the organisation says what was taken, assume your contact details are out, because that is what the phishing wave uses.",
+      "steps": [
+        "Change the password on your account with the organisation and turn on two-step verification if offered.",
+        "Only trust updates on the organisation's official website or verified accounts listed on this page.",
+        "Expect calls and messages that mention the incident by name. That alone does not make them genuine."
+      ],
+      "sources": []
+    },
+    {
+      "id": "sg-report",
+      "title": "If money is taken or your identity is used, report it the same day",
+      "when": "ongoing",
+      "priority": 4,
+      "triggers": ["*"],
+      "why": "Freezes and recalls work in the first hours, and the police report number is what the bank, the bureau and the insurer will ask for.",
+      "steps": [
+        "Money gone: call your bank, or 1799 to be connected to it, and freeze the account.",
+        "File a police report online at eservices1.police.gov.sg (or at any Neighbourhood Police Centre). For information on a scam, use the police hotline 1800 255 0000 or i-Witness.",
+        "If you shared a Singpass password or OTP, call the Singpass helpdesk's 24/7 scam line.",
+        "Keep every reference number with the breach notice."
+      ],
+      "channel": { "name": "Singapore Police Force", "phone": "1800 255 0000 (999 in an emergency)", "url": "https://eservices1.police.gov.sg/phub/eservices/landingpage/police-report" },
+      "sources": [
+        "https://www.scamshield.gov.sg/check-for-scams/scamshield-helpline/",
+        "https://www.moneysense.gov.sg/i-suspect-i-ve-been-scammed-what-should-i-do/"
+      ]
+    },
+    {
+      "id": "sg-pdpc-complaint",
+      "title": "If the organisation goes quiet, complain to the PDPC",
+      "when": "ongoing",
+      "priority": 5,
+      "triggers": ["*"],
+      "why": "Under the PDPA an organisation must notify the PDPC of a breach likely to cause significant harm and tell the people affected. The PDPC takes complaints from individuals after you have raised the matter with the organisation and given it time to respond.",
+      "steps": [
+        "Write to the organisation's data protection officer asking what happened to your data and what they are doing about it. Keep the reply, or note the silence.",
+        "If the organisation has not responded within about three weeks or the answer is inadequate, complain at pdpc.gov.sg/complaint with your correspondence attached."
+      ],
+      "channel": { "name": "Personal Data Protection Commission", "url": "https://www.pdpc.gov.sg/complaint" },
+      "sources": ["https://www.pdpc.gov.sg/complaint"]
+    },
+    {
+      "id": "sg-watch-90-days",
+      "title": "Watch for the second wave for 90 days",
+      "when": "ongoing",
+      "priority": 6,
+      "triggers": ["*"],
+      "why": "Leaked data is sold and resold. Scams peak in the first weeks and come back around pay days and holidays.",
+      "steps": [
+        "Read every transaction alert and query anything you don't recognise the same day.",
+        "Keep the breach notice, reference numbers and the dates you called people.",
+        "Warn older relatives on the same accounts or numbers; the 'government official' calls will reach them too."
+      ],
+      "sources": []
+    }
+  ],
+  "scam_watch": {
+    "*": [
+      "A message naming the breach and asking you to 'secure your account' through a link, or to call a new number.",
+      "A call from a 'government official', 'bank officer' or 'police' saying your account or identity was used in a crime and you must transfer money or hand over your card. No agency does this."
+    ],
+    "phone": [
+      "Your phone losing network for no reason.",
+      "WhatsApp or Telegram messages from 'a friend with a new number' asking for money."
+    ],
+    "bank_account": [
+      "Small unexplained transfers, or a 'bank security' call about them.",
+      "Messages pushing you to install an app or 'update' your banking app from a link."
+    ],
+    "national_id": [
+      "Loans, phone lines or accounts in your name.",
+      "Fake Singpass, CPF or IRAS messages with a login link."
+    ],
+    "postal_address": [
+      "Parcel texts asking for a small fee by card."
+    ],
+    "email": [
+      "Password reset emails you didn't request.",
+      "Emails using the organisation's branding from a different domain."
+    ],
+    "insurance_details": [
+      "Calls about a claim or a payout that quote real details and then ask for bank or card details."
+    ]
+  },
+  "report_to": [
+    { "name": "ScamShield helpline", "use_for": "Checking whether something is a scam; being connected to your bank to freeze an account", "phone": "1799", "url": "https://www.scamshield.gov.sg", "notes": "24/7. From overseas +65 6869 1799. It cannot file a police report for you." },
+    { "name": "Singapore Police Force", "use_for": "Police reports (online) and information on scams", "phone": "1800 255 0000", "url": "https://eservices1.police.gov.sg/phub/eservices/landingpage/police-report", "notes": "999 in an emergency." },
+    { "name": "Singpass helpdesk", "use_for": "Singpass misuse", "phone": "+65 6335 3533", "notes": "Press 9 for 24/7 scam support." },
+    { "name": "Personal Data Protection Commission", "use_for": "Complaints about how an organisation handled your data", "url": "https://www.pdpc.gov.sg/complaint" },
+    { "name": "Your bank's hotline", "use_for": "Unauthorised transactions, kill switch, card reissue, Money Lock", "notes": "Use the number on the back of your card or in the official app." }
+  ]
+}

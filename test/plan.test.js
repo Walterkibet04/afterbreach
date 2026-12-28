@@ -353,3 +353,32 @@ test("unknown language code falls back to English", () => {
   assert.equal(plan.lang, "en");
   assert.equal(plan.sections[0].label, "Today");
 });
+
+test("Maybank + SG: undisclosed exposure -> baseline with ScamShield in the report list; Kill Switch step only once money data is involved", () => {
+  const plan = buildPlan(byId("2026-12-maybank-singapore"), packs, "SG");
+  const ids = actionIds(plan);
+  assert.equal(plan.country.fallback, false);
+  assert.ok(ids.includes("sg-not-disclosed"));
+  assert.ok(!ids.includes("sg-cards-and-accounts"));
+  assert.ok(plan.report_to.some((r) => /ScamShield/.test(r.name)));
+});
+
+test("Indian banks wave + IN: baseline plus 1930 reporting; eCitizen + IN person gets Aadhaar lock and credit reports", () => {
+  const wave = buildPlan(byId("2026-12-india-banks-wave"), packs, "IN");
+  assert.ok(actionIds(wave).includes("in-report"));
+  assert.ok(wave.report_to.some((r) => /1930/.test(r.name)));
+  const id = buildPlan(byId("2026-11-ecitizen-kenya"), packs, "IN");
+  const ids = actionIds(id);
+  assert.ok(ids.includes("in-aadhaar-pan"));
+  assert.ok(ids.includes("in-credit-reports"));
+  assert.ok(ids.includes("in-sim-swap"));
+});
+
+test("Bangladesh wave + BD: baseline, MFS hotlines and the *16001# step only when identity or phone data leaked", () => {
+  const wave = buildPlan(byId("2026-12-bangladesh-banks-wave"), packs, "BD");
+  assert.equal(wave.country.fallback, false);
+  assert.ok(!actionIds(wave).includes("bd-sim-check"));
+  assert.ok(wave.report_to.some((r) => /16236/.test(r.phone || "")));
+  const id = buildPlan(byId("2026-11-ecitizen-kenya"), packs, "BD");
+  assert.ok(actionIds(id).includes("bd-sim-check"));
+});

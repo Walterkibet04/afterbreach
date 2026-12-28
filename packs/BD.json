@@ -1,0 +1,290 @@
+{
+  "country": "BD",
+  "name": "Bangladesh",
+  "aliases": [
+    "Bangladesh",
+    "BD"
+  ],
+  "last_verified": "2026-12-28",
+  "notes": "In Bangladesh the money moves through mobile financial services, so the bKash (16247) and Nagad (16167) hotlines and your bank's own hotline come first. Bangladesh Bank's Customer Interest Protection Centre takes complaints on 16236 once the bank has failed to resolve one. *16001# shows every SIM registered against your NID, which is the check for identity misuse. 999 is the national emergency number; for cybercrime the police's CID Cyber Police Centre and your local police station take the complaint.",
+  "actions": [
+    {
+      "id": "bd-verify-notice",
+      "title": "Check the notice is real before you do anything it asks",
+      "kind": "verify_notice",
+      "when": "today",
+      "priority": 3,
+      "triggers": [
+        "*"
+      ],
+      "why": "Breach notices are copied by fraudsters within days. bKash calls only from 16247, banks and MFS providers never ask for your PIN or an OTP, and nobody legitimate asks you to move money to 'keep it safe'.",
+      "steps": [
+        "Do not call numbers or click links in the message. Reach the organisation through its own app or website.",
+        "bKash says its calls come from 16247 only; Nagad's from 16167. A call from a personal number claiming to be the 'head office' is a fraud.",
+        "No one from a bank, bKash, Nagad or the government asks for your PIN, OTP or verification code. Hang up and call the official hotline yourself.",
+        "Keep the suspicious message as evidence for the police report."
+      ],
+      "channel": {
+        "name": "bKash and Nagad helplines",
+        "phone": "bKash 16247 · Nagad 16167"
+      },
+      "sources": [
+        "https://www.bkash.com/en/customer-service/avoid-fraud",
+        "https://epfs.thedailystar.net/TDS/2025/12/24/Bangladesh/MAI/5_16/98e5061d8571688b_16.pdf"
+      ]
+    },
+    {
+      "id": "bd-mfs-and-bank",
+      "title": "Change your MFS PIN, check your accounts, and report anything you didn't do",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "phone",
+        "bank_account",
+        "financial_transactions",
+        "account_number",
+        "payment_card_partial",
+        "payment_card_full",
+        "kyc_documents",
+        "national_id",
+        "date_of_birth"
+      ],
+      "why": "Your phone number is your bKash or Nagad account, and your NID and date of birth are what fraudsters use to reset it or open a new one. Bangladesh Bank has told banks and MFS providers to compensate customers whose money is lost through the provider's failures, but only a prompt complaint starts that clock.",
+      "steps": [
+        "Change your bKash and Nagad PIN now if it is your date of birth, part of your NID or an easy pattern. Never share it or an OTP with anyone, including someone claiming to be from the provider.",
+        "Check your bank, bKash and Nagad statements for transactions you don't recognise. Report any immediately to the provider's hotline (bKash 16247, Nagad 16167, your bank's number on the back of your card) and follow up in writing; keep the complaint number.",
+        "Card details exposed: block the card in the app or by phone and ask for a replacement.",
+        "Turn on transaction SMS or app notifications for every account."
+      ],
+      "channel": {
+        "name": "bKash / Nagad / your bank",
+        "phone": "bKash 16247 · Nagad 16167 · your bank's hotline"
+      },
+      "script": "My name is [name]. My details were exposed in the [organisation] data breach reported on [date]. Please flag my account, apply extra verification to any request by phone, and give me a complaint number for this call.",
+      "sources": [
+        "https://www.bkash.com/en/customer-service/avoid-fraud",
+        "https://www.jagonews24.com/en/biz-econ/news/99949"
+      ]
+    },
+    {
+      "id": "bd-sim-check",
+      "title": "Dial *16001# to see every SIM registered on your NID, and cancel the ones that aren't yours",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "national_id",
+        "phone",
+        "kyc_documents",
+        "date_of_birth"
+      ],
+      "why": "SIMs registered on other people's NIDs are the raw material of fraud in Bangladesh: they receive the OTPs and run the mobile-money accounts. BTRC lets you check how many SIMs are registered against your NID from your own phone, free.",
+      "steps": [
+        "Dial *16001# from your phone and enter the last four digits of your NID. The reply lists the numbers registered against your NID.",
+        "Any number you don't recognise and no family member owns: go to that operator's customer care centre with your NID and have it deregistered. Dial *16001# again afterwards to confirm.",
+        "Ask your operator to require your presence with the original NID for any SIM replacement.",
+        "If your phone loses network for no reason, treat it as a SIM swap in progress: call the operator from another phone, then your bank and MFS provider."
+      ],
+      "channel": {
+        "name": "BTRC SIM registration check",
+        "ussd": "*16001#",
+        "cost": "Free"
+      },
+      "sources": [
+        "https://www.bd.airtel.com/en/about-us/media-center/btrc-instructions-for-more-than-15-sims",
+        "https://www.tbsnews.net/node/1259591",
+        "https://en.prothomalo.com/lifestyle/hlzempsj86"
+      ]
+    },
+    {
+      "id": "bd-passwords",
+      "title": "Change that password everywhere you reused it",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "password_hashed",
+        "password_plaintext",
+        "security_qna",
+        "internal_credentials"
+      ],
+      "why": "A leaked email-and-password pair is tried against every major site within hours.",
+      "steps": [
+        "Change it on the breached account, then everywhere you used the same or a similar password. Email first, then banking and MFS apps, then shopping.",
+        "Use a different password per account; a password manager does the remembering.",
+        "Turn on two-step verification, preferably an authenticator app rather than SMS."
+      ],
+      "sources": []
+    },
+    {
+      "id": "bd-email-lockdown",
+      "title": "Lock down the email account itself",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "email",
+        "password_hashed",
+        "password_plaintext"
+      ],
+      "why": "Your email resets every other password. If it goes, everything else follows.",
+      "steps": [
+        "Turn on two-step verification for the email account.",
+        "Check recovery phone and email are yours; look for forwarding rules or filters you did not create.",
+        "Sign out all other sessions."
+      ],
+      "sources": []
+    },
+    {
+      "id": "bd-identity-documents",
+      "title": "NID or passport copy exposed: watch for accounts in your name and keep the evidence",
+      "when": "this_week",
+      "priority": 2,
+      "triggers": [
+        "national_id",
+        "passport",
+        "passport_partial",
+        "kyc_documents",
+        "drivers_license"
+      ],
+      "why": "A copy of your NID is enough to open a mobile-money account, register SIMs or take a small loan in your name. Bangladesh has no credit bureau you can check yourself, so the protection is the SIM check above, your own statements, and a police complaint the moment something appears.",
+      "steps": [
+        "Do the *16001# check now and again in a month.",
+        "If an account, loan or SIM in your name appears, file a general diary (GD) or complaint at your local police station with the breach notice attached, and send a copy to the provider.",
+        "Never send a photo of your NID over messaging apps; if a service needs it, give it in person or through its own app."
+      ],
+      "sources": [
+        "https://bdnews24.com/bangladesh/eb60dd140c24"
+      ]
+    },
+    {
+      "id": "bd-health-insurance",
+      "title": "Health or insurance data: ask exactly what leaked, and expect callers who know your history",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": [
+        "health_records",
+        "insurance_details"
+      ],
+      "why": "A caller who quotes your diagnosis or policy sounds real. Health data can't be reset; the protection is knowing what is out and treating every unsolicited call about treatment, refunds or claims as suspect.",
+      "steps": [
+        "Write to the hospital or insurer asking which categories of your data were involved.",
+        "Treat calls about a refund, test result or claim that quote your details with suspicion; call the organisation back on its published number.",
+        "Escalate complaints about an insurer to the Insurance Development and Regulatory Authority (IDRA)."
+      ],
+      "sources": []
+    },
+    {
+      "id": "bd-not-disclosed",
+      "title": "Nothing disclosed yet: protect the account and watch the official channel",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "not_disclosed"
+      ],
+      "why": "Until the organisation says what was taken, assume your contact details are out, because that is what the phishing wave uses.",
+      "steps": [
+        "Change the password on your account with the organisation and turn on two-step verification if offered.",
+        "Only trust updates on the organisation's official website or verified accounts listed on this page.",
+        "Expect calls and messages that mention the incident by name. That alone does not make them genuine."
+      ],
+      "sources": []
+    },
+    {
+      "id": "bd-report",
+      "title": "If money is taken or your identity is used, report it the same day",
+      "when": "ongoing",
+      "priority": 4,
+      "triggers": [
+        "*"
+      ],
+      "why": "Transfers can be frozen inside the banking system in the first hours, and a complaint number is what the provider and Bangladesh Bank will ask for. The regulator steps in only after the provider has had its chance.",
+      "steps": [
+        "Money gone: call the provider's hotline first (bKash 16247, Nagad 16167, your bank), ask them to freeze the receiving account, and get a complaint number.",
+        "File a complaint at your local police station, or with the CID Cyber Police Centre for online fraud. In an emergency call 999.",
+        "If the provider has not resolved your complaint, take it to Bangladesh Bank's Customer Interest Protection Centre: hotline 16236 in office hours, with a copy of your complaint to the provider and its reply attached.",
+        "Keep every reference number with the breach notice."
+      ],
+      "channel": {
+        "name": "Bangladesh Bank Customer Interest Protection Centre",
+        "phone": "16236 (office hours)",
+        "url": "https://www.bb.org.bd/en/index.php/services/cipc_procedure"
+      },
+      "sources": [
+        "https://www.bb.org.bd/en/index.php/services/cipc_procedure",
+        "https://www.dhakatribune.com/bangladesh/428151/money-missing-from-your-bank-account-here-s-what",
+        "https://unb.com.bd/category/Business/display-bb-hotline-number16236in-a-visible-place-for-banking-related-complaints/115030"
+      ]
+    },
+    {
+      "id": "bd-watch-90-days",
+      "title": "Watch for the second wave for 90 days",
+      "when": "ongoing",
+      "priority": 6,
+      "triggers": [
+        "*"
+      ],
+      "why": "Leaked data is sold and resold. Scams peak in the first weeks and come back around salary days and Eid.",
+      "steps": [
+        "Read every transaction alert and query anything you don't recognise the same day.",
+        "Keep the breach notice, complaint numbers and the dates you called people.",
+        "Warn relatives who use the same accounts or numbers, especially older ones; the calls will reach them too."
+      ],
+      "sources": []
+    }
+  ],
+  "scam_watch": {
+    "*": [
+      "A message naming the breach and asking you to 'verify' your account through a link or by sharing a code.",
+      "A call from the 'bKash head office', 'bank fraud team' or 'police' from a personal number asking for your PIN, an OTP or a transfer to a 'safe' account."
+    ],
+    "phone": [
+      "Your phone losing network for no reason.",
+      "An OTP or a SIM-replacement message you didn't ask for."
+    ],
+    "bank_account": [
+      "Small unexplained transfers, or an NPSB/BEFTN transfer you didn't make.",
+      "A call saying money was sent to you 'by mistake' and must be returned."
+    ],
+    "national_id": [
+      "SIMs, mobile-money accounts or loans in your name.",
+      "Messages about an NID 'update' or 'correction' with a link."
+    ],
+    "email": [
+      "Password reset emails you didn't request.",
+      "Emails using the organisation's branding from a different domain."
+    ],
+    "insurance_details": [
+      "Calls about a claim or a payout that ask for a fee or your account details first."
+    ]
+  },
+  "report_to": [
+    {
+      "name": "bKash",
+      "use_for": "bKash fraud and PIN problems",
+      "phone": "16247",
+      "notes": "bKash calls customers from 16247 only."
+    },
+    {
+      "name": "Nagad",
+      "use_for": "Nagad fraud and account access",
+      "phone": "16167"
+    },
+    {
+      "name": "Bangladesh Bank Customer Interest Protection Centre",
+      "use_for": "Complaints a bank or MFS provider hasn't resolved",
+      "phone": "16236",
+      "url": "https://www.bb.org.bd/en/index.php/services/cipc_procedure",
+      "notes": "Office hours. Attach your complaint to the provider and its reply."
+    },
+    {
+      "name": "Bangladesh Police",
+      "use_for": "Fraud and identity misuse (local station or CID Cyber Police Centre)",
+      "phone": "999 (emergency)",
+      "url": "https://www.police.gov.bd"
+    },
+    {
+      "name": "BTRC",
+      "use_for": "SIMs registered on your NID; fraudulent calls and SMS",
+      "url": "https://www.btrc.gov.bd",
+      "notes": "Dial *16001# to see the SIMs registered on your NID."
+    }
+  ]
+}

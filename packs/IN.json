@@ -1,0 +1,339 @@
+{
+  "country": "IN",
+  "name": "India",
+  "aliases": [
+    "India",
+    "Bharat",
+    "IN"
+  ],
+  "last_verified": "2026-12-28",
+  "notes": "India's channels are national and free: 1930 is the cyber financial fraud helpline that can freeze a fraudulent transfer in the first hours, cybercrime.gov.in takes the written complaint, and Sanchar Saathi (sancharsaathi.gov.in) shows every mobile connection in your name and takes reports of fraud calls and texts (Chakshu). RBI's 2017 customer-protection circular gives you zero liability for an unauthorised electronic transaction caused by the bank and limited liability for a third-party breach if you report within three working days, with a shadow credit within ten working days. Aadhaar biometrics can be locked; each of the four credit bureaus owes you one free full report a year.",
+  "actions": [
+    {
+      "id": "in-verify-notice",
+      "title": "Check the notice is real before you do anything it asks",
+      "kind": "verify_notice",
+      "when": "today",
+      "priority": 3,
+      "triggers": [
+        "*"
+      ],
+      "why": "Breach notices are copied by fraudsters within days, and the caller ID or sender ID can be spoofed to look like your bank, a courier or 'cyber police'. A genuine notice tells you what happened; it does not ask for an OTP, PIN, CVV or UPI PIN, and it does not need you to log in from a link or install an app.",
+      "steps": [
+        "Do not call numbers or click links in the message. Reach the organisation through its own app or website.",
+        "No bank, RBI, police or government officer asks for an OTP, PIN or CVV, asks you to 'verify' through a link, or puts you under 'digital arrest'. Hang up.",
+        "Report the fraudulent call, SMS or WhatsApp message on Chakshu at sancharsaathi.gov.in before any money is lost; it gets the number blocked.",
+        "If you already shared something or lost money, call 1930 at once (see the reporting step)."
+      ],
+      "channel": {
+        "name": "Chakshu (Sanchar Saathi, Department of Telecommunications)",
+        "url": "https://sancharsaathi.gov.in",
+        "cost": "Free"
+      },
+      "sources": [
+        "https://www.sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/FraudLoanApps.pdf",
+        "https://nehu.ac.in/public/uploads/Imporntant_information_for_reporting_incidence_of_cyber_crime.pdf"
+      ]
+    },
+    {
+      "id": "in-cards-and-accounts",
+      "title": "Cards: block and reissue. Account or UPI details: tell the bank, set alerts, know the three-day rule",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "payment_card_partial",
+        "payment_card_full",
+        "bank_account",
+        "financial_transactions",
+        "kyc_documents"
+      ],
+      "why": "A card number is used online within hours; a new card is the only fix. Account numbers and IFSC are used for fake mandates and to make a 'bank fraud desk' call convincing. RBI's rules give you zero liability when the bank is at fault and limited liability in a third-party breach only if you report within three working days of the bank's alert, so reporting fast is what protects your money.",
+      "steps": [
+        "Card details exposed: block the card in the bank's app and ask for a replacement. Check the last 90 days of transactions.",
+        "Account details exposed: tell your bank, ask for a fraud marker and extra verification on phone and branch requests, and check for e-mandates or auto-debits you didn't set up.",
+        "Turn on SMS and app alerts for every transaction, including UPI. Reply to the bank's alert immediately if a transaction isn't yours; the clock for your liability runs from that alert.",
+        "Lower your UPI and net-banking transfer limits for the next few weeks, and never approve a 'collect request' you didn't expect."
+      ],
+      "script": "My name is [name]. My details were exposed in the [organisation] data breach reported on [date]. Please place a fraud marker on my account, require extra verification on phone and branch requests, and turn on alerts for every transaction. [If cards:] Please block and reissue my card.",
+      "sources": [
+        "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11040"
+      ]
+    },
+    {
+      "id": "in-aadhaar-pan",
+      "title": "Aadhaar or PAN exposed: lock Aadhaar biometrics, use a VID, and watch your tax record",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "national_id",
+        "tax_id",
+        "kyc_documents",
+        "passport",
+        "drivers_license"
+      ],
+      "why": "An Aadhaar copy with your date of birth is what fraudsters use for SIMs, bank accounts and loans in your name; a PAN is used for fake GST registrations and loans. Locking biometrics stops fingerprint and iris authentication, a Virtual ID keeps your number out of forms, and your tax record shows income and credit someone else has booked against you.",
+      "steps": [
+        "Lock your Aadhaar biometrics in the mAadhaar app or at myaadhaar.uidai.gov.in (Lock/Unlock Biometrics). Unlock temporarily when you need them; it relocks on its own.",
+        "Generate a Virtual ID (VID) on myaadhaar.uidai.gov.in or by SMS to 1947 and give the VID instead of your Aadhaar number from now on. You can also lock the Aadhaar number itself and use the VID.",
+        "Check your Aadhaar authentication history on myaadhaar.uidai.gov.in for authentications you didn't do.",
+        "PAN exposed: check your AIS and Form 26AS at incometax.gov.in for income, TDS or GST entries you don't recognise, and dispute them there."
+      ],
+      "channel": {
+        "name": "UIDAI myAadhaar",
+        "url": "https://myaadhaar.uidai.gov.in",
+        "sms": "1947 (GVID <last 4 digits of Aadhaar>)",
+        "phone": "1947",
+        "cost": "Free"
+      },
+      "sources": [
+        "https://uidai.gov.in/ml/authentication"
+      ]
+    },
+    {
+      "id": "in-credit-reports",
+      "title": "Pull your free credit reports to catch loans taken in your name",
+      "when": "this_week",
+      "priority": 2,
+      "triggers": [
+        "national_id",
+        "tax_id",
+        "kyc_documents",
+        "date_of_birth",
+        "passport",
+        "drivers_license"
+      ],
+      "why": "PAN, Aadhaar and a date of birth are enough for an app loan in your name. RBI requires each credit information company to give you one free full credit report a year, and India has four: TransUnion CIBIL, Experian, Equifax and CRIF High Mark. A loan you never took shows up there before the collection calls start.",
+      "steps": [
+        "Request the free full credit report from each of the four bureaus (cibil.com, experian.in, equifax.co.in, crifhighmark.com). Avoid the paid 'score' upsells; the free report is what you need.",
+        "Go through every account and enquiry. Anything you don't recognise: raise a dispute with that bureau online and contact the lender in writing with your police complaint number.",
+        "Check again in three months; fraudulent loans often appear weeks after the data is sold."
+      ],
+      "channel": {
+        "name": "Credit information companies (RBI-registered)",
+        "url": "https://www.cibil.com",
+        "cost": "One free full report a year from each"
+      },
+      "sources": [
+        "https://rbi.org.in/scriptS/BS_ViewMasDirections.aspx?id=12926"
+      ]
+    },
+    {
+      "id": "in-sim-swap",
+      "title": "Check the SIMs in your name on Sanchar Saathi and protect your number",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "phone",
+        "national_id",
+        "date_of_birth",
+        "kyc_documents",
+        "postal_address"
+      ],
+      "why": "With your number and ID details a fraudster can get a duplicate SIM or a new connection in your name, then receive your bank OTPs. Sanchar Saathi's TAFCOP service lists every mobile connection issued on your identity and lets you report ones that aren't yours.",
+      "steps": [
+        "Log in at sancharsaathi.gov.in (Know Your Mobile Connections / TAFCOP) with your number and OTP. Report any connection you don't recognise as 'Not my number'.",
+        "Ask your operator (Jio, Airtel, Vi, BSNL) for a SIM-swap lock or extra verification, and never share the 20-digit SIM number or a 'SIM upgrade' OTP with a caller.",
+        "If your phone loses network for no reason, treat it as a SIM swap in progress: call the operator from another phone and tell your bank straight away.",
+        "Move bank and email two-step codes from SMS to an authenticator app where the service allows it."
+      ],
+      "channel": {
+        "name": "Sanchar Saathi (TAFCOP)",
+        "url": "https://sancharsaathi.gov.in",
+        "cost": "Free"
+      },
+      "sources": [
+        "https://nehu.ac.in/public/uploads/Imporntant_information_for_reporting_incidence_of_cyber_crime.pdf"
+      ]
+    },
+    {
+      "id": "in-passwords",
+      "title": "Change that password everywhere you reused it",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "password_hashed",
+        "password_plaintext",
+        "security_qna",
+        "internal_credentials"
+      ],
+      "why": "A leaked email-and-password pair is tried against every major site within hours.",
+      "steps": [
+        "Change it on the breached account, then everywhere you used the same or a similar password. Email first, then net banking and UPI apps, then shopping.",
+        "Use a different password per account; a password manager does the remembering.",
+        "Turn on two-step verification, preferably an authenticator app rather than SMS."
+      ],
+      "sources": []
+    },
+    {
+      "id": "in-email-lockdown",
+      "title": "Lock down the email account itself",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "email",
+        "password_hashed",
+        "password_plaintext"
+      ],
+      "why": "Your email resets every other password. If it goes, everything else follows.",
+      "steps": [
+        "Turn on two-step verification for the email account.",
+        "Check recovery phone and email are yours; look for forwarding rules or filters you did not create.",
+        "Sign out all other sessions."
+      ],
+      "sources": []
+    },
+    {
+      "id": "in-health-insurance",
+      "title": "Health or insurance data: ask exactly what leaked, and expect callers who know your history",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": [
+        "health_records",
+        "insurance_details"
+      ],
+      "why": "A caller who quotes your diagnosis or policy number is believable. Health data can't be reset, so the protection is knowing exactly what is out and treating every unsolicited call about claims, refunds or treatment as suspect.",
+      "steps": [
+        "Write to the organisation's grievance officer asking which categories of your data were involved.",
+        "Treat calls about a claim, a refund or a 'policy lapse' that quote your details with suspicion; call the insurer back on the number on your policy.",
+        "If the answer is inadequate, escalate: the Insurance Ombudsman for insurers, the hospital's grievance cell or the state health authority for providers."
+      ],
+      "sources": []
+    },
+    {
+      "id": "in-not-disclosed",
+      "title": "Nothing disclosed yet: protect the account and watch the official channel",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "not_disclosed"
+      ],
+      "why": "Until the organisation says what was taken, assume your contact details are out, because that is what the phishing wave uses.",
+      "steps": [
+        "Change the password on your account with the organisation and turn on two-step verification if offered.",
+        "Only trust updates on the organisation's official website or verified accounts listed on this page.",
+        "Expect calls and messages that mention the incident by name. That alone does not make them genuine."
+      ],
+      "sources": []
+    },
+    {
+      "id": "in-report",
+      "title": "If money is taken or your identity is used, call 1930 and file at cybercrime.gov.in the same day",
+      "when": "ongoing",
+      "priority": 4,
+      "triggers": [
+        "*"
+      ],
+      "why": "1930 runs the Citizen Financial Cyber Fraud Reporting and Management System: reported fast, a transfer can be frozen along the chain before it is withdrawn. The written complaint on cybercrime.gov.in gives you the acknowledgement number your bank, the bureaus and the Ombudsman will ask for.",
+      "steps": [
+        "Money gone: call 1930 immediately and tell your bank at the same time. Then complete the complaint at cybercrime.gov.in within 24 hours using the acknowledgement number you receive by SMS.",
+        "Identity misuse without money loss (a loan, SIM or account in your name): file at cybercrime.gov.in and keep the acknowledgement; send a copy to the lender or operator.",
+        "If the bank doesn't resolve an unauthorised transaction within 30 days, complain to the RBI Ombudsman at cms.rbi.org.in.",
+        "Keep every acknowledgement number and the breach notice together."
+      ],
+      "channel": {
+        "name": "National Cyber Crime Reporting Portal and 1930 helpline",
+        "phone": "1930",
+        "url": "https://cybercrime.gov.in",
+        "cost": "Free"
+      },
+      "sources": [
+        "https://www.mha.gov.in/MHA1/Par2017/pdfs/par2022-pdfs/RS06042022/3908.pdf",
+        "https://financialservices.gov.in/beta/page/csft"
+      ]
+    },
+    {
+      "id": "in-data-protection-complaint",
+      "title": "If the organisation goes quiet, use its grievance officer and the Data Protection Board",
+      "when": "ongoing",
+      "priority": 5,
+      "triggers": [
+        "*"
+      ],
+      "why": "Under the Digital Personal Data Protection Act every organisation must name a grievance officer, and complaints go to the Data Protection Board of India once that route is exhausted. Sector regulators (RBI for banks, IRDAI for insurers, TRAI and DoT for telecoms) also take complaints about their licensees.",
+      "steps": [
+        "Write to the organisation's grievance officer (named in its privacy policy) asking what happened to your data and what they are doing about it. Keep the reply, or note the silence.",
+        "Escalate to the Data Protection Board of India, or to the sector regulator: the RBI Ombudsman for a bank, IRDAI's Bima Bharosa for an insurer, TRAI for a telecom operator."
+      ],
+      "sources": []
+    },
+    {
+      "id": "in-watch-90-days",
+      "title": "Watch for the second wave for 90 days",
+      "when": "ongoing",
+      "priority": 6,
+      "triggers": [
+        "*"
+      ],
+      "why": "Leaked data is sold and resold. Scams peak in the first weeks and come back around salary days and festivals.",
+      "steps": [
+        "Read every transaction alert and query anything you don't recognise the same day.",
+        "Keep the breach notice, acknowledgement numbers and the dates you called people.",
+        "Warn parents and older relatives on the same accounts or numbers; the 'digital arrest' and KYC-update calls will reach them too."
+      ],
+      "sources": []
+    }
+  ],
+  "scam_watch": {
+    "*": [
+      "A message naming the breach and asking you to 'verify' or 'secure' your account through a link or an APK.",
+      "'Digital arrest' calls from fake police, CBI, customs or TRAI officers who keep you on a video call and demand money. No agency does this.",
+      "'KYC expired', 'electricity disconnection tonight' or 'courier parcel held' messages with a link or a number to call."
+    ],
+    "phone": [
+      "Your phone losing network for no reason.",
+      "An OTP or a 'SIM upgrade' request you didn't ask for; a caller asking you to forward an SMS."
+    ],
+    "bank_account": [
+      "A 'bank fraud desk' call saying money is leaving your account right now.",
+      "Small unexplained debits, UPI collect requests, or e-mandates you didn't set up."
+    ],
+    "national_id": [
+      "Loans, SIMs or accounts opened in your name; calls demanding repayment of a loan you never took.",
+      "Fake Aadhaar 'update' or PAN 'link' messages with a link."
+    ],
+    "tax_id": [
+      "GST registrations, TDS entries or income in your AIS that aren't yours."
+    ],
+    "email": [
+      "Password reset emails you didn't request.",
+      "Emails using the organisation's branding from a different domain."
+    ],
+    "insurance_details": [
+      "Calls about a claim settlement, bonus or policy revival that ask for a 'processing fee' or card details."
+    ]
+  },
+  "report_to": [
+    {
+      "name": "1930 cyber financial fraud helpline",
+      "use_for": "Money taken by fraud; freezing transfers fast",
+      "phone": "1930",
+      "notes": "Run by the Indian Cyber Crime Coordination Centre (I4C). Follow up on cybercrime.gov.in within 24 hours."
+    },
+    {
+      "name": "National Cyber Crime Reporting Portal",
+      "use_for": "Written complaints for any cybercrime, with an acknowledgement number",
+      "url": "https://cybercrime.gov.in"
+    },
+    {
+      "name": "Sanchar Saathi (Chakshu and TAFCOP)",
+      "use_for": "Fraud calls and messages; connections in your name",
+      "url": "https://sancharsaathi.gov.in"
+    },
+    {
+      "name": "UIDAI",
+      "use_for": "Aadhaar lock, biometrics lock, authentication history",
+      "phone": "1947",
+      "url": "https://myaadhaar.uidai.gov.in"
+    },
+    {
+      "name": "RBI Ombudsman",
+      "use_for": "A bank that hasn't resolved an unauthorised transaction within 30 days",
+      "url": "https://cms.rbi.org.in"
+    },
+    {
+      "name": "Your bank's fraud line",
+      "use_for": "Unauthorised transactions, card blocks, fraud markers",
+      "notes": "Use the number on the back of your card or in the official app."
+    }
+  ]
+}
