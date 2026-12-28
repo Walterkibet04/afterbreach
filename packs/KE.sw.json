@@ -1,0 +1,328 @@
+{
+  "country": "KE",
+  "lang": "sw",
+  "name": "Kenya",
+  "aliases": [
+    "Kenya",
+    "KE"
+  ],
+  "last_verified": "2026-12-27",
+  "notes": "Tafsiri ya Kiswahili ya mwongozo wa Kenya. Vitambulisho vya hatua (id) ni vile vile vya KE.json, kwa hivyo hatua ulizoweka alama zinabaki ukibadilisha lugha. Namba na njia za mawasiliano zilithibitishwa tarehe iliyo hapo juu; zikibadilika, badilisha katika faili zote mbili.",
+  "actions": [
+    {
+      "id": "ke-verify-notice",
+      "title": "Hakikisha taarifa ni halisi kabla ya kufanya lolote inaloomba",
+      "kind": "verify_notice",
+      "when": "today",
+      "priority": 3,
+      "triggers": [
+        "*"
+      ],
+      "why": "Wiki za baada ya uvujaji wa data ndizo ambapo wahalifu hutuma jumbe wakijifanya kampuni iliyopoteza data yako. Kampuni halisi haitakuomba PIN, nenosiri, OTP au namba kamili ya kadi.",
+      "steps": [
+        "Usitumie namba yoyote ya simu wala kiungo kilicho ndani ya ujumbe. Nenda kwenye tovuti ya kampuni au nyuma ya kadi yako kupata namba halisi.",
+        "Ujumbe ukiomba PIN, OTP, nenosiri, au ukikuomba uhamishe pesa kwenda akaunti 'salama', ni utapeli. Safaricom inasema inapiga simu kutoka 0722 000 000 pekee.",
+        "Tuma SMS za kutiliwa shaka kwa 333 (bure, Safaricom). Hifadhi ujumbe halisi kama ushahidi."
+      ],
+      "channel": {
+        "name": "Kuripoti utapeli, Safaricom",
+        "sms": "333",
+        "ussd": "*333#"
+      },
+      "sources": [
+        "https://www.safaricom.co.ke/personal/impersonation/sim-swap-fraud"
+      ]
+    },
+    {
+      "id": "ke-simlock",
+      "title": "Funga SIM yako ili mtu asiibadilishe bila wewe",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "phone",
+        "name",
+        "national_id",
+        "date_of_birth"
+      ],
+      "why": "Wakiwa na jina na namba yako, na zaidi ikiwa maelezo ya kitambulisho chako pia yalivuja, hatua inayofuata ni kubadilisha SIM yako (SIM swap): laini yako inakufa na tapeli anapokea namba za siri za M-PESA na benki yako. Safaricom inakuruhusu kuzuia ubadilishaji wa SIM na mawakala kutoka kwenye simu yako mwenyewe.",
+      "steps": [
+        "Kutoka kwenye laini ya Safaricom iliyoathirika, piga *100*100# na ufuate maelekezo ya kufunga ubadilishaji wa SIM. Inafanya kazi kutoka kwenye laini yako pekee; hakuna mtu anayeweza kukufanyia.",
+        "Baada ya hapo, SIM yako inaweza kubadilishwa tu katika duka la Safaricom au dawati la huduma kwa wateja ukiwa na kitambulisho chako halisi, au kupitia huduma kwa wateja. Hiyo ndiyo maana yake.",
+        "Kwa Airtel au Telkom, piga simu huduma kwa wateja na uwaombe waweke alama kwenye laini yako ili ubadilishaji wowote wa SIM au uhamisho wa namba uhitaji wewe mwenyewe ukiwa na kitambulisho chako halisi.",
+        "Simu yako ikipoteza mtandao ghafla bila sababu, ichukulie kuwa SIM swap inaendelea: piga 100 kutoka simu nyingine (au 0722 002 100) na uwaambie wazuie ubadilishaji."
+      ],
+      "channel": {
+        "name": "Safaricom",
+        "ussd": "*100*100#",
+        "phone": "100 (bure kutoka laini ya Safaricom) au 0722 002 100",
+        "url": "https://www.safaricom.co.ke/personal/impersonation/sim-swap-fraud"
+      },
+      "sources": [
+        "https://www.safaricom.co.ke/personal/impersonation/sim-swap-fraud"
+      ]
+    },
+    {
+      "id": "ke-mpesa-pin",
+      "title": "Badilisha PIN ya M-PESA ikiwa inaweza kukisiwa, na usisome kamwe namba ya siri kwa mtu",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "phone",
+        "date_of_birth",
+        "national_id"
+      ],
+      "why": "Tarehe za kuzaliwa na namba za kitambulisho zilizovuja ndizo hasa watu hutumia kama PIN. Mpigaji simu anayejua tayari jina lako na namba ya kitambulisho chako anaaminika anapokuomba 'uthibitishe' namba ya siri.",
+      "steps": [
+        "Ikiwa PIN yako ya M-PESA, ya programu ya benki au ya SIM ni mwaka wako wa kuzaliwa, sehemu ya namba ya kitambulisho chako au namba yako ya simu, ibadilishe sasa.",
+        "Hakuna mtu halali atakayewahi kukuomba usome OTP, upige msimbo, au utume pesa ili 'kurudisha' muamala. Kata simu.",
+        "Washa kufuli ya programu na kuingia kwa alama ya kidole au uso katika M-PESA na programu zako za benki."
+      ],
+      "sources": []
+    },
+    {
+      "id": "ke-bank-call",
+      "title": "Iambie benki yako kuwa maelezo yako yalikuwa kwenye uvujaji wa data",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "bank_account",
+        "payment_card_partial",
+        "payment_card_full",
+        "financial_transactions",
+        "kyc_documents"
+      ],
+      "why": "Benki zinaweza kuweka alama ya tahadhari ya ulaghai kwenye akaunti yako, kuimarisha uthibitishaji wa maombi ya kwa simu, kutoa kadi mpya, na kufuatilia uhamisho usio wa kawaida. Zinafanya hivyo haraka zaidi ukipiga simu kabla ya jambo lolote kwenda vibaya.",
+      "steps": [
+        "Piga namba iliyo nyuma ya kadi yako au iliyo kwenye programu rasmi ya benki. Si namba kutoka kwenye barua pepe ya uvujaji.",
+        "Sema maelezo yako yalivuja katika uvujaji uliotajwa na uombe alama ya tahadhari ya ulaghai na uthibitishaji wa ziada kwa maombi ya kwa simu na ya tawini.",
+        "Ikiwa namba za kadi zilihusika, omba kadi mpya. Ikiwa namba za akaunti zilihusika, uliza ni ukaguzi gani wa ziada watakaoweka kwenye uhamisho wa pesa.",
+        "Washa arifa za SMS au za programu kwa kila muamala, hata mdogo kiasi gani. Miamala midogo ya majaribio huja kwanza."
+      ],
+      "script": "Naitwa [jina]. Maelezo yangu yalivuja katika uvujaji wa data wa [kampuni] ulioripotiwa tarehe [tarehe]. Nataka alama ya tahadhari ya ulaghai kwenye akaunti yangu, uthibitishaji wa ziada kwa ombi lolote la kwa simu au la tawini, na arifa za miamala ziwashwe. [Ikiwa ni kadi:] Tafadhali nitolee kadi mpya.",
+      "sources": []
+    },
+    {
+      "id": "ke-crb-check",
+      "title": "Chukua ripoti zako za mikopo za bure ili kubaini mikopo iliyochukuliwa kwa jina lako",
+      "when": "this_week",
+      "priority": 2,
+      "triggers": [
+        "national_id",
+        "passport",
+        "date_of_birth",
+        "kyc_documents",
+        "drivers_license"
+      ],
+      "why": "Namba ya kitambulisho pamoja na jina na tarehe ya kuzaliwa vinatosha kufungua mikopo ya simu kwa jina lako. Kila moja ya ofisi tatu za rekodi za mikopo (CRB) zenye leseni nchini Kenya inakudai ripoti moja ya bure kwa mwaka (Kanuni za CRB 2020, kanuni ya 37). Mkopo ambao hukuwahi kuchukua utaonekana huko.",
+      "steps": [
+        "Metropol: piga *433# au tumia programu ya Crystobol.",
+        "TransUnion Kenya: tuma jina lako kamili kwa SMS kwenda 21272 ili kujisajili (kuna ada ndogo ya usajili), kisha uombe ripoti yako.",
+        "Creditinfo: omba kwenye creditinfo.co.ke (ada ya uthibitishaji mtandaoni inaweza kutozwa).",
+        "Pinga kwa maandishi chochote usichokitambua kwa ofisi inayokishikilia, na uhifadhi nakala ya taarifa ya uvujaji kama ushahidi. Angalia tena baada ya miezi mitatu."
+      ],
+      "channel": {
+        "name": "CRB zenye leseni",
+        "ussd": "*433# (Metropol)",
+        "sms": "Jina kamili kwenda 21272 (TransUnion)",
+        "url": "https://creditinfo.co.ke"
+      },
+      "sources": []
+    },
+    {
+      "id": "ke-passwords",
+      "title": "Badilisha nenosiri hilo kila mahali ulipolitumia tena",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "password_hashed",
+        "password_plaintext",
+        "security_qna",
+        "internal_credentials"
+      ],
+      "why": "Wahalifu hujaribu barua pepe na nenosiri vilivyovuja kwenye kila benki, barua pepe na tovuti ya manunuzi ndani ya masaa machache. Nenosiri lililotumika tena ni uvujaji unaosambaa hadi kwenye akaunti ambazo hazikuvamiwa kamwe.",
+      "steps": [
+        "Badilisha nenosiri la akaunti iliyovujishwa kwanza, kisha la kila akaunti nyingine ulipotumia lile lile au linalofanana. Anza na barua pepe, kisha M-PESA na programu za benki, kisha manunuzi.",
+        "Tumia nenosiri tofauti kwa kila akaunti. Kidhibiti cha manenosiri, au kile kilichojengwa ndani ya simu yako, hufanya hili kuwa rahisi.",
+        "Washa uthibitishaji wa hatua mbili, ikiwezekana kwa programu ya uthibitishaji (authenticator) badala ya SMS, kwa kuwa namba za SMS ndizo SIM swap huiba."
+      ],
+      "sources": []
+    },
+    {
+      "id": "ke-email-lockdown",
+      "title": "Linda akaunti ya barua pepe yenyewe",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "email",
+        "password_hashed",
+        "password_plaintext"
+      ],
+      "why": "Barua pepe yako huweka upya kila nenosiri jingine. Ikichukuliwa, kila kitu kingine kinafuata.",
+      "steps": [
+        "Washa uthibitishaji wa hatua mbili kwa akaunti ya barua pepe.",
+        "Hakikisha namba ya simu na barua pepe za kurejesha akaunti ni zako, na utafute sheria za kusambaza (forwarding) au vichujio ambavyo hukuviunda.",
+        "Toka kwenye vipindi vingine vyote kutoka ukurasa wa usalama wa akaunti."
+      ],
+      "sources": []
+    },
+    {
+      "id": "ke-health-records",
+      "title": "Uliza kituo kilichovuja ni nini hasa, na ujiandae kwa wapigaji simu wanaojua historia yako",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": [
+        "health_records",
+        "insurance_details"
+      ],
+      "why": "Mpigaji simu anayejua ugonjwa wako au maelezo yako ya NHIF/SHA anaaminika. Data ya afya pia haiwezi 'kubadilishwa' kama nenosiri, kwa hivyo kinga ni kujua kilichovuja na wa kumlalamikia.",
+      "steps": [
+        "Uliza hospitali au kliniki, kwa maandishi, ni aina gani za data yako zilihusika na ni lini walimjulisha Ofisi ya Kamishna wa Ulinzi wa Data (lazima wafanye hivyo ndani ya saa 72 baada ya kufahamu).",
+        "Chukulia kwa shaka simu yoyote kuhusu matibabu yako, bima au 'marejesho'. Pigia kituo tena kwa namba yake rasmi.",
+        "Kituo kisipojibu ipasavyo, wasilisha malalamiko kwa ODPC."
+      ],
+      "channel": {
+        "name": "Ofisi ya Kamishna wa Ulinzi wa Data (ODPC)",
+        "url": "https://www.odpc.go.ke/file-a-complaint",
+        "email": "info@odpc.go.ke"
+      },
+      "sources": [
+        "https://www.odpc.go.ke/file-a-complaint"
+      ]
+    },
+    {
+      "id": "ke-not-disclosed",
+      "title": "Bado hakuna kilichotangazwa: linda akaunti na ufuatilie njia rasmi",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "not_disclosed"
+      ],
+      "why": "Hadi kampuni iseme kilichochukuliwa, chukulia kuwa maelezo yako ya mawasiliano yamevuja, kwa sababu hayo ndiyo wimbi la phishing hutumia. Huhitaji kuogopa, unahitaji kuwa mgumu kudanganywa kwa wiki chache zijazo.",
+      "steps": [
+        "Badilisha nenosiri la akaunti yako kwa kampuni hiyo na uwashe uthibitishaji wa hatua mbili ikiwa inautoa.",
+        "Amini tu taarifa mpya kwenye tovuti rasmi ya kampuni au akaunti za mitandao ya kijamii zilizothibitishwa zilizoorodheshwa kwenye ukurasa huu. Rudi tena; orodha ya data iliyovuja kwa kawaida hufika siku kadhaa baadaye.",
+        "Tarajia simu na jumbe zinazotaja tukio hili kwa jina. Hilo pekee halizifanyi kuwa halisi."
+      ],
+      "sources": []
+    },
+    {
+      "id": "ke-odpc-complaint",
+      "title": "Kampuni ikinyamaza, lalamika kwa ODPC",
+      "when": "ongoing",
+      "priority": 5,
+      "triggers": [
+        "*"
+      ],
+      "why": "Chini ya Sheria ya Ulinzi wa Data ya 2019, kampuni inayopoteza data yako lazima imjulishe msimamizi ndani ya saa 72 na ikuambie kunapokuwa na hatari halisi kwako. ODPC inapokea malalamiko moja kwa moja kutoka kwa wahusika wa data.",
+      "steps": [
+        "Kwanza uliza kampuni kwa maandishi kilichotokea kwa data yako na wanachokifanya kuhusu hilo. Hifadhi jibu lao au uandike kuwa hawakujibu.",
+        "Wasilisha malalamiko kwenye odpc.go.ke/file-a-complaint au kwa barua pepe kwa info@odpc.go.ke ukiambatisha taarifa ya uvujaji na mawasiliano yenu."
+      ],
+      "channel": {
+        "name": "ODPC",
+        "url": "https://www.odpc.go.ke/file-a-complaint",
+        "email": "info@odpc.go.ke"
+      },
+      "sources": [
+        "https://www.odpc.go.ke/file-a-complaint"
+      ]
+    },
+    {
+      "id": "ke-report-fraud",
+      "title": "Pesa zikichukuliwa au mtu akijifanya wewe, ripoti siku hiyo hiyo",
+      "when": "ongoing",
+      "priority": 4,
+      "triggers": [
+        "*"
+      ],
+      "why": "Kurudisha pesa na kusimamisha akaunti hufanya kazi katika masaa ya kwanza tu. Ripoti pia inakupa namba ya kumbukumbu ambayo benki na wakopeshaji watakuomba baadaye.",
+      "steps": [
+        "Ulaghai wa M-PESA: piga 100 au 0722 002 100 mara moja, kisha tuma namba au ujumbe wa tapeli kwa 333.",
+        "Ulaghai wa benki: piga namba ya ulaghai ya benki iliyo nyuma ya kadi yako, kisha upate namba ya kumbukumbu kwa maandishi.",
+        "Ripoti kwa DCI bila kutaja jina kwa 0800 722 203 au WhatsApp 0709 570 000, na kwa National KE-CIRT/CC kwenye ke-cirt.go.ke kwa upande wa mtandao. Pata namba ya OB kituo cha polisi ikiwa utaihitaji kwa benki au bima."
+      ],
+      "channel": {
+        "name": "DCI",
+        "phone": "0800 722 203",
+        "url": "https://ke-cirt.go.ke"
+      },
+      "sources": [
+        "https://ke-cirt.go.ke"
+      ]
+    },
+    {
+      "id": "ke-watch-90-days",
+      "title": "Fuatilia wimbi la pili kwa siku 90",
+      "when": "ongoing",
+      "priority": 6,
+      "triggers": [
+        "*"
+      ],
+      "why": "Data iliyovuja huuzwa na kuuzwa tena. Utapeli hufikia kilele wiki za kwanza na kurudi karibu na siku za mishahara na sikukuu.",
+      "steps": [
+        "Soma kila arifa ya muamala. Hoji chochote usichokitambua siku hiyo hiyo.",
+        "Hifadhi taarifa ya uvujaji, namba zako za kumbukumbu na tarehe ulizopiga simu watu. Ukipoteza pesa, hivi ndivyo vinavyozirudisha.",
+        "Waambie ndugu wazee walio kwenye akaunti au laini zile zile cha kutarajia: simu zitawafikia wao pia."
+      ],
+      "sources": []
+    }
+  ],
+  "scam_watch": {
+    "*": [
+      "Ujumbe unaotaja uvujaji: 'Kufuatia tukio la hivi karibuni la usalama, thibitisha akaunti yako hapa.' Kampuni halisi haikuombi uingie kupitia kiungo kilicho kwenye SMS.",
+      "Simu kutoka 'kampuni', 'Safaricom', 'benki yako' au 'DCI' zenye namba iliyoigwa zikikuomba upige msimbo, usome OTP au uhamishe pesa kwenda akaunti salama."
+    ],
+    "phone": [
+      "Simu yako inakosa mtandao ('no service') bila sababu: SIM swap inaweza kuwa inaendelea. Piga 100 kutoka simu nyingine.",
+      "SMS inayosema ubadilishaji wa SIM umeombwa ambao hukuuomba.",
+      "Simu zinazojua tayari jina na namba yako na zinataka 'uthibitishe' namba ya kitambulisho chako au PIN ya M-PESA."
+    ],
+    "bank_account": [
+      "Simu ya 'dawati la ulaghai' inayokuambia pesa zinaibiwa sasa hivi na lazima uzihamishe kwenda akaunti salama. Benki hazifanyi hivi kamwe.",
+      "Makato madogo yasiyoelezeka yanayotumika kupima kama akaunti inafanya kazi."
+    ],
+    "national_id": [
+      "Usajili wa mikopo ya simu au Fuliza ambao hukuufanya, au simu zinazodai ulipe mkopo ambao hukuchukua.",
+      "Mtu anayejaribu kubadilisha SIM au kufungua laini mpya kwa jina lako."
+    ],
+    "email": [
+      "Barua pepe za kuweka upya nenosiri ambazo hukuziomba, kutoka benki yako, programu ya M-PESA au mtoa huduma wa barua pepe.",
+      "Barua pepe zinazoaminika zenye jina la kampuni iliyovujishwa lakini anwani tofauti."
+    ],
+    "health_records": [
+      "Simu kuhusu marejesho, matokeo ya vipimo au dai la bima zinazonukuu maelezo halisi ya matibabu yako."
+    ]
+  },
+  "report_to": [
+    {
+      "name": "Kuripoti ulaghai, Safaricom",
+      "use_for": "SMS na simu za utapeli, ulaghai wa M-PESA",
+      "sms": "333",
+      "phone": "100 (bure kutoka Safaricom) au 0722 002 100",
+      "notes": "Safaricom inasema inapiga simu kutoka 0722 000 000 pekee."
+    },
+    {
+      "name": "Idara ya Upelelezi wa Jinai (DCI)",
+      "use_for": "Ulaghai, kujifanya mtu mwingine, wizi",
+      "phone": "0800 722 203",
+      "whatsapp": "0709 570 000",
+      "notes": "Laini ya kuripoti bila kutaja jina. Kwa madai ya benki au bima unaweza pia kuhitaji namba ya OB kutoka kituo cha polisi."
+    },
+    {
+      "name": "National KE-CIRT/CC",
+      "use_for": "Matukio ya mtandaoni",
+      "url": "https://ke-cirt.go.ke"
+    },
+    {
+      "name": "Ofisi ya Kamishna wa Ulinzi wa Data (ODPC)",
+      "use_for": "Malalamiko kuhusu jinsi kampuni ilivyoshughulikia data yako",
+      "url": "https://www.odpc.go.ke/file-a-complaint",
+      "email": "info@odpc.go.ke"
+    },
+    {
+      "name": "Laini ya ulaghai ya benki yako",
+      "use_for": "Miamala isiyoidhinishwa, kadi mpya, alama za tahadhari ya ulaghai",
+      "notes": "Tumia namba iliyo nyuma ya kadi yako au iliyo kwenye programu rasmi."
+    }
+  ]
+}

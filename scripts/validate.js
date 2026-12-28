@@ -69,7 +69,27 @@ for (const f of packFiles) {
     for (const tr of a.triggers) if (tr !== "*" && !dataTypes.has(tr)) fail(`${f}: action ${a.id} trigger '${tr}' is not a data type`);
   }
   for (const k of Object.keys(pack.scam_watch)) if (k !== "*" && !dataTypes.has(k)) fail(`${f}: scam_watch key '${k}' is not a data type`);
-  if (f !== `${pack.country}.json`) fail(`${f}: file name should match country code ${pack.country}`);
+  const expected = pack.lang ? `${pack.country}.${pack.lang}.json` : `${pack.country}.json`;
+  if (f !== expected) fail(`${f}: file name should be ${expected}`);
+}
+// A translated pack must mirror its English pack: same action ids (ticks and tests key on them), same triggers, same when.
+const packsByFile = Object.fromEntries(packFiles.map((f) => [f, read(join("packs", f))]));
+for (const [f, pack] of Object.entries(packsByFile)) {
+  if (!pack.lang) continue;
+  const base = packsByFile[`${pack.country}.json`];
+  if (!base) { fail(`${f}: no English pack ${pack.country}.json to translate from`); continue; }
+  const baseIds = base.actions.map((a) => a.id).join(",");
+  const ids = pack.actions.map((a) => a.id).join(",");
+  if (baseIds !== ids) fail(`${f}: action ids differ from ${pack.country}.json`);
+  for (const a of pack.actions) {
+    const b = base.actions.find((x) => x.id === a.id);
+    if (!b) continue;
+    if (JSON.stringify(b.triggers) !== JSON.stringify(a.triggers)) fail(`${f}: ${a.id} triggers differ from the English pack`);
+    if (b.when !== a.when || (b.priority ?? 5) !== (a.priority ?? 5)) fail(`${f}: ${a.id} when/priority differ from the English pack`);
+    if ((b.kind ?? null) !== (a.kind ?? null)) fail(`${f}: ${a.id} kind differs from the English pack`);
+    if (b.steps.length !== a.steps.length) fail(`${f}: ${a.id} has ${a.steps.length} steps, English has ${b.steps.length}`);
+  }
+  if (pack.last_verified !== base.last_verified) fail(`${f}: last_verified should match ${pack.country}.json (${base.last_verified})`);
 }
 
 // --- report ----------------------------------------------------------------

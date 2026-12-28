@@ -11,6 +11,8 @@ import { readFileSync, readdirSync, mkdirSync, writeFileSync, rmSync } from "nod
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { summarizeIncident, DATA_TYPE_LABEL, NOT_EXPOSED_LABEL, STATUS_LABEL, EXPOSURE_BASIS_WORDING, SECTOR_LABEL, noticeSentence, formatDate, exposedTypes, countryName } from "../lib/plan.js";
+import { incidentHeadHtml, incidentTitle } from "../lib/page-html.js";
+import { strings, LANGS } from "../lib/i18n.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
@@ -26,8 +28,11 @@ const REPO_URL = (process.env.REPO_URL || config.repo_url || "").replace(/\/$/, 
 const CONTACT = config.contact_email || "";
 const siteName = config.site_name || "Breach Response";
 const css = read("site/style.css");
-// Lib + app code for the browser: strip `export ` so everything shares one module scope.
-const clientCode = ["lib/plan.js", "lib/verify-notice.js", "site/app.js"].map((f) => read(f).replace(/^export /gm, "")).join("\n\n");
+// Lib + app code for the browser: strip `export ` and the imports between these files so everything shares one module scope.
+const clientCode = ["lib/i18n.js", "lib/plan.js", "lib/verify-notice.js", "lib/page-html.js", "site/app.js"]
+  .map((f) => read(f).replace(/^export /gm, "").replace(/^import [^;]*;\s*$/gm, ""))
+  .join("\n\n");
+const P = strings("en").page;
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const publishable = (i) => i.victim.named && i.status !== "claimed" && i.status !== "disputed";
@@ -42,7 +47,11 @@ try {
   // no hooks: plain static pages
 }
 
-function layout({ title, body, search, description, path, depth = 0, hot = false, script = "" }) {
+function langToggle() {
+  return `<div class="lang-toggle" role="group" aria-label="Language">${Object.entries(LANGS).map(([code, label]) => `<button type="button" data-lang="${code}" aria-pressed="${code === "en"}">${esc(label)}</button>`).join("")}</div>`;
+}
+
+function layout({ title, body, search, description, path, depth = 0, hot = false, script = "", languages = false }) {
   const home = depth ? "../" : "./";
   const canonical = `${SITE_URL}/${path}`;
   return `<!DOCTYPE html>
@@ -66,14 +75,14 @@ ${hostHooks.head({ search })}
 <body>
 <header class="site">
   <a class="brand" href="${home}index.html">${siteName}</a>
-  <nav><a href="${home}index.html#incidents">Incidents</a><a href="${home}any.html">Any other breach</a><a href="${home}about.html">About and corrections</a></nav>
+  <nav><a href="${home}index.html#incidents" data-i18n="nav_incidents">${esc(P.nav_incidents)}</a><a href="${home}any.html" data-i18n="nav_any">${esc(P.nav_any)}</a><a href="${home}about.html" data-i18n="nav_about">${esc(P.nav_about)}</a>${languages ? langToggle() : ""}</nav>
 </header>
 <main>
 ${body}
 </main>
 <footer class="site">
-  <p>General guidance, not legal advice. If money has already moved, call your bank first. Country channels are re-checked quarterly; the date on each page says when.</p>
-  <p><a href="${home}feed.xml">RSS feed of incidents</a> · <a href="${home}incidents.json">Open dataset (JSON)</a> · <a href="${home}any.html">Build a plan for any breach</a> · <a href="${home}about.html">About, corrections and privacy</a></p>
+  <p data-i18n="footer">${esc(P.footer)}</p>
+  <p><a href="${home}feed.xml" data-i18n="footer_feed">${esc(P.footer_feed)}</a> · <a href="${home}incidents.json" data-i18n="footer_data">${esc(P.footer_data)}</a> · <a href="${home}any.html" data-i18n="footer_any">${esc(P.footer_any)}</a> · <a href="${home}about.html" data-i18n="footer_about">${esc(P.footer_about)}</a></p>
 </footer>
 ${script ? `<script type="module">\n${clientCode}\n\n${script}\n</script>` : ""}
 ${hot ? hostHooks.body() : ""}
@@ -161,41 +170,16 @@ filter();`;
 // ------------------------------------------------------------- incident page
 function incidentPage(inc) {
   const s = summarizeIncident(inc);
-  const ex = exposedTypes(inc);
-  const notExposed = inc.exposure.explicitly_not_exposed ?? [];
   const defaultCountry = packs.some((p) => p.country === inc.victim.country) ? inc.victim.country : "GENERIC";
-  const title = `Affected by the ${inc.victim.name} breach? Here's your plan`;
-  const facts = [
-    s.vector ? ["What happened", s.vector] : null,
-    s.people_affected ? ["How many people", s.people_affected] : null,
-    s.services_disrupted.length ? ["Services affected", s.services_disrupted.join("; ")] : null,
-    s.tool ? ["Tool named", `${s.tool} (${inc.attack.tool_basis?.replace(/_/g, " ")})`] : (s.ai_involvement !== "not_stated" ? ["AI involvement", s.ai_involvement] : null),
-    s.victim_confirmed ? ["Confirmed by the organisation", formatDate(s.victim_confirmed)] : null,
-    inc.customer_notice?.issued && inc.customer_notice.issued !== "unknown" ? ["Customer notices", noticeSentence(inc.customer_notice)] : null
-  ].filter(Boolean);
+  const title = incidentTitle(inc, "en");
 
   const body = `
 <article class="incident">
-  <p class="eyebrow">${esc(s.sector)} · ${esc(s.country)} · first reported ${formatDate(s.first_public)} · updated ${formatDate(s.last_updated)}</p>
-  <h1>${esc(title)}</h1>
-  <p class="status-line">${statusBadge(inc.status)} <span>${esc(s.status_explain)}</span></p>
-
-  <section class="facts">
-    <dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-    ${inc.customer_notice?.what_victim_told_customers ? `<p class="told"><strong>What ${esc(inc.victim.name)} has told people:</strong> ${esc(inc.customer_notice.what_victim_told_customers)}</p>` : ""}
-  </section>
-
-  <section class="exposed">
-    <h2>What was exposed</h2>
-    ${chips(ex)}
-    ${notExposed.length ? `<p class="small">Said <strong>not</strong> to be exposed:</p>${chips(notExposed, true)}` : ""}
-    ${s.exposure_notes ? `<p>${esc(s.exposure_notes)}</p>` : ""}
-    <p class="small">Where this list comes from: ${esc(EXPOSURE_BASIS_WORDING[s.exposure_basis] ?? s.exposure_basis)}.</p>
-  </section>
+  <div id="incident-head">${incidentHeadHtml(inc, "en")}</div>
 
   <section class="plan-controls">
-    <h2>Your plan</h2>
-    <p>Where do you live? The steps, phone numbers and regulators change with the answer.</p>
+    <h2 data-i18n="your_plan">${esc(P.your_plan)}</h2>
+    <p data-i18n="where_live_p">${esc(P.where_live_p)}</p>
     <div class="seg" role="tablist" aria-label="Country">
       ${COUNTRY_TABS.map(([c, n]) => `<button type="button" role="tab" data-country="${c}" aria-selected="${c === defaultCountry}">${esc(n)}</button>`).join("")}
     </div>
@@ -203,31 +187,45 @@ function incidentPage(inc) {
   <section id="plan" class="plan" aria-live="polite"></section>
 
   <section class="check" id="check">
-    <h2>Got a message about this? Check it here</h2>
-    <p>Paste the email or text you received. We compare the links and addresses in it with ${esc(inc.victim.name)}'s real domains and look for the moves scammers make. Nothing you paste leaves your browser.</p>
-    <textarea id="notice" rows="7" placeholder="Paste the message here, including the sender address and any links."></textarea>
-    <div class="check-actions"><button id="check-btn" type="button" class="primary">Check this message</button></div>
+    <h2 data-i18n="check_h">${esc(P.check_h)}</h2>
+    <p data-i18n="check_p" data-name="${esc(inc.victim.name)}">${esc(P.check_p.replace("{name}", inc.victim.name))}</p>
+    <textarea id="notice" rows="7" data-i18n-placeholder="check_placeholder" placeholder="${esc(P.check_placeholder)}"></textarea>
+    <div class="check-actions"><button id="check-btn" type="button" class="primary" data-i18n="check_btn">${esc(P.check_btn)}</button></div>
     <div id="verdict" class="verdict" hidden></div>
   </section>
 
   <section class="sources">
-    <h2>Sources</h2>
+    <h2 data-i18n="sources">${esc(P.sources)}</h2>
     <ol>${s.sources.map((src) => `<li><a href="${esc(src.url)}" rel="noopener" target="_blank">${esc(src.title)}</a> <span class="meta">${esc(src.publisher)}, ${formatDate(src.date)} · ${esc(src.type.replace(/_/g, " "))}</span></li>`).join("")}</ol>
-    ${inc.victim.official_channels?.length ? `<p class="small">Official channels for updates: ${inc.victim.official_channels.map(esc).join("; ")}.</p>` : ""}
+    ${inc.victim.official_channels?.length ? `<p class="small"><span data-i18n="official_channels">${esc(P.official_channels)}</span> ${inc.victim.official_channels.map(esc).join("; ")}.</p>` : ""}
   </section>
 </article>`;
   const script = `
 const incident = ${JSON.stringify(inc)};
 const packs = ${JSON.stringify(packs)};
 const KEY = "breach-response:" + incident.id;
-const fromUrl = (urlParams().country || "").toUpperCase();
+const q = urlParams();
+const fromUrl = (q.country || "").toUpperCase();
 const saved = storage(true, "breach-response:country");
-setupTabs(document.querySelector(".seg"), fromUrl || saved || ${JSON.stringify(defaultCountry)}, (code) => {
-  storage(false, "breach-response:country", code);
-  setUrlParams({ country: code });
-  renderPlanInto(document.getElementById("plan"), buildPlan(incident, packs, code), KEY);
+let lang = normalizeLang(q.lang || storage(true, "breach-response:lang") || "en");
+let country = fromUrl || saved || ${JSON.stringify(defaultCountry)};
+function render() {
+  setUrlParams({ country, lang: lang === "en" ? "" : lang });
+  renderPlanInto(document.getElementById("plan"), buildPlan(incident, packs, country, lang), KEY);
+}
+setupLanguage(lang, (code, first) => {
+  lang = code;
+  if (!first) storage(false, "breach-response:lang", code);
+  document.getElementById("incident-head").innerHTML = incidentHeadHtml(incident, lang);
+  applyPageStrings(lang, { name: incident.victim.name });
+  if (!first) render();
 });
-setupNoticeCheck(() => incident);`;
+setupTabs(document.querySelector(".seg"), country, (code) => {
+  country = code;
+  storage(false, "breach-response:country", code);
+  render();
+});
+setupNoticeCheck(() => incident, () => lang);`;
   return layout({
     title: `${title} | ${siteName}`,
     path: `incidents/${inc.id}.html`,
@@ -235,6 +233,7 @@ setupNoticeCheck(() => incident);`;
     script,
     depth: 1,
     hot: true,
+    languages: true,
     description: `What to do if your data was in the ${inc.victim.name} breach: what was exposed, steps for today, this week and the next 90 days by country, where to report, and a check of whether a notice you received is genuine.`,
     search: `What to do if your data was in the ${inc.victim.name} breach (${s.sector}, ${s.country}, first reported ${s.first_public}). Shows what was exposed, a plan of steps for today, this week and the next 90 days by country (Kenya, United Kingdom, United States, Canada, Australia, France, Germany, Netherlands, Belgium, South Korea or elsewhere), a scam-watch list, where to report, and a tool to check whether a notice you received is genuine. Sources listed. A consumer breach response checklist.`
   });
@@ -243,58 +242,58 @@ setupNoticeCheck(() => incident);`;
 // ---------------------------------------------------------------- any-breach page
 function anyPage() {
   const groups = [
-    ["Contact details", ["name", "email", "phone", "postal_address", "date_of_birth"]],
-    ["Identity", ["national_id", "passport", "passport_partial", "drivers_license", "tax_id", "kyc_documents"]],
-    ["Money", ["bank_account", "payment_card_partial", "payment_card_full", "financial_transactions"]],
-    ["Logins", ["password_hashed", "password_plaintext", "security_qna", "account_number", "customer_number", "loyalty_number"]],
-    ["Other", ["health_records", "insurance_details", "employment_details", "travel_booking", "purchase_history", "gift_voucher", "email_contents"]]
+    ["g_contact", ["name", "email", "phone", "postal_address", "date_of_birth"]],
+    ["g_identity", ["national_id", "passport", "passport_partial", "drivers_license", "tax_id", "kyc_documents"]],
+    ["g_money", ["bank_account", "payment_card_partial", "payment_card_full", "financial_transactions"]],
+    ["g_logins", ["password_hashed", "password_plaintext", "security_qna", "account_number", "customer_number", "loyalty_number"]],
+    ["g_other", ["health_records", "insurance_details", "employment_details", "travel_booking", "purchase_history", "gift_voucher", "email_contents"]]
   ];
   const sectors = Object.entries(SECTOR_LABEL);
   const body = `
 <article class="incident">
-  <p class="eyebrow">Any breach, listed here or not</p>
-  <h1>Build your plan from what you know was exposed</h1>
-  <p class="lede">Use the organisation's notice if you have one; it should say which kinds of data were involved. Tick those, choose your country, and you get the same plan and notice check as the listed incidents.</p>
+  <p class="eyebrow" data-i18n="any_eyebrow">${esc(P.any_eyebrow)}</p>
+  <h1 data-i18n="any_h1">${esc(P.any_h1)}</h1>
+  <p class="lede" data-i18n="any_lede">${esc(P.any_lede)}</p>
 
   <form id="any-form" class="any-form">
     <div class="field">
-      <label for="org">Who was breached?</label>
-      <input id="org" type="text" placeholder="e.g. Acme Telecom" autocomplete="off">
+      <label for="org" data-i18n="any_org">${esc(P.any_org)}</label>
+      <input id="org" type="text" data-i18n-placeholder="any_org_ph" placeholder="${esc(P.any_org_ph)}" autocomplete="off">
     </div>
     <div class="field">
-      <label for="domain">Their real website</label>
-      <input id="domain" type="text" placeholder="e.g. acme.co.ke" autocomplete="off">
-      <p class="small">Used to check messages: a genuine notice comes from this domain. Separate several with commas.</p>
+      <label for="domain" data-i18n="any_domain">${esc(P.any_domain)}</label>
+      <input id="domain" type="text" data-i18n-placeholder="any_domain_ph" placeholder="${esc(P.any_domain_ph)}" autocomplete="off">
+      <p class="small" data-i18n="any_domain_hint">${esc(P.any_domain_hint)}</p>
     </div>
     <div class="field">
-      <label for="sector">What kind of organisation</label>
+      <label for="sector" data-i18n="any_sector">${esc(P.any_sector)}</label>
       <select id="sector">${sectors.map(([k, v]) => `<option value="${k}"${k === "other" ? " selected" : ""}>${esc(v)}</option>`).join("")}</select>
     </div>
     <fieldset class="field">
-      <legend>What was exposed? Tick everything the notice mentions.</legend>
-      ${groups.map(([g, types]) => `<div class="tick-group"><p class="tick-label">${esc(g)}</p><div class="ticks">${types.map((t) => `<label><input type="checkbox" name="dt" value="${t}" id="dt-${t}"> ${esc(DATA_TYPE_LABEL[t])}</label>`).join("")}</div></div>`).join("")}
-      <p class="small">Leave everything unticked if the organisation hasn't said yet; you'll get the "nothing disclosed" baseline.</p>
+      <legend data-i18n="any_legend">${esc(P.any_legend)}</legend>
+      ${groups.map(([g, types]) => `<div class="tick-group"><p class="tick-label" data-i18n="${g}">${esc(P[g])}</p><div class="ticks">${types.map((t) => `<label><input type="checkbox" name="dt" value="${t}" id="dt-${t}"> <span data-dt="${t}">${esc(DATA_TYPE_LABEL[t])}</span></label>`).join("")}</div></div>`).join("")}
+      <p class="small" data-i18n="any_untick">${esc(P.any_untick)}</p>
     </fieldset>
     <div class="field">
-      <p class="tick-label">Where do you live?</p>
+      <p class="tick-label" data-i18n="where_live">${esc(P.where_live)}</p>
       <div class="seg" role="tablist" aria-label="Country">
         ${COUNTRY_TABS.map(([c, n], k) => `<button type="button" role="tab" data-country="${c}" aria-selected="${k === 0}">${esc(n)}</button>`).join("")}
       </div>
     </div>
-    <div class="check-actions"><button type="submit" class="primary">Build my plan</button></div>
+    <div class="check-actions"><button type="submit" class="primary" data-i18n="any_build">${esc(P.any_build)}</button></div>
   </form>
 
   <section id="plan-head" hidden>
-    <h2 id="plan-title">Your plan</h2>
-    <p class="status-line"><span class="badge badge-reported">Built from your answers</span></p>
+    <h2 id="plan-title">${esc(P.any_plan_default)}</h2>
+    <p class="status-line"><span class="badge badge-reported" data-i18n-top="adhoc_status_label">${esc(strings("en").adhoc_status_label)}</span></p>
   </section>
   <section id="plan" class="plan" aria-live="polite"></section>
 
   <section class="check" id="check">
-    <h2>Got a message about it? Check it here</h2>
-    <p>Paste the email or text you received. We compare the links and addresses in it with the website you entered above and look for the moves scammers make. Nothing you paste leaves your browser.</p>
-    <textarea id="notice" rows="7" placeholder="Paste the message here, including the sender address and any links."></textarea>
-    <div class="check-actions"><button id="check-btn" type="button" class="primary">Check this message</button></div>
+    <h2 data-i18n="any_check_h">${esc(P.any_check_h)}</h2>
+    <p data-i18n="any_check_p">${esc(P.any_check_p)}</p>
+    <textarea id="notice" rows="7" data-i18n-placeholder="check_placeholder" placeholder="${esc(P.check_placeholder)}"></textarea>
+    <div class="check-actions"><button id="check-btn" type="button" class="primary" data-i18n="check_btn">${esc(P.check_btn)}</button></div>
     <div id="verdict" class="verdict" hidden></div>
   </section>
 </article>`;
@@ -304,14 +303,14 @@ const form = document.getElementById("any-form");
 const q = urlParams();
 const qCountry = (q.country || "").toUpperCase();
 let country = qCountry || storage(true, "breach-response:country") || "KE";
+let lang = normalizeLang(q.lang || storage(true, "breach-response:lang") || "en");
 let built = false;
-// A shared link prefills the form: ?org=&domain=&sector=&types=a,b,c&country=XX
+// A shared link prefills the form: ?org=&domain=&sector=&types=a,b,c&country=XX&lang=sw
 if (q.org) document.getElementById("org").value = q.org;
 if (q.domain) document.getElementById("domain").value = q.domain;
 if (q.sector && [...document.getElementById("sector").options].some((o) => o.value === q.sector)) document.getElementById("sector").value = q.sector;
 const qTypes = (q.types || "").split(",").filter(Boolean);
 for (const t of qTypes) { const box = document.getElementById("dt-" + t); if (box) box.checked = true; }
-setupTabs(form.querySelector(".seg"), country, (code) => { country = code; storage(false, "breach-response:country", code); if (built) build(); });
 function currentIncident() {
   return makeAdHocIncident({
     name: document.getElementById("org").value,
@@ -329,22 +328,34 @@ function build() {
     domain: document.getElementById("domain").value.trim(),
     sector: document.getElementById("sector").value,
     types: [...form.querySelectorAll("input[name=dt]:checked")].map((c) => c.value).join(","),
-    country
+    country,
+    lang: lang === "en" ? "" : lang
   });
   document.getElementById("plan-head").hidden = false;
-  document.getElementById("plan-title").textContent = "Your plan for the " + inc.victim.name + " breach";
-  renderPlanInto(document.getElementById("plan"), buildPlan(inc, packs, country), "breach-response:any:" + inc.victim.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
+  document.getElementById("plan-title").textContent = fill(strings(lang).page.any_plan_title, { name: inc.victim.name });
+  renderPlanInto(document.getElementById("plan"), buildPlan(inc, packs, country, lang), "breach-response:any:" + inc.victim.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
   document.getElementById("plan-head").scrollIntoView({ behavior: "smooth", block: "start" });
 }
+setupLanguage(lang, (code, first) => {
+  lang = code;
+  if (!first) storage(false, "breach-response:lang", code);
+  applyPageStrings(lang, {});
+  const S = strings(lang);
+  for (const el of form.querySelectorAll("[data-dt]")) el.textContent = S.DATA_TYPE_LABEL[el.dataset.dt] ?? el.dataset.dt;
+  for (const o of document.getElementById("sector").options) o.textContent = S.SECTOR_LABEL[o.value] ?? o.value;
+  if (built && !first) build();
+});
+setupTabs(form.querySelector(".seg"), country, (code) => { country = code; storage(false, "breach-response:country", code); if (built) build(); });
 form.addEventListener("submit", (e) => { e.preventDefault(); build(); });
 if (q.org || qTypes.length) build();
-setupNoticeCheck(() => currentIncident());`;
+setupNoticeCheck(() => currentIncident(), () => lang);`;
   return layout({
     title: `Build your plan for any data breach | ${siteName}`,
     path: "any.html",
     body,
     script,
     hot: true,
+    languages: true,
     description: "Not in the list? Tick what the breach notice says was exposed, choose your country, and get the same step-by-step plan and notice check.",
     search: "A form to build a personal breach response plan for any data breach: enter the organisation and its real website, tick the kinds of data that were exposed (contact details, identity documents, bank or card details, passwords, health or travel data), choose a country, and get steps for today, this week and the next 90 days plus a check of whether a message you received is genuine."
   });

@@ -1386,6 +1386,13 @@
         "supports": ["customer_notice.what_victim_told_customers", "customer_notice.date"]
       }
     ],
+    "i18n": {
+      "sw": {
+        "vector": "Kwa madai ya mshambuliaji: udhaifu wa upakiaji wa faili uliotumika kuweka webshell kwenye seva. Serikali imesema tu kuwa inachunguza ripoti za ufikiaji usioidhinishwa.",
+        "exposure_notes": "Hakuna idadi rasmi ya watu walioathirika; mshambuliaji anadai takriban GB 740 za data, na Nation iliripoti sampuli zilizovuja ilizoeleza kuwa zinahusu makumi ya mamilioni ya watu. Orodha hii ni kile mshambuliaji anachodai na kile waandishi wa habari wanasema waliona kwenye sampuli zilizovuja (hati za uthibitisho wa utambulisho, namba za vitambulisho vya taifa, nakala za pasipoti, tarehe za kuzaliwa, KRA PIN na rekodi za alama za vidole), si kile serikali imethibitisha. Idara ya Uhamiaji na Huduma za Raia ilikiri ripoti hizo tarehe 24 Novemba 2026, ikasema uchunguzi unaendelea, ikaendelea kuendesha eCitizen na ikawashauri watumiaji kubadilisha manenosiri yaliyotumika tena na kutarajia jumbe za ulaghai. Haijasema ni nini, ikiwa chochote, kilichochukuliwa. Kwa kuwa eCitizen inahifadhi hati za utambulisho za watu wazima wengi nchini Kenya, mpango huu unachukulia hali mbaya zaidi hadi serikali iseme vinginevyo.",
+        "what_victim_told_customers": "Huduma zinaendelea kupatikana; badilisha nenosiri lako la eCitizen ikiwa unatumia nenosiri lile lile kwingineko; kuwa macho na jumbe zinazotaja tukio hili na kuomba maelezo au pesa."
+      }
+    },
     "notes": "Status stays at reported until the government or the Office of the Data Protection Commissioner confirms that data left eCitizen and says what it was. If that happens, move to confirmed and change exposure.basis. The date on the second Nation article is approximate (the page could not be fetched); check it on review. Separate from the Business Registration Service breach the ODPC was investigating earlier in 2026.",
     "review": {
       "needs_human_review": true,

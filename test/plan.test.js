@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { buildPlan, renderMarkdown, renderShareText, exposedTypes, selectPack } from "../lib/plan.js";
+import { buildPlan, renderMarkdown, renderShareText, renderPlainText, exposedTypes, selectPack } from "../lib/plan.js";
 import { verifyNotice, registeredDomain, extractDomains } from "../lib/verify-notice.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -301,4 +301,55 @@ test("share text for an undisclosed exposure leaves the Exposed line out", () =>
   const text = renderShareText(plan, "https://example.test/x");
   assert.ok(!/Exposed:/.test(text));
   assert.match(text, /Full plan/);
+});
+
+// --- languages ----------------------------------------------------------------
+
+test("Kiswahili: the Kenya pack is translated, labels and caveats follow, ticks keep their ids", () => {
+  const en = buildPlan(byId("2026-11-ecitizen-kenya"), packs, "KE", "en");
+  const sw = buildPlan(byId("2026-11-ecitizen-kenya"), packs, "KE", "sw");
+  assert.equal(sw.lang, "sw");
+  assert.equal(sw.country.translated, true);
+  assert.deepEqual(actionIds(sw), actionIds(en), "same actions in the same order");
+  assert.equal(sw.sections[0].label, "Leo");
+  assert.match(sw.sections[0].actions[0].title, /Funga SIM/);
+  assert.ok(sw.exposed.some((e) => e.label === "Namba ya kitambulisho cha taifa"));
+  assert.ok(sw.caveats.some((c) => /HALIJATHIBITISHWA|bado halijalithibitisha/.test(c)));
+  assert.ok(!sw.caveats.some((c) => /haujatafsiriwa/.test(c)), "no untranslated warning when a translation exists");
+  assert.match(sw.incident.vector, /Kwa madai ya mshambuliaji/);
+  assert.match(sw.incident.status_label, /Imeripotiwa/);
+});
+
+test("Kiswahili with an untranslated pack: Swahili chrome, English steps, and a caveat saying so", () => {
+  const sw = buildPlan(byId("2026-12-vodafone-uk"), packs, "GB", "sw");
+  assert.equal(sw.country.translated, false);
+  assert.equal(sw.country.name, "Uingereza");
+  assert.ok(sw.caveats.some((c) => /haujatafsiriwa/.test(c)));
+  assert.match(sw.sections[0].actions[0].title, /159/);
+  assert.equal(sw.sections[0].label, "Leo");
+});
+
+test("Kiswahili share text and plain text", () => {
+  const sw = buildPlan(byId("2026-11-ecitizen-kenya"), packs, "KE", "sw");
+  const share = renderShareText(sw, "https://example.test/x?country=KE&lang=sw");
+  assert.match(share, /^Umeathiriwa na uvujaji wa data wa eCitizen\? Cha kufanya kwanza \(Kenya\):/);
+  assert.match(share, /Mpango kamili, bure, bila kujisajili: https:\/\/example\.test\/x\?country=KE&lang=sw$/);
+  const plain = renderPlainText(sw);
+  assert.match(plain, /UTAPELI UTAKAVYOONEKANA/);
+  assert.match(plain, /PA KURIPOTI \(KENYA\)/);
+});
+
+test("Kiswahili notice check: verdict and reasons come out in Swahili", () => {
+  const inc = byId("2026-11-ecitizen-kenya");
+  const r = verifyNotice("Dear customer, confirm your PIN within 24 hours at http://ecitizen-verify.co.ke/login", inc, "sw");
+  assert.equal(r.verdict, "likely_scam");
+  assert.match(r.headline, /utapeli/);
+  assert.ok(r.reasons.some((x) => /inafanana na anwani ya eCitizen/.test(x.text)));
+  assert.ok(r.reasons.every((x) => x.key), "every reason carries a key");
+});
+
+test("unknown language code falls back to English", () => {
+  const plan = buildPlan(byId("2026-12-vodafone-uk"), packs, "GB", "xx");
+  assert.equal(plan.lang, "en");
+  assert.equal(plan.sections[0].label, "Today");
 });

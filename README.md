@@ -78,6 +78,10 @@ test/        node:test suite with a feed fixture
 .github/     Pages deploy and feed poller workflows
 ```
 
+## Languages
+
+The pages and plans come in English and Kiswahili; the toggle is in the header of every plan page, `?lang=sw` opens a page in Kiswahili, and the choice is remembered on the device. Everything the site says itself (labels, caveats, headings, the notice checker's verdicts, the share message) lives in `lib/i18n.js`; English is the base and another language overrides what it has. A country pack is translated by adding `packs/<CC>.<lang>.json` with the same action ids, triggers and order as the English pack (`npm run validate` enforces this, so ticked steps survive a language switch); Kenya is done (`packs/KE.sw.json`). A country without a translated pack shows the steps in English under a Kiswahili page and says so. An incident row can carry an `i18n` block with translated free text (`vector`, `exposure_notes`, `what_victim_told_customers`, `services_disrupted`); the eCitizen row has one. To add a language: a table in `lib/i18n.js`, an entry in `LANGS`, then packs and rows as above.
+
 ## Licence
 
 Code: MIT (see `LICENSE`). Data, meaning the incident record in `data/` and the country packs in `packs/`: CC BY 4.0. Reuse either with attribution; corrections are welcome as issues or pull requests, with a source for each change.

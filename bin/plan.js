@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // CLI:
 //   node bin/plan.js --list
-//   node bin/plan.js --incident 2026-12-eurostar-supplier-app --country GB [--json]
+//   node bin/plan.js --incident 2026-12-eurostar-supplier-app --country GB [--lang sw] [--json]
 //   node bin/plan.js --verify notice.txt --incident 2026-12-eurostar-supplier-app
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -22,7 +22,7 @@ if (has("--list") || args.length === 0) {
   for (const i of incidents) {
     console.log(`${i.id.padEnd(46)} ${i.status.padEnd(10)} ${i.victim.country.padEnd(3)} ${i.victim.name}`);
   }
-  if (args.length === 0) console.log("\nUsage: --incident <id> --country <ISO2> [--json] | --verify <file> --incident <id> | --list");
+  if (args.length === 0) console.log("\nUsage: --incident <id> --country <ISO2> [--lang sw] [--json] | --verify <file> --incident <id> [--lang sw] | --list");
   process.exit(0);
 }
 
@@ -33,7 +33,7 @@ if (!incident) { console.error(`No incident with id ${id}. Try --list.`); proces
 if (has("--verify")) {
   const src = flag("--verify");
   const text = existsSync(src) ? readFileSync(src, "utf8") : src;
-  const result = verifyNotice(text, incident);
+  const result = verifyNotice(text, incident, flag("--lang") ?? "en");
   if (has("--json")) { console.log(JSON.stringify(result, null, 2)); process.exit(0); }
   console.log(`${result.verdict.toUpperCase()}: ${result.headline}\n`);
   for (const r of result.reasons) console.log(`  [${r.level}] ${r.text}`);
@@ -42,6 +42,6 @@ if (has("--verify")) {
 }
 
 const country = flag("--country") ?? incident.victim.country;
-const plan = buildPlan(incident, packs, country);
+const plan = buildPlan(incident, packs, country, flag("--lang") ?? "en");
 if (has("--json")) console.log(JSON.stringify(plan, null, 2));
 else console.log(renderMarkdown(plan));

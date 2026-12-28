@@ -42,26 +42,66 @@ function shareUrl() {
   try { return location.href.replace(/#.*$/, ""); } catch (e) { return ""; }
 }
 
+/**
+ * Language toggle in the header. onChange(code, first) runs once at start (first = true) and on every switch.
+ * Also sets <html lang>.
+ */
+function setupLanguage(initial, onChange) {
+  const buttons = [...document.querySelectorAll(".lang-toggle button[data-lang]")];
+  let current = normalizeLang(initial);
+  function select(code, first) {
+    current = normalizeLang(code);
+    document.documentElement.lang = current;
+    for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.lang === current));
+    onChange(current, Boolean(first));
+  }
+  for (const b of buttons) b.addEventListener("click", () => { if (b.dataset.lang !== current) select(b.dataset.lang, false); });
+  select(current, true);
+  return { get current() { return current; }, select };
+}
+
+/** Swap every data-i18n element's text (and data-i18n-placeholder) to the language's page strings. */
+function applyPageStrings(lang, vars) {
+  const S = strings(lang);
+  for (const el of document.querySelectorAll("[data-i18n]")) {
+    const tpl = S.page[el.dataset.i18n];
+    if (tpl) el.textContent = fill(tpl, { ...vars, name: el.dataset.name || (vars && vars.name) });
+  }
+  for (const el of document.querySelectorAll("[data-i18n-top]")) {
+    const v = S[el.dataset.i18nTop];
+    if (typeof v === "string") el.textContent = v;
+  }
+  for (const el of document.querySelectorAll("[data-i18n-placeholder]")) {
+    const tpl = S.page[el.dataset.i18nPlaceholder];
+    if (tpl) el.placeholder = tpl;
+  }
+  for (const t of document.querySelectorAll(".seg button[role=tab][data-country]")) {
+    const code = t.dataset.country;
+    t.textContent = code === "GENERIC" ? S.page.another_country : (S.COUNTRY_NAME[code] ?? t.textContent);
+  }
+}
+
 /** Send button plus a WhatsApp link. The button uses the share sheet where there is one, otherwise copies the message. */
 function shareControls(plan) {
+  const U = strings(plan.lang).ui;
   const text = () => renderShareText(plan, shareUrl());
-  const wa = h("a", { class: "copy", href: "https://wa.me/?text=" + encodeURIComponent(text()), rel: "noopener", target: "_blank" }, "WhatsApp");
-  const btn = h("button", { class: "copy primary-ish", type: "button" }, "Send this plan");
+  const wa = h("a", { class: "copy", href: "https://wa.me/?text=" + encodeURIComponent(text()), rel: "noopener", target: "_blank" }, U.whatsapp);
+  const btn = h("button", { class: "copy primary-ish", type: "button" }, U.send_plan);
   btn.addEventListener("click", async () => {
     const message = text();
-    const reset = (label, ms) => setTimeout(() => (btn.textContent = "Send this plan"), ms || 2000);
+    const reset = (ms) => setTimeout(() => (btn.textContent = U.send_plan), ms || 2000);
     try {
-      if (navigator.share) { await navigator.share({ text: message }); btn.textContent = "Sent"; reset(); return; }
+      if (navigator.share) { await navigator.share({ text: message }); btn.textContent = U.sent; reset(); return; }
     } catch (e) {
       if (e && e.name === "AbortError") return;
     }
     try {
       await navigator.clipboard.writeText(message);
-      btn.textContent = "Copied: message and link";
-      reset(null, 2500);
+      btn.textContent = U.copied_message;
+      reset(2500);
     } catch (e) {
-      btn.textContent = "Use the WhatsApp link";
-      reset(null, 2500);
+      btn.textContent = U.use_whatsapp;
+      reset(2500);
     }
   });
   return h("span", { class: "share" }, btn, " ", wa);
@@ -75,12 +115,14 @@ function channelLine(ch) {
   return line;
 }
 
-function copyButton(getText, label) {
-  const btn = h("button", { class: "copy", type: "button" }, label || "Copy");
+function copyButton(getText, label, U) {
+  U = U || strings("en").ui;
+  label = label || U.copy;
+  const btn = h("button", { class: "copy", type: "button" }, label);
   btn.addEventListener("click", () => {
     const text = getText();
-    const done = () => { btn.textContent = "Copied"; setTimeout(() => (btn.textContent = label || "Copy"), 1600); };
-    const fail = () => { btn.textContent = "Select and copy by hand"; setTimeout(() => (btn.textContent = label || "Copy"), 2500); };
+    const done = () => { btn.textContent = U.copied; setTimeout(() => (btn.textContent = label), 1600); };
+    const fail = () => { btn.textContent = U.copy_fail; setTimeout(() => (btn.textContent = label), 2500); };
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
       else fail();
@@ -96,6 +138,8 @@ function copyButton(getText, label) {
  * @param {string} storageKey  per-page key for ticked steps
  */
 function renderPlanInto(mount, plan, storageKey) {
+  const S = strings(plan.lang);
+  const U = S.ui;
   const done = storage(true, storageKey + ":done") || {};
   mount.replaceChildren();
 
@@ -107,10 +151,10 @@ function renderPlanInto(mount, plan, storageKey) {
   if (top.length) {
     mount.append(h("section", { class: "start-here" },
       h("div", { class: "start-head" },
-        h("h3", null, "Start here"),
-        h("span", { class: "start-tools" }, shareControls(plan), copyButton(() => renderPlainText(plan), "Copy the whole plan as text"))),
+        h("h3", null, U.start_here),
+        h("span", { class: "start-tools" }, shareControls(plan), copyButton(() => renderPlainText(plan), U.copy_plan, U))),
       h("ol", null, top.map((t) => h("li", null, h("a", { href: "#" + t.id }, t.title), h("span", { class: "meta" }, " · " + t.when)))),
-      h("p", { class: "small" }, "Everything below is the full plan. Tick steps off as you go; this page remembers them on this device. Send this plan shares the first steps and a link to this page, with the country already chosen.")
+      h("p", { class: "small" }, U.tick_note)
     ));
   }
 
@@ -122,11 +166,11 @@ function renderPlanInto(mount, plan, storageKey) {
         h("label", { class: "action-head" },
           h("input", { type: "checkbox", checked: Boolean(done[key]), onchange: (e) => { done[key] = e.target.checked; storage(false, storageKey + ":done", done); card.classList.toggle("done", e.target.checked); } }),
           h("h4", null, a.title)),
-        a.matched_on && a.matched_on.length ? h("p", { class: "because" }, "Because this leaked: " + a.matched_on.join(", ")) : null,
+        a.matched_on && a.matched_on.length ? h("p", { class: "because" }, S.text.because + a.matched_on.join(", ")) : null,
         h("p", { class: "why" }, a.why),
         h("ol", { class: "steps" }, a.steps.map((st) => h("li", null, st))),
         channelLine(a.channel),
-        a.script ? h("div", { class: "script" }, h("p", { class: "script-label" }, "What to say"), h("p", null, a.script), copyButton(() => a.script)) : null,
+        a.script ? h("div", { class: "script" }, h("p", { class: "script-label" }, S.text.what_to_say), h("p", null, a.script), copyButton(() => a.script, null, U)) : null,
         a.caveat ? h("p", { class: "small" }, a.caveat) : null
       );
       sec.append(card);
@@ -134,15 +178,15 @@ function renderPlanInto(mount, plan, storageKey) {
     mount.append(sec);
   }
 
-  if (plan.scam_watch.length) mount.append(h("section", { class: "scams" }, h("h3", null, "What the scams will look like"), h("ul", null, plan.scam_watch.map((t) => h("li", null, t)))));
+  if (plan.scam_watch.length) mount.append(h("section", { class: "scams" }, h("h3", null, S.text.scams), h("ul", null, plan.scam_watch.map((t) => h("li", null, t)))));
 
-  if (plan.report_to.length) mount.append(h("section", { class: "report" }, h("h3", null, "Where to report (" + plan.country.name + ")"),
+  if (plan.report_to.length) mount.append(h("section", { class: "report" }, h("h3", null, fill(S.text.report_to, { country: plan.country.name })),
     h("ul", null, plan.report_to.map((r) => h("li", null,
       h("strong", null, r.name), ": " + r.use_for + [r.phone && " · " + r.phone, r.sms && " · SMS " + r.sms, r.email && " · " + r.email, r.whatsapp && " · WhatsApp " + r.whatsapp].filter(Boolean).join(""),
       r.url ? [" · ", h("a", { href: r.url, rel: "noopener", target: "_blank" }, stripUrl(r.url))] : null,
       r.notes ? h("span", { class: "meta" }, " " + r.notes) : null)))));
 
-  mount.append(h("p", { class: "small" }, "Country channels last verified " + formatDate(plan.country.last_verified) + "."));
+  mount.append(h("p", { class: "small" }, fill(S.text.verified, { date: formatDate(plan.country.last_verified, plan.lang) })));
 }
 
 /** Segmented control with arrow-key support. onChange(code) is called on selection. */
@@ -173,17 +217,18 @@ function setupTabs(container, initial, onChange) {
   return { get current() { return current; }, select };
 }
 
-function setupNoticeCheck(getIncident) {
+function setupNoticeCheck(getIncident, getLang) {
   const btn = document.getElementById("check-btn");
   if (!btn) return;
   btn.addEventListener("click", () => {
+    const lang = getLang ? getLang() : "en";
     const text = document.getElementById("notice").value.trim();
     const box = document.getElementById("verdict");
     box.hidden = false;
     box.className = "verdict";
-    if (!text) { box.textContent = "Paste the message first."; return; }
+    if (!text) { box.textContent = strings(lang).verify.paste_first; return; }
     const incident = getIncident();
-    const r = verifyNotice(text, incident);
+    const r = verifyNotice(text, incident, lang);
     box.classList.add("verdict-" + r.verdict);
     box.replaceChildren(
       h("p", { class: "verdict-head" }, r.headline),

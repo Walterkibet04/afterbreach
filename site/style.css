@@ -181,3 +181,8 @@ header.site nav a { margin-left: 0; }
 
 /* long official URLs must wrap on narrow screens rather than widen the page */
 .channel, .report li, .sources li, .verdict { overflow-wrap: anywhere; }
+
+/* language toggle in the header */
+.lang-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-left: 0.8rem; vertical-align: middle; }
+.lang-toggle button { font: 600 0.78rem var(--sans); padding: 0.25em 0.7em; border: 0; background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.lang-toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
