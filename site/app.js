@@ -22,6 +22,51 @@ function h(tag, attrs, ...children) {
 
 function stripUrl(u) { return u.replace(/^https?:\/\//, "").replace(/\/$/, ""); }
 
+/** Read the page's query string as a plain object. */
+function urlParams() {
+  try { return Object.fromEntries(new URLSearchParams(location.search)); } catch (e) { return {}; }
+}
+
+/** Rewrite the query string in place (no reload) so the address bar is a shareable link to this exact plan. */
+function setUrlParams(obj) {
+  try {
+    const q = new URLSearchParams();
+    for (const [k, v] of Object.entries(obj)) if (v !== undefined && v !== null && v !== "") q.set(k, v);
+    const qs = q.toString();
+    history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+  } catch (e) { /* sandboxed or file: URLs */ }
+}
+
+/** The link to share: the page's current address, query string included. */
+function shareUrl() {
+  try { return location.href.replace(/#.*$/, ""); } catch (e) { return ""; }
+}
+
+/** Send button plus a WhatsApp link. The button uses the share sheet where there is one, otherwise copies the message. */
+function shareControls(plan) {
+  const text = () => renderShareText(plan, shareUrl());
+  const wa = h("a", { class: "copy", href: "https://wa.me/?text=" + encodeURIComponent(text()), rel: "noopener", target: "_blank" }, "WhatsApp");
+  const btn = h("button", { class: "copy primary-ish", type: "button" }, "Send this plan");
+  btn.addEventListener("click", async () => {
+    const message = text();
+    const reset = (label, ms) => setTimeout(() => (btn.textContent = "Send this plan"), ms || 2000);
+    try {
+      if (navigator.share) { await navigator.share({ text: message }); btn.textContent = "Sent"; reset(); return; }
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+    }
+    try {
+      await navigator.clipboard.writeText(message);
+      btn.textContent = "Copied: message and link";
+      reset(null, 2500);
+    } catch (e) {
+      btn.textContent = "Use the WhatsApp link";
+      reset(null, 2500);
+    }
+  });
+  return h("span", { class: "share" }, btn, " ", wa);
+}
+
 function channelLine(ch) {
   if (!ch) return null;
   const bits = [ch.name, ch.phone && "phone " + ch.phone, ch.ussd && "dial " + ch.ussd, ch.sms && "SMS " + ch.sms, ch.email, ch.cost].filter(Boolean);
@@ -63,9 +108,9 @@ function renderPlanInto(mount, plan, storageKey) {
     mount.append(h("section", { class: "start-here" },
       h("div", { class: "start-head" },
         h("h3", null, "Start here"),
-        copyButton(() => renderPlainText(plan), "Copy the whole plan as text")),
+        h("span", { class: "start-tools" }, shareControls(plan), copyButton(() => renderPlainText(plan), "Copy the whole plan as text"))),
       h("ol", null, top.map((t) => h("li", null, h("a", { href: "#" + t.id }, t.title), h("span", { class: "meta" }, " · " + t.when)))),
-      h("p", { class: "small" }, "Everything below is the full plan. Tick steps off as you go; this page remembers them on this device.")
+      h("p", { class: "small" }, "Everything below is the full plan. Tick steps off as you go; this page remembers them on this device. Send this plan shares the first steps and a link to this page, with the country already chosen.")
     ));
   }
 

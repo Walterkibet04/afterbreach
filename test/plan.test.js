@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { buildPlan, renderMarkdown, exposedTypes, selectPack } from "../lib/plan.js";
+import { buildPlan, renderMarkdown, renderShareText, exposedTypes, selectPack } from "../lib/plan.js";
 import { verifyNotice, registeredDomain, extractDomains } from "../lib/verify-notice.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -77,9 +77,25 @@ test("unnamed victims get no plan", () => {
 });
 
 test("claimed incidents carry an unverified warning and only free steps", () => {
-  const plan = buildPlan(byId("2026-12-vodafone-uk-claimed"), packs, "GB");
+  const plan = buildPlan(byId("2026-12-bank-of-cyprus-claimed"), packs, "GB");
   assert.ok(plan.caveats.some((c) => /NOT verified/.test(c)));
   assert.equal(plan.incident.status, "claimed");
+});
+
+test("Vodafone UK upgraded from claimed to confirmed: GB plan leads with the bank call and lists what was not exposed", () => {
+  const inc = byId("2026-12-vodafone-uk");
+  assert.equal(inc.status, "confirmed");
+  const plan = buildPlan(inc, packs, "GB");
+  assert.ok(!plan.caveats.some((c) => /NOT verified/.test(c)));
+  assert.ok(actionIds(plan).includes("gb-call-159"));
+  assert.deepEqual(plan.explicitly_not_exposed.map((e) => e.label), ["Passwords", "Payment card numbers"]);
+});
+
+test("Yotpo supply-chain row: notice check names the retailers' domains as well as Yotpo's", () => {
+  const plan = buildPlan(byId("2026-12-yotpo-retail-reviews"), packs, "AU");
+  const verify = plan.sections.flatMap((s) => s.actions).find((a) => a.kind === "verify_notice" || /notice is real/.test(a.title));
+  assert.ok(verify, "verify step present");
+  assert.ok(verify.steps.some((s) => /ikea\.com/.test(s) && /kmart\.com\.au/.test(s)));
 });
 
 test("none_confirmed (CMU) -> only universal actions", () => {
@@ -266,4 +282,23 @@ test("AG Insurance + DE person: national ID and bank account -> police report, S
   assert.ok(ids.includes("de-schufa"));
   assert.ok(ids.includes("de-cards-and-accounts"));
   assert.ok(plan.scam_watch.some((s) => /Lastschriften/.test(s)));
+});
+
+test("share text: first steps, exposure and the link, short enough for a message", () => {
+  const plan = buildPlan(byId("2026-12-vodafone-uk"), packs, "GB");
+  const text = renderShareText(plan, "https://example.test/incidents/2026-12-vodafone-uk.html?country=GB");
+  const lines = text.split("\n");
+  assert.match(lines[0], /^Affected by the Vodafone UK breach\? What to do first \(United Kingdom\):/);
+  assert.match(lines[1], /^1\. /);
+  assert.match(lines[3], /^3\. /);
+  assert.match(text, /Exposed: .*Bank account/);
+  assert.match(lines[lines.length - 1], /^Full plan, free, no sign-up: https:\/\/example\.test\/.*country=GB$/);
+  assert.ok(text.length < 700, `share text is ${text.length} chars`);
+});
+
+test("share text for an undisclosed exposure leaves the Exposed line out", () => {
+  const plan = buildPlan(byId("2026-12-maybank-singapore"), packs, "SG");
+  const text = renderShareText(plan, "https://example.test/x");
+  assert.ok(!/Exposed:/.test(text));
+  assert.match(text, /Full plan/);
 });

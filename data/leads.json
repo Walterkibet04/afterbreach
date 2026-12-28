@@ -1,30 +1,184 @@
 {
   "_about": "Items seen in the news wave that are NOT in incidents.json yet, with the reason. Work this list top to bottom; each one either becomes a row with a primary source or gets dropped. Never promote a lead on the strength of a tweet.",
-  "last_updated": "2026-12-27",
+  "last_updated": "2026-12-28",
   "leads": [
-    { "lead": "Rogers (Canada) customer data compromised", "seen_in": "X posts, late December 2026", "status": "likely stale", "why": "The only Rogers/Fido breach found is from March 2026 (names, contact details, account numbers, language preferences). Outside the window and probably what the posts recycled. Bell Canada (17 Nov 2026) is the Canadian telecom incident in the window." },
-    { "lead": "University of Arizona disables email and other systems after a breach", "seen_in": "X posts", "status": "not found", "why": "No report found. Carnegie Mellon's 18 December AI-assisted attack is confirmed and may be the source of confusion." },
-    { "lead": "New Zealand Police network compromised, files viewed", "seen_in": "X posts", "status": "not found", "why": "Nothing for December 2026. NZ has had a run of breaches since late November (The Spinoff, 17 Dec) and an earlier IMT technical issue (Dec 2025). Check RNZ and police.govt.nz." },
-    { "lead": "50+ Chinese payment processors compromised by AI attacks (Caixin)", "seen_in": "X posts", "status": "not found", "why": "Caixin article not located. Related confirmed campaigns: Chinese-speaking operator stealing 600k+ card records with Strix/Cairn/Hermes (Gambit, Sept 2026, ongoing); South Korean PG companies breach (Sept 2026)." },
-    { "lead": "North Korean hackers used Gemini, ChatGPT, Claude and Grok to steal $400M (WSJ)", "seen_in": "X posts", "status": "not found", "why": "WSJ piece not located. Bloomberg (2 Nov 2026) reported experts' belief that AI was used in the $6.3B Binance heist; that row is in incidents.json with ai_involvement = suspected." },
-    { "lead": "Russian cyber actors disrupt GPS on British passenger flights (Telegraph)", "seen_in": "X posts", "status": "out of scope", "why": "GPS interference, not a data breach; nothing for an affected person to do. Could live in a separate 'disruption' feed later." },
-    { "lead": "bpost (Belgium) cyberattack", "seen_in": "Brussels Signal, 22 Dec 2026", "status": "needs date and detail", "why": "Spokesperson said too early to know whether data was stolen; bol.com cut digital links. Capture bpost's own notice and the date." },
-    { "lead": "Carrefour Belgium hit again", "seen_in": "Brussels Signal, 22 Dec 2026", "status": "needs detail" },
-    { "lead": "Université libre de Bruxelles (ULB), 7 December", "seen_in": "Brussels Signal, 22 Dec 2026", "status": "needs detail" },
-    { "lead": "Woolworths New Zealand second incident (19 Dec)", "seen_in": "Insurance Business NZ", "status": "in notes of the Woolworths row", "why": "Split into its own row once Woolworths gives data types and counts for NZ." },
-    { "lead": "Germany: Artex-linked breaches at banks, software companies, critical infrastructure", "seen_in": "OECD AI Incidents Monitor, 7 Dec 2026 (AI-generated summary)", "status": "needs primary sources", "why": "OECD entries are machine-summarised. Find BSI advisories or named victims." },
-    { "lead": "Indonesia: ARTEX attacks on financial and critical infrastructure", "seen_in": "OECD AI Incidents Monitor, 30 Nov 2026", "status": "needs primary sources" },
-    { "lead": "Bitrise, Chainstack, Ardor disclosures with ARTEX artifacts ('harness leaks')", "seen_in": "CSA research note, 27 Nov 2026 (citing Wiz)", "status": "needs dates and victim statements" },
-    { "lead": "ConnectWise customers' Microsoft 365 via stolen cloud-backup credentials (ARTEX)", "seen_in": "AI Incident Database #1782 (Microsoft report, 15 Oct 2026)", "status": "outside 60-day window", "why": "Keep for the backfill; strong primary source (Microsoft)." },
-    { "lead": "South Korean financial institutions breached with ARTEX (KB Kookmin Bank), 7 Oct 2026", "seen_in": "AIID #1781, CrowdStrike", "status": "outside 60-day window", "why": "Backfill candidate; first widely reported criminal use of ARTEX." },
-    { "lead": "AdvancedMD and WellSky outages (US healthcare IT), December 2026", "seen_in": "Healthcare IT News roundup, 22 Dec", "status": "needs detail", "why": "AdvancedMD 'mostly offline', e-prescribing workarounds. Patients of their customers are affected indirectly." },
-    { "lead": "Roche investigating cyberattack with leak threat", "seen_in": "Beinsure sidebar, Dec 2026", "status": "needs detail" },
-    { "lead": "Monash IVF cyberattack", "seen_in": "Beinsure sidebar, Dec 2026", "status": "needs detail", "why": "Health data; AU pack needed." },
-    { "lead": "Kmart (Yotpo) data breach, Australia", "seen_in": "Beinsure sidebar, Dec 2026", "status": "needs detail" },
-    { "lead": "APEXX Global breach exposing Ryanair and Jet2 customer data", "seen_in": "SQ Magazine, 22 Dec", "status": "needs detail", "why": "Payments supplier; UK/IE travellers; GB pack applies." },
-    { "lead": "1Password November security breach linked to a fake job interview", "seen_in": "BleepingComputer related links, Dec 2026", "status": "needs detail" },
-    { "lead": "NRG Energy, easyDNS, European Commission EU Academy, McDonald's Japan breaches", "seen_in": "BleepingComputer related links, Dec 2026", "status": "needs detail" },
-    { "lead": "Swiss Federal Cybersecurity Office: 29 incidents involving AI agents since November", "seen_in": "ForkLog, 25 Dec", "status": "statistic, not an incident", "why": "Useful for the weekly chart, not a row." },
-    { "lead": "Korea: wave of attacks on banks, state utility and justice ministry in recent months", "seen_in": "Gulf Times / Reuters, 25 Dec", "status": "needs named incidents" }
+    {
+      "lead": "Rogers (Canada) customer data compromised",
+      "seen_in": "X posts, late December 2026",
+      "status": "likely stale",
+      "why": "The only Rogers/Fido breach found is from March 2026 (names, contact details, account numbers, language preferences). Outside the window and probably what the posts recycled. Bell Canada (17 Nov 2026) is the Canadian telecom incident in the window."
+    },
+    {
+      "lead": "University of Arizona disables email and other systems after a breach",
+      "seen_in": "X posts",
+      "status": "not found",
+      "why": "No report found. Carnegie Mellon's 18 December AI-assisted attack is confirmed and may be the source of confusion."
+    },
+    {
+      "lead": "New Zealand Police network compromised, files viewed",
+      "seen_in": "X posts",
+      "status": "not found",
+      "why": "Nothing for December 2026. NZ has had a run of breaches since late November (The Spinoff, 17 Dec) and an earlier IMT technical issue (Dec 2025). Check RNZ and police.govt.nz."
+    },
+    {
+      "lead": "50+ Chinese payment processors compromised by AI attacks (Caixin)",
+      "seen_in": "X posts",
+      "status": "not found",
+      "why": "Caixin article not located. Related confirmed campaigns: Chinese-speaking operator stealing 600k+ card records with Strix/Cairn/Hermes (Gambit, Sept 2026, ongoing); South Korean PG companies breach (Sept 2026)."
+    },
+    {
+      "lead": "North Korean hackers used Gemini, ChatGPT, Claude and Grok to steal $400M (WSJ)",
+      "seen_in": "X posts",
+      "status": "not found",
+      "why": "WSJ piece not located. Bloomberg (2 Nov 2026) reported experts' belief that AI was used in the $6.3B Binance heist; that row is in incidents.json with ai_involvement = suspected."
+    },
+    {
+      "lead": "Russian cyber actors disrupt GPS on British passenger flights (Telegraph)",
+      "seen_in": "X posts",
+      "status": "out of scope",
+      "why": "GPS interference, not a data breach; nothing for an affected person to do. Could live in a separate 'disruption' feed later."
+    },
+    {
+      "lead": "bpost (Belgium) cyberattack",
+      "seen_in": "Brussels Signal, 22 Dec 2026",
+      "status": "needs date and detail",
+      "why": "Spokesperson said too early to know whether data was stolen; bol.com cut digital links. Capture bpost's own notice and the date."
+    },
+    {
+      "lead": "Carrefour Belgium hit again",
+      "seen_in": "Brussels Signal, 22 Dec 2026",
+      "status": "needs detail"
+    },
+    {
+      "lead": "Université libre de Bruxelles (ULB), 7 December",
+      "seen_in": "Brussels Signal, 22 Dec 2026",
+      "status": "needs detail"
+    },
+    {
+      "lead": "Woolworths New Zealand second incident (19 Dec)",
+      "seen_in": "Insurance Business NZ",
+      "status": "in notes of the Woolworths row",
+      "why": "Split into its own row once Woolworths gives data types and counts for NZ."
+    },
+    {
+      "lead": "Germany: Artex-linked breaches at banks, software companies, critical infrastructure",
+      "seen_in": "OECD AI Incidents Monitor, 7 Dec 2026 (AI-generated summary)",
+      "status": "needs primary sources",
+      "why": "OECD entries are machine-summarised. Find BSI advisories or named victims."
+    },
+    {
+      "lead": "Indonesia: ARTEX attacks on financial and critical infrastructure",
+      "seen_in": "OECD AI Incidents Monitor, 30 Nov 2026",
+      "status": "needs primary sources"
+    },
+    {
+      "lead": "Bitrise, Chainstack, Ardor disclosures with ARTEX artifacts ('harness leaks')",
+      "seen_in": "CSA research note, 27 Nov 2026 (citing Wiz)",
+      "status": "needs dates and victim statements"
+    },
+    {
+      "lead": "ConnectWise customers' Microsoft 365 via stolen cloud-backup credentials (ARTEX)",
+      "seen_in": "AI Incident Database #1782 (Microsoft report, 15 Oct 2026)",
+      "status": "outside 60-day window",
+      "why": "Keep for the backfill; strong primary source (Microsoft)."
+    },
+    {
+      "lead": "South Korean financial institutions breached with ARTEX (KB Kookmin Bank), 7 Oct 2026",
+      "seen_in": "AIID #1781, CrowdStrike",
+      "status": "outside 60-day window",
+      "why": "Backfill candidate; first widely reported criminal use of ARTEX."
+    },
+    {
+      "lead": "AdvancedMD and WellSky outages (US healthcare IT), December 2026",
+      "seen_in": "Healthcare IT News roundup, 22 Dec",
+      "status": "needs detail",
+      "why": "AdvancedMD 'mostly offline', e-prescribing workarounds. Patients of their customers are affected indirectly."
+    },
+    {
+      "lead": "Roche investigating cyberattack with leak threat",
+      "seen_in": "Beinsure sidebar, Dec 2026",
+      "status": "needs detail"
+    },
+    {
+      "lead": "Monash IVF cyberattack",
+      "seen_in": "Beinsure sidebar, Dec 2026",
+      "status": "needs detail",
+      "why": "Health data; AU pack needed."
+    },
+    {
+      "lead": "Kmart (Yotpo) data breach, Australia",
+      "seen_in": "Beinsure sidebar, Dec 2026",
+      "status": "promoted",
+      "why": "Now row 2026-12-yotpo-retail-reviews (Yotpo supply-chain breach: IKEA, Kmart, David Jones and others)."
+    },
+    {
+      "lead": "APEXX Global breach exposing Ryanair and Jet2 customer data",
+      "seen_in": "SQ Magazine, 22 Dec",
+      "status": "needs detail",
+      "why": "Payments supplier; UK/IE travellers; GB pack applies."
+    },
+    {
+      "lead": "1Password November security breach linked to a fake job interview",
+      "seen_in": "BleepingComputer related links, Dec 2026",
+      "status": "needs detail"
+    },
+    {
+      "lead": "NRG Energy, easyDNS, European Commission EU Academy, McDonald's Japan breaches",
+      "seen_in": "BleepingComputer related links, Dec 2026",
+      "status": "needs detail"
+    },
+    {
+      "lead": "Swiss Federal Cybersecurity Office: 29 incidents involving AI agents since November",
+      "seen_in": "ForkLog, 25 Dec",
+      "status": "statistic, not an incident",
+      "why": "Useful for the weekly chart, not a row."
+    },
+    {
+      "lead": "Korea: wave of attacks on banks, state utility and justice ministry in recent months",
+      "seen_in": "Gulf Times / Reuters, 25 Dec",
+      "status": "needs named incidents"
+    },
+    {
+      "lead": "Vodafone UK, 22 December intrusion, under 25,000 customers",
+      "seen_in": "X posts 27 Dec; press 27–28 Dec",
+      "status": "promoted",
+      "why": "Confirmed by Vodafone's statement and customer emails on 27 December; now row 2026-12-vodafone-uk (replaced the claimed row)."
+    },
+    {
+      "lead": "Mistral AI second breach / Le Chat users' files and chats",
+      "seen_in": "feed poller, 28 Dec",
+      "status": "disputed, not added",
+      "why": "A seller claims Mistral's source code and a second breach after May 2026; Mistral says its investigation found no new unauthorised access and no customer data has surfaced in analysed samples. Nothing for a user to act on yet."
+    },
+    {
+      "lead": "Zambia passports and immigration systems hacked",
+      "seen_in": "feed poller, 28 Dec",
+      "status": "denied by government",
+      "why": "Home Affairs minister told Parliament on 17 December 2026 the claims are false; stemmed from a researcher's vulnerability claims about several countries' immigration systems. No breach to act on."
+    },
+    {
+      "lead": "Saraswat Bank and Axis Bank cyber incidents",
+      "seen_in": "Tempo.co headline, 28 Dec",
+      "status": "not found",
+      "why": "No disclosure by either bank found. The Indian December incidents with disclosures (Kotak, Bank of Maharashtra, Punjab & Sind, Bank of India, CSB) are in row 2026-12-india-banks-wave."
+    },
+    {
+      "lead": "Supré (Cotton On Group) checkout card-skimming, Australia",
+      "seen_in": "Electrolux coverage, 26 Dec",
+      "status": "needs detail",
+      "why": "Described as an earlier Australian payment-data breach found by the same researchers. Needs Supré's statement, dates and the data involved."
+    },
+    {
+      "lead": "Polish energy firms hacked",
+      "seen_in": "SecurityWeek roundup, 26 Dec",
+      "status": "out of scope",
+      "why": "Operational systems, no consumer data reported."
+    },
+    {
+      "lead": "Australian government agencies pausing online services over the holidays",
+      "seen_in": "BleepingComputer, 26 Dec",
+      "status": "context, not an incident",
+      "why": "Precautionary pause; no breach disclosed."
+    }
   ]
 }

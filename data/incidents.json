@@ -1176,50 +1176,94 @@
     "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
   },
   {
-    "id": "2026-12-vodafone-uk-claimed",
+    "id": "2026-12-vodafone-uk",
     "victim": {
       "name": "Vodafone UK",
       "named": true,
-      "aliases": ["VodafoneThree"],
+      "aliases": ["VodafoneThree", "Vodafone"],
       "sector": "telecom",
       "country": "GB",
       "website": "https://www.vodafone.co.uk",
-      "official_domains": ["vodafone.co.uk"],
-      "official_channels": ["vodafone.co.uk/newscentre"]
+      "official_domains": ["vodafone.co.uk", "vodafone.com"],
+      "official_channels": ["Email to affected customers (27 December 2026)", "vodafone.co.uk/newscentre"]
     },
     "countries_affected": ["GB"],
-    "timeline": { "first_public": "2026-12-27", "last_updated": "2026-12-27" },
-    "status": "claimed",
-    "status_basis": ["social_media"],
-    "attack": { "type": "data_theft", "ai_involvement": "not_stated" },
-    "impact": { "people_affected": 25000, "people_affected_qualifier": "up_to", "people_affected_basis": "social_media" },
-    "exposure": {
-      "data_types": ["name", "email", "bank_account", "payment_card_partial"],
-      "basis": "threat_actor_claim",
-      "notes": "Posts on X on 27 December describe a Vodafone UK attack detected on 22 December affecting fewer than 25,000 customers, with email, personal information, bank sort codes and partial card details. No Vodafone statement, regulator notice or reputable report was found on 27 December. The data types described closely match Vodafone UK's October 2015 incident (1,827 customers; names, numbers, sort codes, last four digits of accounts), so treat as unverified until the Vodafone newsroom confirms."
+    "timeline": {
+      "detected": "2026-12-22",
+      "first_public": "2026-12-27",
+      "victim_confirmed": "2026-12-27",
+      "notices_sent": "2026-12-27",
+      "last_updated": "2026-12-28"
     },
-    "customer_notice": { "issued": "unknown" },
+    "status": "confirmed",
+    "status_basis": ["victim_statement_via_press"],
+    "attack": {
+      "type": "intrusion",
+      "vector": "Vodafone says an unauthorised third party accessed limited parts of its digital environment; it has not said how. The network and communication services were not affected.",
+      "ai_involvement": "not_stated"
+    },
+    "impact": {
+      "people_affected": 25000,
+      "people_affected_qualifier": "up_to",
+      "people_affected_basis": "victim_statement_via_press",
+      "services_disrupted": [],
+      "customer_funds_affected": "unknown"
+    },
+    "exposure": {
+      "data_types": ["name", "email", "phone", "postal_address", "bank_account", "payment_card_partial"],
+      "basis": "victim_statement_via_press",
+      "explicitly_not_exposed": ["password_plaintext", "payment_card_full"],
+      "notes": "Vodafone's public statement says the data differs from customer to customer and that it has written to everyone affected with what was involved. The customer emails, as quoted by the press, list contact details, bank account numbers and sort codes, and partial payment card details, and say PINs, online banking logins and passwords were not involved. Read your own email for the exact list; the plan below covers the widest case."
+    },
+    "customer_notice": {
+      "issued": "yes",
+      "date": "2026-12-27",
+      "channels": ["email"],
+      "what_victim_told_customers": "Vodafone emailed affected customers on 27 December with what may have been exposed, what it has done, and steps to take. It says it has seen no further suspicious activity since taking the affected systems offline."
+    },
     "sources": [
       {
-        "type": "social_media",
-        "publisher": "@coinbureau on X",
-        "title": "Vodafone confirms a cyberattack affecting nearly 25,000 customers (post)",
-        "url": "https://x.com/coinbureau/status/2137250911890157810",
-        "date": "2026-12-27",
-        "supports": ["status"]
+        "type": "victim_statement_via_press",
+        "publisher": "Asume Tech (quoting Vodafone's statement)",
+        "title": "Vodafone UK Cyberattack Exposed Bank Details of Some Customers: What Was Taken and What to Do",
+        "url": "https://asumetech.com/2026/12/28/vodafone-uk-cyberattack-bank-details-25000-customers/",
+        "date": "2026-12-28",
+        "quote": "Our investigation confirmed that an unauthorised third party accessed limited information about some customers",
+        "supports": ["status", "timeline.detected", "impact.people_affected", "attack.vector"]
+      },
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "Market Intel Labs (quoting Vodafone's statement and customer email)",
+        "title": "Vodafone Confirms Cyberattack, Emails UK Customers Five Days Later",
+        "url": "https://marketintellabs.com/research/vodafone-cyberattack-uk-customer-data",
+        "date": "2026-12-28",
+        "quote": "unauthorised access to limited parts of our digital environment",
+        "supports": ["exposure.explicitly_not_exposed", "customer_notice.date"]
       },
       {
         "type": "reputable_media",
-        "publisher": "IT Pro (2015 incident, for comparison)",
-        "title": "Hackers steal nearly 2,000 Vodafone customer accounts",
-        "url": "https://www.itpro.com/hacking/25524/hackers-steal-nearly-2000-vodafone-customer-accounts",
-        "date": "2015-11-02",
-        "quote": "The personal details of 1,827 Vodafone customers were stolen by hackers last week",
-        "supports": ["exposure.notes"]
+        "publisher": "TechQuire (citing PA, the Guardian and ISPreview)",
+        "title": "Vodafone UK confirms data breach days before Christmas affecting fewer than 25,000 customers",
+        "url": "https://tech-quire.com/articles/vodafone-uk-pre-christmas-breach/",
+        "date": "2026-12-27",
+        "supports": ["impact.people_affected", "exposure.data_types", "timeline.first_public"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Cryptonews (summarising the customer email)",
+        "title": "Vodafone UK cyberattack may have exposed data of 25,000 customers",
+        "url": "https://cryptonews.net/news/security/33953432/",
+        "date": "2026-12-28",
+        "supports": ["exposure.data_types"]
       }
     ],
-    "notes": "Check vodafone.co.uk/newscentre and the ICO. Upgrade or delete.",
-    "review": { "needs_human_review": true, "drafted_at": "2026-12-27", "review_notes": "Unverified. Do not publish a plan page for this row until confirmed." }
+    "related": [],
+    "notes": "This row replaces the 27 December 'claimed' entry, which rested on X posts alone; Vodafone confirmed the incident the same day and the press carried its statement on 27 and 28 December. Still to add on review: Vodafone's own newscentre statement URL and any ICO entry. Not to be confused with Vodafone UK's October 2015 incident (1,827 customers).",
+    "review": {
+      "needs_human_review": true,
+      "drafted_at": "2026-12-28",
+      "review_notes": "Replace the secondary sources with the Vodafone newscentre page and a national outlet (Sky News, Guardian, PA) once their URLs are to hand; the facts match across all of them."
+    }
   },
   {
     "id": "2026-12-bank-of-cyprus-claimed",
@@ -1343,6 +1387,447 @@
       }
     ],
     "notes": "Status stays at reported until the government or the Office of the Data Protection Commissioner confirms that data left eCitizen and says what it was. If that happens, move to confirmed and change exposure.basis. The date on the second Nation article is approximate (the page could not be fetched); check it on review. Separate from the Business Registration Service breach the ODPC was investigating earlier in 2026.",
+    "review": {
+      "needs_human_review": true,
+      "drafted_at": "2026-12-28"
+    }
+  },
+  {
+    "id": "2026-12-maybank-singapore",
+    "victim": {
+      "name": "Maybank Singapore",
+      "named": true,
+      "aliases": ["Maybank2u SG", "Malayan Banking Singapore"],
+      "sector": "finance",
+      "country": "SG",
+      "website": "https://www.maybank2u.com.sg",
+      "official_domains": ["maybank2u.com.sg", "maybank.com.sg", "maybank.com"],
+      "official_channels": ["Notice on maybank2u.com.sg (27 December 2026)", "Direct contact with affected customers"]
+    },
+    "countries_affected": ["SG"],
+    "timeline": {
+      "detected": "2026-12-24",
+      "first_public": "2026-12-25",
+      "victim_confirmed": "2026-12-27",
+      "last_updated": "2026-12-28"
+    },
+    "status": "confirmed",
+    "status_basis": ["victim_statement_via_press"],
+    "attack": {
+      "type": "fraudulent_transactions",
+      "vector": "Unauthorised fund transfers from individual customers' accounts through the Maybank2u SG web banking platform. The bank has not said how access was gained.",
+      "ai_involvement": "not_stated"
+    },
+    "impact": {
+      "people_affected": 1160,
+      "people_affected_qualifier": "approx",
+      "people_affected_basis": "victim_statement_via_press",
+      "services_disrupted": ["Maybank2u SG web banking (access restricted from 25 December)", "Online transfer limits cut for app users"],
+      "money_lost_usd": 174640,
+      "money_lost_qualifier": "confirmed",
+      "customer_funds_affected": "yes"
+    },
+    "exposure": {
+      "data_types": [],
+      "basis": "not_disclosed",
+      "notes": "The bank has said about 1,160 customers were affected and that 138 of them had money moved out of their accounts without authorisation (S$227,000 in total), which it will reimburse. It has not said what customer data, if any, was accessed. Treat your account credentials as compromised until the bank says otherwise."
+    },
+    "customer_notice": {
+      "issued": "yes",
+      "date": "2026-12-27",
+      "channels": ["website", "press"],
+      "what_victim_told_customers": "Affected customers have been contacted; those who lost money to unauthorised transfers will be reimbursed. Web banking access is restricted and online transfer limits for app users have been lowered until further notice. Mobile banking, cards and ATMs remain available."
+    },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "Bloomberg",
+        "title": "Maybank Singapore Cyberattack Triggers Unauthorized Transfers",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-27/maybank-singapore-cyberattack-triggers-unauthorized-transfers",
+        "date": "2026-12-27",
+        "quote": "138 experienced unauthorized fund transfers",
+        "supports": ["status", "impact.people_affected", "impact.money_lost_usd", "customer_notice.what_victim_told_customers"]
+      },
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "The Edge Malaysia",
+        "title": "Maybank Singapore's banking platform hit by cyberattack, resulting in S$227,000 in unauthorised fund transfers",
+        "url": "https://theedgemalaysia.com/node/831087",
+        "date": "2026-12-28",
+        "supports": ["timeline.detected", "impact.services_disrupted", "customer_notice.date"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "The Straits Times",
+        "title": "Maybank Singapore cyberattack: 138 customers lose $227,000",
+        "url": "https://sg.headtopics.com/news/maybank-singapore-cyberattack-138-customers-lose-227-000-91072974",
+        "date": "2026-12-27",
+        "supports": ["impact.services_disrupted"]
+      }
+    ],
+    "notes": "Singapore has no country pack yet, so the generic plan runs. S$227,000 converted at Bloomberg's figure of US$174,640. The Straits Times link is a syndication copy; replace with straitstimes.com on review.",
+    "review": {
+      "needs_human_review": true,
+      "drafted_at": "2026-12-28"
+    }
+  },
+  {
+    "id": "2026-12-electrolux-australia-skimmer",
+    "victim": {
+      "name": "Electrolux Australia online stores",
+      "named": true,
+      "aliases": ["Electrolux", "Westinghouse", "AEG Australia", "Vintec", "BeefEater", "Unilux"],
+      "sector": "retail",
+      "country": "AU",
+      "website": "https://www.electrolux.com.au",
+      "official_domains": ["electrolux.com.au", "westinghouse.com.au", "aeg.com.au", "vintec.com", "beefeaterbbq.com", "unilux.com.au", "electroluxgroup.com"],
+      "official_channels": ["Statements to the press (ABC News, ChannelNews)", "Brand websites"]
+    },
+    "countries_affected": ["AU"],
+    "timeline": {
+      "attack_window_start": "2026-11-30",
+      "attack_window_end": "2026-12-25",
+      "detected": "2026-12-24",
+      "first_public": "2026-12-25",
+      "victim_confirmed": "2026-12-25",
+      "last_updated": "2026-12-28"
+    },
+    "status": "confirmed",
+    "status_basis": ["victim_statement_via_press"],
+    "attack": {
+      "type": "intrusion",
+      "vector": "Digital card skimming: malicious code inserted into the genuine checkout pages of Electrolux Group's Australian brand stores, capturing card details as shoppers paid. Researchers traced the code to 30 November and found it still running on 25 December; Electrolux then switched off the payment gateways on all its Australian sites.",
+      "ai_involvement": "not_stated"
+    },
+    "impact": {
+      "people_affected": null,
+      "people_affected_qualifier": "unknown",
+      "services_disrupted": ["Online payments on Electrolux, Westinghouse, AEG, Vintec, BeefEater and Unilux Australian stores (suspended)"],
+      "customer_funds_affected": "unknown"
+    },
+    "exposure": {
+      "data_types": ["payment_card_full", "name", "postal_address", "email"],
+      "basis": "media_citing_victim",
+      "notes": "Electrolux has confirmed it is investigating whether customer payment information was compromised and has not yet said how many orders were affected. A checkout skimmer captures what the form captures: card number, expiry and security code, plus the name and billing address typed alongside. If you paid by card on one of these sites between late November and 25 December 2026, treat the card as exposed; a new card is the fix."
+    },
+    "customer_notice": {
+      "issued": "unknown",
+      "channels": ["press"],
+      "what_victim_told_customers": "As a precautionary measure, payment gateways on all sites are stopped until a full investigation is complete."
+    },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "ChannelNews",
+        "title": "Electrolux Australia Hit By Cyberattack, Five Appliance Websites Compromised As Earlier Ransomware Claims Emerge",
+        "url": "https://www.channelnews.com.au/electrolux-australia-hit-by-cyberattack-five-appliance-websites-compromised-as-earlier-ransomware-claims-emerge/",
+        "date": "2026-12-26",
+        "quote": "we have stopped access to the payment gateways on all sites until we are able to complete a full investigation",
+        "supports": ["status", "impact.services_disrupted", "attack.vector", "timeline.attack_window_start"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Beinsure (summarising ABC News and researcher findings)",
+        "title": "Electrolux suspends online payments after card-skimming attack",
+        "url": "https://beinsure.com/news/electrolux-suspends-online-payments-after-card-skimming-attack/",
+        "date": "2026-12-26",
+        "supports": ["timeline.victim_confirmed", "exposure.notes", "timeline.attack_window_end"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Karlobag.eu (citing ABC News)",
+        "title": "Electrolux suspends online payments at five Australian stores over suspected card data theft",
+        "url": "https://karlobag.eu/en/technology/electrolux-suspends-online-payments-at-five-australian-stores-over-suspected-car-j2kff/",
+        "date": "2026-12-26",
+        "supports": ["attack.vector"]
+      }
+    ],
+    "notes": "Separate from the Emperador ransomware group's September 2026 claims against Electrolux Group, which the company has not confirmed. The exposure list is the category Electrolux itself says it is investigating; the count is unknown. Replace the secondary sources with the ABC News article on review.",
+    "review": {
+      "needs_human_review": true,
+      "drafted_at": "2026-12-28"
+    }
+  },
+  {
+    "id": "2026-12-yotpo-retail-reviews",
+    "victim": {
+      "name": "Yotpo (reviews and loyalty platform used by IKEA, Kmart, David Jones and other retailers)",
+      "named": true,
+      "aliases": ["Yotpo", "IKEA Yotpo breach", "Kmart Yotpo breach", "David Jones Yotpo breach"],
+      "sector": "technology",
+      "country": "US",
+      "website": "https://www.yotpo.com",
+      "official_domains": ["yotpo.com", "ikea.com", "kmart.com.au", "davidjones.com"],
+      "official_channels": ["Yotpo notice of security incident", "Emails from each retailer to its own customers (IKEA, Kmart, David Jones and others)"]
+    },
+    "countries_affected": ["AU", "NZ", "US", "FI", "DE", "NL", "DK", "CH", "SG"],
+    "timeline": {
+      "detected": "2026-12-10",
+      "first_public": "2026-12-16",
+      "victim_confirmed": "2026-12-17",
+      "notices_sent": "2026-12-22",
+      "last_updated": "2026-12-28"
+    },
+    "status": "confirmed",
+    "status_basis": ["victim_statement_via_press"],
+    "attack": {
+      "type": "data_theft",
+      "vector": "Unauthorised access to Yotpo's systems, with retailer customer data accessed and downloaded. Yotpo says the access was contained as of 14 December.",
+      "ai_involvement": "not_stated"
+    },
+    "impact": {
+      "people_affected": null,
+      "people_affected_qualifier": "unknown",
+      "services_disrupted": [],
+      "customer_funds_affected": "no"
+    },
+    "exposure": {
+      "data_types": ["name", "email", "phone", "purchase_history"],
+      "basis": "victim_statement_via_press",
+      "explicitly_not_exposed": ["password_plaintext", "payment_card_full", "postal_address"],
+      "notes": "What leaked differs by retailer, because each store sent Yotpo different fields. IKEA says reviewers' names or nicknames and email addresses, and in some countries order details, with 723,000 people affected in Switzerland alone; Kmart says names and online order details but not phone numbers, addresses, passwords or payment data; other retailers' notices list phone numbers and purchase details. Payment data and passwords were not held by Yotpo. Your own retailer's email is the exact list."
+    },
+    "customer_notice": {
+      "issued": "yes",
+      "date": "2026-12-22",
+      "channels": ["email", "website"],
+      "what_victim_told_customers": "Retailers are emailing affected customers; IKEA says customers who left a review in 2024 or earlier may be affected. Expect fake order, refund and review messages that use your real name and purchase."
+    },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "Anadolu Agency",
+        "title": "IKEA confirms customer data stolen in cyberattack on third-party provider",
+        "url": "https://aa.com.tr/en/world/ikea-confirms-customer-data-stolen-in-cyberattack-on-third-party-provider/4166669",
+        "date": "2026-12-22",
+        "supports": ["status"]
+      },
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "International Business Times UK",
+        "title": "Left an IKEA Review Before 2025? Hackers May Now Have Your Name and Email, Furniture Giant Confirms",
+        "url": "https://www.ibtimes.co.uk/ikea-customer-data-breach-yotpo-review-provider-1840160",
+        "date": "2026-12-22",
+        "supports": ["timeline.detected", "timeline.first_public", "timeline.victim_confirmed", "attack.vector", "exposure.data_types"]
+      },
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "Beinsure (quoting Kmart and Yotpo)",
+        "title": "Kmart Yotpo data breach exposes customer details amid cyber attacks in Australia",
+        "url": "https://beinsure.com/news/kmart-yotpo-data-breach-exposes-customer-details-amid-cyber-attacks-in-australia/",
+        "date": "2026-12-23",
+        "supports": ["exposure.explicitly_not_exposed", "exposure.notes"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "The Star (Bloomberg)",
+        "title": "Global data breach snares some of the world's biggest brands",
+        "url": "https://www.thestar.com.my/tech/tech-news/2026/12/24/global-data-breach-snares-some-of-the-worlds-biggest-brands",
+        "date": "2026-12-24",
+        "quote": "Affected customers received a summary of the relevant data for each of their stores",
+        "supports": ["countries_affected", "exposure.data_types"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "SmartCompany",
+        "title": "IKEA joins Kmart, David Jones and more in Yotpo cyber breach",
+        "url": "https://www.smartcompany.com.au/information-technology/ikea-australia-kmart-david-jones-yotpo-cyber-breach/",
+        "date": "2026-12-22",
+        "supports": ["victim.aliases", "customer_notice.what_victim_told_customers"]
+      }
+    ],
+    "notes": "A supply-chain breach: the retailer you shopped with is the one that will email you, so the notice-check step uses the retailer's domain as well as Yotpo's. The affected-country list is from retailers' notices so far (Ingka Group in Australia, Finland, Germany, the Netherlands, Denmark and Switzerland; Kmart and David Jones in Australia; businesses in the US and New Zealand) and will grow. No overall count exists.",
+    "review": {
+      "needs_human_review": true,
+      "drafted_at": "2026-12-28",
+      "review_notes": "Add Yotpo's own incident notice URL and each retailer's notice as they are found."
+    }
+  },
+  {
+    "id": "2026-12-bangladesh-banks-wave",
+    "victim": {
+      "name": "Bangladesh banks and Nagad (December 2026 wave)",
+      "named": true,
+      "aliases": ["Sonali Bank", "Janata Bank", "Agrani Bank", "Bangladesh Krishi Bank", "Bangladesh Development Bank", "Islami Bank Bangladesh", "Dutch-Bangla Bank", "Prime Bank", "ONE Bank", "Padma Bank", "NRB Bank", "Citizens Bank", "Meridian Finance", "Nagad"],
+      "sector": "finance",
+      "country": "BD",
+      "website": "https://www.bb.org.bd",
+      "official_domains": ["bb.org.bd"],
+      "official_channels": ["Bangladesh Bank press statements", "Each bank's own website and branches"]
+    },
+    "countries_affected": ["BD"],
+    "timeline": {
+      "attack_window_start": "2026-11-30",
+      "detected": "2026-12-20",
+      "first_public": "2026-12-20",
+      "victim_confirmed": "2026-12-22",
+      "last_updated": "2026-12-28"
+    },
+    "status": "confirmed",
+    "status_basis": ["government_advisory", "victim_statement_via_press"],
+    "attack": {
+      "type": "fraudulent_transactions",
+      "vector": "Bangladesh Bank says the attack began on 30 November by exploiting a GeoServer vulnerability (CVE-2024-36401) on a government research council's infrastructure, then reached bank systems in early December; money was moved out of customer accounts at several banks and into thousands of mobile-money accounts. Around half of the country's lenders suspended online banking from 20 December.",
+      "ai_involvement": "not_stated"
+    },
+    "impact": {
+      "people_affected": null,
+      "people_affected_qualifier": "unknown",
+      "services_disrupted": ["Online and app banking suspended at roughly half of Bangladesh's banks from 20 December (partially restored from 21 December)"],
+      "customer_funds_affected": "yes"
+    },
+    "exposure": {
+      "data_types": [],
+      "basis": "not_disclosed",
+      "notes": "Bangladesh Bank named 14 institutions (12 banks, Meridian Finance and Nagad). It says customer money was taken from several of them, the largest loss at Bangladesh Krishi Bank at about Tk 27 crore, and that the stolen funds were frozen inside the country's banking channels. Its preliminary forensics for 30 November to 21 December found no clear evidence of personal or financial data theft. Banks have been told to compensate customers whose money was lost through the banks' failures. Citizens Bank denies being attacked; Nagad says attempts on its network were blocked."
+    },
+    "customer_notice": {
+      "issued": "yes",
+      "date": "2026-12-22",
+      "channels": ["press", "website"],
+      "what_victim_told_customers": "Bangladesh Bank says deposits are safe, stolen funds have been frozen, and banks must compensate customers for losses caused by technical failures or security gaps. Check your account and report any transfer you did not make to your branch at once."
+    },
+    "sources": [
+      {
+        "type": "government_advisory",
+        "publisher": "bdnews24 (reporting Bangladesh Bank's statement)",
+        "title": "Sonali, Islami Bank, Nagad among 14 institutions hit by cyberattacks: BB",
+        "url": "https://bdnews24.com/business/cs6uvih2fa",
+        "date": "2026-12-22",
+        "supports": ["status", "victim.aliases", "timeline.victim_confirmed"]
+      },
+      {
+        "type": "government_advisory",
+        "publisher": "The Financial Express (reporting Bangladesh Bank's statement)",
+        "title": "Regulator lists, sends inspection teams for mending digital holes",
+        "url": "https://thefinancialexpress.com.bd/trade/regulator-lists-sends-inspection-teams-for-mending-digital-holes",
+        "date": "2026-12-23",
+        "supports": ["attack.vector", "timeline.attack_window_start", "exposure.notes"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Asia News Network (The Daily Star)",
+        "title": "AI-driven cyberattacks pound digital banking in Bangladesh",
+        "url": "https://asianews.network/ai-driven-cyberattacks-pound-digital-banking-in-bangladesh/",
+        "date": "2026-12-23",
+        "supports": ["exposure.notes", "impact.customer_funds_affected"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Asia News Network (The Daily Star)",
+        "title": "13 of 14 cyberattack-hit institutions had servers down, says Bangladesh Bank",
+        "url": "https://asianews.network/13-of-14-cyberattack-hit-institutions-had-servers-down-says-bangladesh-bank/",
+        "date": "2026-12-24",
+        "supports": ["impact.services_disrupted", "timeline.detected"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Jago News",
+        "title": "BB traces stolen funds transferred to 4,000 MFS accounts from one bank",
+        "url": "https://www.jagonews24.com/en/biz-econ/news/99949",
+        "date": "2026-12-24",
+        "supports": ["attack.vector", "customer_notice.what_victim_told_customers"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "bdnews24",
+        "title": "Hacked funds remain inside banking channels, central bank says",
+        "url": "https://bdnews24.com/business/uuxl7yzzwm",
+        "date": "2026-12-23",
+        "supports": ["exposure.notes"]
+      }
+    ],
+    "notes": "A campaign row: the regulator, not a single bank, is the source of the confirmed facts, so the notice-check step points at bb.org.bd and tells people to use their own bank's channels. Bangladesh has no country pack yet. The Daily Star headline calls the attacks AI-driven, but no official statement attributes them to AI, so ai_involvement stays not_stated. Loss totals vary by day and source (Tk 48 lakh to Tk 54 crore); the row records the regulator's per-bank figure for Krishi Bank only.",
+    "review": {
+      "needs_human_review": true,
+      "drafted_at": "2026-12-28"
+    }
+  },
+  {
+    "id": "2026-12-india-banks-wave",
+    "victim": {
+      "name": "Indian banks (December 2026 incidents: Kotak Mahindra, Bank of Maharashtra, Punjab & Sind, Bank of India, CSB)",
+      "named": true,
+      "aliases": ["Kotak Mahindra Bank", "Bank of Maharashtra", "Punjab & Sind Bank", "Bank of India", "CSB Bank"],
+      "sector": "finance",
+      "country": "IN",
+      "website": "https://www.rbi.org.in",
+      "official_domains": ["kotak.com", "bankofmaharashtra.in", "punjabandsindbank.co.in", "bankofindia.co.in", "csb.co.in", "rbi.org.in"],
+      "official_channels": ["Stock exchange disclosures (BSE and NSE) by each bank", "Each bank's own website and app"]
+    },
+    "countries_affected": ["IN"],
+    "timeline": {
+      "first_public": "2026-12-14",
+      "victim_confirmed": "2026-12-14",
+      "last_updated": "2026-12-28"
+    },
+    "status": "confirmed",
+    "status_basis": ["regulator_filing", "victim_statement_via_press"],
+    "attack": {
+      "type": "fraudulent_transactions",
+      "vector": "A run of separate incidents disclosed to the stock exchanges: suspicious activity at Kotak Mahindra Bank (14 December); a suspected cyber fraud of about Rs 92.5 crore from corporate accounts at Bank of Maharashtra through 1,113 transactions across 57 banks (19 December); an attempted incident at Punjab & Sind Bank with no loss found (22 December); Bank of India suspending transfers and beneficiary additions after suspected compromise of some customers' credentials, and CSB Bank detecting unauthorised transactions (both 24 December).",
+      "ai_involvement": "not_stated"
+    },
+    "impact": {
+      "people_affected": null,
+      "people_affected_qualifier": "unknown",
+      "services_disrupted": ["Some digital banking services suspended temporarily at Kotak Mahindra Bank, Bank of India and CSB Bank (since restored)"],
+      "customer_funds_affected": "yes"
+    },
+    "exposure": {
+      "data_types": [],
+      "basis": "not_disclosed",
+      "notes": "No bank has reported customer data theft. Bank of India said the credentials of a few customers were suspected to have been compromised and that it had protected those accounts; CSB Bank reported unauthorised transactions; Bank of Maharashtra's loss was from corporate accounts. Kotak, Punjab & Sind and Bank of India reported no loss to customers in their initial assessments. If your bank told you your credentials were affected, change them now; otherwise this row is context for the scam wave that follows bank headlines."
+    },
+    "customer_notice": {
+      "issued": "unknown",
+      "channels": ["press", "website"],
+      "what_victim_told_customers": "Each bank says affected customers' interests were safeguarded and services restored. Under RBI rules customers have zero liability for unauthorised transactions caused by a bank's failure, and limited liability for third-party breaches reported within three working days; report any unauthorised debit to your bank immediately and to the cybercrime helpline on 1930."
+    },
+    "sources": [
+      {
+        "type": "regulator_filing",
+        "publisher": "Outlook Money (reporting the banks' stock exchange disclosures)",
+        "title": "BoI, CSB Bank flag cyber incidents over suspicious banking transactions",
+        "url": "https://www.outlookmoney.com/banking/boi-csb-bank-flag-cyber-incidents-over-suspicious-banking-transactions",
+        "date": "2026-12-24",
+        "supports": ["status", "attack.vector", "impact.services_disrupted"]
+      },
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "Digit",
+        "title": "Bank of India and CSB Bank suspend some digital banking services over suspected cyberattacks",
+        "url": "https://www.digit.in/news/general/bank-of-india-and-csb-bank-report-cyber-incidents-temporarily-suspend-some-digital-banking-services-check-details.html/amp/",
+        "date": "2026-12-24",
+        "quote": "the credentials of a few customers were suspected to have been compromised",
+        "supports": ["exposure.notes", "attack.vector"]
+      },
+      {
+        "type": "regulator_filing",
+        "publisher": "Crypto Briefing (reporting the NSE/BSE letter)",
+        "title": "Bank of Maharashtra discloses cybersecurity incident, sees no material impact so far",
+        "url": "https://cryptobriefing.com/bank-of-maharashtra-cybersecurity-incident/",
+        "date": "2026-12-19",
+        "supports": ["timeline.first_public", "attack.vector"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Free Press Journal",
+        "title": "Cyberattacks On Indian Banks: What Users Need To Do To Protect Their Accounts",
+        "url": "https://www.freepressjournal.in/tech/cyberattacks-on-indian-banks-what-users-need-to-do-to-protect-their-accounts",
+        "date": "2026-12-25",
+        "supports": ["customer_notice.what_victim_told_customers", "attack.vector"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Siasat",
+        "title": "How to keep your bank account safe amid fresh cyberattacks",
+        "url": "https://www.siasat.com/how-to-keep-your-bank-account-safe-amid-fresh-cyberattacks-3607743/amp/",
+        "date": "2026-12-25",
+        "supports": ["attack.vector"]
+      }
+    ],
+    "notes": "A campaign row for context and the scam wave; each bank's incident is small on its own. India has no country pack yet; when one is written, 1930 (the national cybercrime helpline) and cybercrime.gov.in are the channels. Saraswat Bank and Axis Bank were named in an Indonesian outlet's headline but no disclosure by either bank was found; left out.",
     "review": {
       "needs_human_review": true,
       "drafted_at": "2026-12-28"

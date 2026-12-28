@@ -140,6 +140,10 @@ header.site nav a { margin-left: 0; }
 .start-here li { margin: 0.3em 0; }
 .start-here .copy { position: static; }
 .start-here a { font-weight: 600; }
+.start-tools { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+.start-here .share a.copy { text-decoration: none; font-weight: 600; }
+.start-here .primary-ish { background: var(--accent); color: #fff; border-color: var(--accent); }
+.start-here .primary-ish:hover { filter: brightness(1.08); }
 .action { scroll-margin-top: 1rem; }
 
 /* any-breach form */
@@ -174,3 +178,6 @@ header.site nav a { margin-left: 0; }
 .how-list { display: grid; grid-template-columns: max-content 1fr; gap: 0.6rem 1rem; align-items: start; }
 .how-list dd { margin: 0; color: var(--ink-2); }
 @media (max-width: 560px) { .how-list { grid-template-columns: 1fr; } }
+
+/* long official URLs must wrap on narrow screens rather than widen the page */
+.channel, .report li, .sources li, .verdict { overflow-wrap: anywhere; }

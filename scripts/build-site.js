@@ -220,9 +220,11 @@ function incidentPage(inc) {
 const incident = ${JSON.stringify(inc)};
 const packs = ${JSON.stringify(packs)};
 const KEY = "breach-response:" + incident.id;
+const fromUrl = (urlParams().country || "").toUpperCase();
 const saved = storage(true, "breach-response:country");
-setupTabs(document.querySelector(".seg"), saved || ${JSON.stringify(defaultCountry)}, (code) => {
+setupTabs(document.querySelector(".seg"), fromUrl || saved || ${JSON.stringify(defaultCountry)}, (code) => {
   storage(false, "breach-response:country", code);
+  setUrlParams({ country: code });
   renderPlanInto(document.getElementById("plan"), buildPlan(incident, packs, code), KEY);
 });
 setupNoticeCheck(() => incident);`;
@@ -299,8 +301,16 @@ function anyPage() {
   const script = `
 const packs = ${JSON.stringify(packs)};
 const form = document.getElementById("any-form");
-let country = storage(true, "breach-response:country") || "KE";
+const q = urlParams();
+const qCountry = (q.country || "").toUpperCase();
+let country = qCountry || storage(true, "breach-response:country") || "KE";
 let built = false;
+// A shared link prefills the form: ?org=&domain=&sector=&types=a,b,c&country=XX
+if (q.org) document.getElementById("org").value = q.org;
+if (q.domain) document.getElementById("domain").value = q.domain;
+if (q.sector && [...document.getElementById("sector").options].some((o) => o.value === q.sector)) document.getElementById("sector").value = q.sector;
+const qTypes = (q.types || "").split(",").filter(Boolean);
+for (const t of qTypes) { const box = document.getElementById("dt-" + t); if (box) box.checked = true; }
 setupTabs(form.querySelector(".seg"), country, (code) => { country = code; storage(false, "breach-response:country", code); if (built) build(); });
 function currentIncident() {
   return makeAdHocIncident({
@@ -314,12 +324,20 @@ function currentIncident() {
 function build() {
   const inc = currentIncident();
   built = true;
+  setUrlParams({
+    org: document.getElementById("org").value.trim(),
+    domain: document.getElementById("domain").value.trim(),
+    sector: document.getElementById("sector").value,
+    types: [...form.querySelectorAll("input[name=dt]:checked")].map((c) => c.value).join(","),
+    country
+  });
   document.getElementById("plan-head").hidden = false;
   document.getElementById("plan-title").textContent = "Your plan for the " + inc.victim.name + " breach";
   renderPlanInto(document.getElementById("plan"), buildPlan(inc, packs, country), "breach-response:any:" + inc.victim.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
   document.getElementById("plan-head").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 form.addEventListener("submit", (e) => { e.preventDefault(); build(); });
+if (q.org || qTypes.length) build();
 setupNoticeCheck(() => currentIncident());`;
   return layout({
     title: `Build your plan for any data breach | ${siteName}`,
