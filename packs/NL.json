@@ -1,0 +1,403 @@
+{
+  "country": "NL",
+  "name": "Netherlands",
+  "aliases": [
+    "Netherlands",
+    "Nederland",
+    "Holland",
+    "NL"
+  ],
+  "last_verified": "2026-12-28",
+  "notes": "The Netherlands has three places to turn to, and they are free: the Fraudehelpdesk (088 786 73 72) for advice and for checking a suspicious message (valse-email@fraudehelpdesk.nl), the police (0900 8844, or online for internet fraud) for the report, and the Centraal Meldpunt Identiteitsfraude (CMI) at the RvIG for help undoing identity fraud. BKR shows loans and phone contracts taken in your name; the DigiD helpdesk handles misuse of your DigiD. Complaints about how an organisation handled your data go to the Autoriteit Persoonsgegevens, after you have raised it with the organisation first.",
+  "actions": [
+    {
+      "id": "nl-verify-notice",
+      "title": "Check the notice is real before you do anything it asks",
+      "kind": "verify_notice",
+      "when": "today",
+      "priority": 3,
+      "triggers": [
+        "*"
+      ],
+      "why": "Breach notices are copied by scammers within days, and the number on your screen can be spoofed to look like your bank's or the government's. A genuine notice tells you what happened; it does not ask you to log in with DigiD from a link, send a copy of your ID, or confirm a code.",
+      "steps": [
+        "Do not call numbers or click links in the message. Reach the organisation through its own app or website.",
+        "Government bodies never ask you to log in with DigiD through a link they sent, and never ask for a copy of your ID or your bank details through a link.",
+        "Not sure a message is real? Forward it to valse-email@fraudehelpdesk.nl; the Fraudehelpdesk checks it and publishes current fakes on its site.",
+        "Report phishing to the organisation being imitated as well; most banks and PostNL have a page for it."
+      ],
+      "channel": {
+        "name": "Fraudehelpdesk",
+        "phone": "088 786 73 72",
+        "email": "valse-email@fraudehelpdesk.nl",
+        "url": "https://www.fraudehelpdesk.nl",
+        "cost": "Normal call rate"
+      },
+      "sources": [
+        "https://www.fraudehelpdesk.nl/wp-content/uploads/2026/02/Terugblik-2025.pdf",
+        "https://www.rijksoverheid.nl/documenten/videos/2022/07/15/identiteitsfraude-voorkomen",
+        "https://id.nl/zekerheid-en-gemak/veilig-online/beveiligingssoftware/slachtoffer-van-online-fraude-dit-moet-je-doen"
+      ]
+    },
+    {
+      "id": "nl-cards-and-accounts",
+      "title": "Cards: block and reissue in your bank's app. IBAN: tell the bank and watch incasso",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "payment_card_partial",
+        "payment_card_full",
+        "bank_account",
+        "financial_transactions",
+        "kyc_documents"
+      ],
+      "why": "A card number is used online within hours; a new card is the only fix. An IBAN alone cannot empty your account, but it can be used for direct debits (automatische incasso) and it makes a 'bank helpdesk' call sound real.",
+      "steps": [
+        "Card details exposed: block the card in your banking app and order a new one. Check the last 90 days of transactions.",
+        "IBAN exposed: tell your bank, ask for extra verification on phone requests, and turn on notifications for every transaction. You can reverse an unauthorised incasso within 56 days in your banking app (storneren), and dispute it with the bank for up to 13 months if no mandate existed.",
+        "Consider an incasso block (incassoblokkade) in your banking app for companies you don't know.",
+        "If money is gone, call the bank first, then the police and the Fraudehelpdesk."
+      ],
+      "script": "Mijn naam is [naam]. Mijn gegevens zijn gelekt bij het datalek van [organisatie] op [datum]. Ik wil een aantekening op mijn rekening, extra controle bij telefonische verzoeken, en meldingen voor elke transactie. [Bij kaartgegevens:] Blokkeer mijn pas en stuur een nieuwe.",
+      "sources": [
+        "https://www.veiligbankieren.nl"
+      ]
+    },
+    {
+      "id": "nl-police-report",
+      "title": "Identity data out: file a police report; the CMI and companies will ask for it",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "national_id",
+        "passport",
+        "passport_partial",
+        "drivers_license",
+        "tax_id",
+        "kyc_documents"
+      ],
+      "why": "A copy of your passport, ID card or driving licence with your BSN is what fraudsters use for phone contracts, loans and webshop accounts in your name. The police report (aangifte) is the document you send to any company that comes after you for a contract you never signed, and the CMI needs it to help.",
+      "steps": [
+        "File a report with the police: online through Mijn Politie for internet fraud, or by appointment at the station via 0900 8844. Describe the breach, attach the notice and say which data was exposed.",
+        "Keep the copy of the aangifte; send it to any company where someone used your identity.",
+        "If a copy of your ID document leaked, consider a new document at your municipality: the old number stops matching."
+      ],
+      "channel": {
+        "name": "Politie",
+        "phone": "0900 8844",
+        "url": "https://www.politie.nl/aangifte-of-melding-doen"
+      },
+      "sources": [
+        "https://www.juridischloket.nl/politie-en-justitie/aangifte/identiteitsfraude/",
+        "https://www.rijksoverheid.nl/themas/onderwijs/hoger-onderwijs/vraag-en-antwoord/identiteitsfraude/wat-doe-ik-bij-mogelijke-identiteitsfraude",
+        "https://www.postnl.nl/phishing/phishing-melden/"
+      ]
+    },
+    {
+      "id": "nl-cmi-and-bkr",
+      "title": "Report to the CMI and check BKR for loans or phone contracts in your name",
+      "when": "this_week",
+      "priority": 2,
+      "triggers": [
+        "national_id",
+        "passport",
+        "drivers_license",
+        "tax_id",
+        "kyc_documents"
+      ],
+      "why": "The Centraal Meldpunt Identiteitsfraude (CMI, part of the RvIG) exists to help victims stop misuse and undo the consequences, and it can mediate with the companies involved. BKR registers consumer credit and phone contracts with a handset; a free check shows anything taken in your name.",
+      "steps": [
+        "Report the identity fraud to the CMI through the form at rvig.nl/cmi and keep the confirmation; send a copy to any company where the fraud happened.",
+        "Check your BKR registration free at mijnkredietregistratie.nl (log in with your email and a code by SMS). Anything you don't recognise: contact that lender with your police report.",
+        "Check mijn.overheid.nl and your DigiD usage history for logins and address changes that weren't you.",
+        "Repeat the BKR check in three months."
+      ],
+      "channel": {
+        "name": "Centraal Meldpunt Identiteitsfraude (RvIG)",
+        "url": "https://www.rvig.nl/cmi"
+      },
+      "sources": [
+        "https://www.rijksoverheid.nl/themas/bouwen-en-wonen/woning-verhuren/vraag-en-antwoord/identiteitsfraude/wat-doe-ik-bij-mogelijke-identiteitsfraude",
+        "https://rvig.nl/sites/default/files/2025-05/Flyer%20identiteitsfraude%20voorkomen%20herkennen%20en%20herstellen%20-%20CMI.pdf",
+        "https://www.maxvandaag.nl/?p=188786"
+      ]
+    },
+    {
+      "id": "nl-digid",
+      "title": "If your DigiD may be affected, secure it and tell the DigiD helpdesk",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "national_id",
+        "password_hashed",
+        "password_plaintext",
+        "tax_id",
+        "kyc_documents"
+      ],
+      "why": "DigiD is the key to your tax, benefits, health insurance and municipal records. A fraudster with your BSN and a password you reused will try it first.",
+      "steps": [
+        "Log in at digid.nl, change your password, switch on the DigiD app with ID-check or at least SMS verification, and read the usage history (gebruiksgeschiedenis) for logins you didn't make.",
+        "Any sign of misuse: call the DigiD helpdesk on 088 123 65 55 (weekdays 8 to 22, Saturday 9 to 17) and report it; they can block and re-issue your DigiD.",
+        "Check mijn.overheid.nl for messages or changes you didn't make."
+      ],
+      "channel": {
+        "name": "DigiD helpdesk",
+        "phone": "088 123 65 55 (+31 88 123 65 55 from abroad)",
+        "url": "https://www.digid.nl",
+        "cost": "Local rate"
+      },
+      "sources": [
+        "https://www.rijksoverheid.nl/service/contact/contactgids/h/helpdesk-digid",
+        "https://www.nederlandwereldwijd.nl/digid-buiten-nederland/wat-is-digid"
+      ]
+    },
+    {
+      "id": "nl-sim-swap",
+      "title": "Protect your mobile number from a SIM swap",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "phone",
+        "date_of_birth",
+        "national_id",
+        "customer_number",
+        "account_number"
+      ],
+      "why": "With your number, date of birth and customer details a fraudster can ask the provider for a replacement SIM or eSIM and receive your bank's SMS codes. Dutch providers let you add a password or PIN to the account; do it before anyone else calls them.",
+      "steps": [
+        "Ask KPN, Odido, VodafoneZiggo or your provider to add a customer password or PIN to your account and to require it, or ID in a shop, for any SIM replacement or number transfer.",
+        "Move banking, DigiD and email two-step codes from SMS to an authenticator app or the app itself where you can.",
+        "If your phone suddenly loses network for no reason, call the provider from another phone and tell your bank straight away."
+      ],
+      "sources": [
+        "https://www.kpn.com/beleef-xs4all/blog/help-mijn-data-is-gelekt"
+      ]
+    },
+    {
+      "id": "nl-passwords",
+      "title": "Change that password everywhere you reused it",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "password_hashed",
+        "password_plaintext",
+        "security_qna",
+        "internal_credentials"
+      ],
+      "why": "A leaked email-and-password pair is tried against every major site within hours.",
+      "steps": [
+        "Change it on the breached account, then everywhere you used the same or a similar password. Email first, then banking and DigiD, then shopping.",
+        "Use a different password per account; a password manager does the remembering.",
+        "Turn on two-step verification, preferably an authenticator app rather than SMS."
+      ],
+      "sources": [
+        "https://www.kpn.com/beleef-xs4all/blog/help-mijn-data-is-gelekt"
+      ]
+    },
+    {
+      "id": "nl-email-lockdown",
+      "title": "Lock down the email account itself",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "email",
+        "password_hashed",
+        "password_plaintext"
+      ],
+      "why": "Your email resets every other password. If it goes, everything else follows.",
+      "steps": [
+        "Turn on two-step verification for the email account.",
+        "Check recovery phone and email are yours; look for forwarding rules or filters you did not create.",
+        "Sign out all other sessions."
+      ],
+      "sources": []
+    },
+    {
+      "id": "nl-vouchers-and-points",
+      "title": "Gift vouchers or loyalty points exposed: spend or re-issue them before someone else does",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "gift_voucher",
+        "loyalty_number"
+      ],
+      "why": "A voucher code or loyalty number is money that needs no password. Criminals redeem leaked codes within days, and loyalty accounts are drained into gift cards.",
+      "steps": [
+        "Check the balance of every voucher or points account mentioned in the notice. Spend what you can, or ask the organisation to cancel and re-issue the codes.",
+        "Change the password on the loyalty or customer account and turn on two-step verification if offered.",
+        "Keep the notice; if a code is redeemed by someone else, the organisation should replace it."
+      ],
+      "sources": []
+    },
+    {
+      "id": "nl-health-insurance",
+      "title": "Health or insurance data: find out exactly what, then hold the organisation to it",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": [
+        "health_records",
+        "insurance_details"
+      ],
+      "why": "Health and insurance details can't be reset, and a caller who quotes your treatment or policy sounds real. The protection is knowing what is out and a written record for the Autoriteit Persoonsgegevens if the organisation goes quiet.",
+      "steps": [
+        "Write to the organisation's data protection officer (functionaris gegevensbescherming) asking which categories of your data were involved and whether the AP was notified.",
+        "Treat calls about claims, prescriptions or your zorgverzekering that quote your details with suspicion; call back on the published number.",
+        "Keep the correspondence; you need it for a complaint."
+      ],
+      "sources": []
+    },
+    {
+      "id": "nl-not-disclosed",
+      "title": "Nothing disclosed yet: protect the account and watch the official channel",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "not_disclosed"
+      ],
+      "why": "Until the organisation says what was taken, assume your contact details are out, because that is what the phishing wave uses.",
+      "steps": [
+        "Change the password on your account with the organisation and turn on two-step verification if offered.",
+        "Only trust updates on the organisation's official website or verified accounts listed on this page.",
+        "Expect calls and messages that mention the incident by name. That alone does not make them genuine."
+      ],
+      "sources": []
+    },
+    {
+      "id": "nl-report",
+      "title": "If money is taken or your identity is used, report it the same day",
+      "when": "ongoing",
+      "priority": 4,
+      "triggers": [
+        "*"
+      ],
+      "why": "Reversals work in the first hours, and the aangifte is what the bank, the CMI and any company will ask for. Only about one in ten victims reports, which is why the same scams keep working.",
+      "steps": [
+        "Money gone: call your bank first.",
+        "File a report with the police: online for internet fraud, or call 0900 8844 for an appointment.",
+        "Tell the Fraudehelpdesk (088 786 73 72 or its website); it advises on next steps and can put you in touch with Slachtofferhulp.",
+        "Keep every reference number with the breach notice."
+      ],
+      "channel": {
+        "name": "Politie",
+        "phone": "0900 8844",
+        "url": "https://www.politie.nl/aangifte-of-melding-doen"
+      },
+      "sources": [
+        "https://id.nl/zekerheid-en-gemak/veilig-online/beveiligingssoftware/slachtoffer-van-online-fraude-dit-moet-je-doen",
+        "https://politie.nl/binaries/content/assets/politie/onderwerpen/cybercrime/folder-cybercriminaliteit.pdf"
+      ]
+    },
+    {
+      "id": "nl-ap-complaint",
+      "title": "If the organisation goes quiet, complain to the Autoriteit Persoonsgegevens",
+      "when": "ongoing",
+      "priority": 5,
+      "triggers": [
+        "*"
+      ],
+      "why": "Organisations must report a breach to the Autoriteit Persoonsgegevens within 72 hours and tell you when the risk to you is high. The AP takes complaints from individuals once you have put the problem to the organisation yourself.",
+      "steps": [
+        "Write to the organisation asking what happened to your data and what they are doing about it. Keep the reply, or note the silence.",
+        "If the answer is inadequate, or you were never informed, file a complaint or a tip with the Autoriteit Persoonsgegevens with your correspondence attached."
+      ],
+      "channel": {
+        "name": "Autoriteit Persoonsgegevens",
+        "url": "https://www.autoriteitpersoonsgegevens.nl"
+      },
+      "sources": [
+        "https://nos.nl/l/2477960",
+        "https://www.kpn.com/beleef-xs4all/blog/help-mijn-data-is-gelekt"
+      ]
+    },
+    {
+      "id": "nl-watch-90-days",
+      "title": "Watch for the second wave for 90 days",
+      "when": "ongoing",
+      "priority": 6,
+      "triggers": [
+        "*"
+      ],
+      "why": "Leaked data is sold and resold. Scams peak in the first weeks and come back around holidays and tax time.",
+      "steps": [
+        "Read every transaction alert and query anything you don't recognise the same day.",
+        "Keep the breach notice, reference numbers and the dates you called people.",
+        "Warn anyone who shares the account or the phone line, especially older relatives; the calls will reach them too."
+      ],
+      "sources": []
+    }
+  ],
+  "scam_watch": {
+    "*": [
+      "A message naming the breach and asking you to 'secure your account' through a link, or to call a new number.",
+      "The 'bank helpdesk' call: someone says your account is under attack and you must transfer money to a 'kluisrekening' or hand your bank card to a courier. Banks never do this."
+    ],
+    "phone": [
+      "Your phone losing network for no reason.",
+      "WhatsApp 'Hoi mam, dit is mijn nieuwe nummer' messages asking for money."
+    ],
+    "bank_account": [
+      "Direct debits (incasso) you didn't authorise, or small test amounts.",
+      "Tikkie or 'betaalverzoek' links you didn't ask for."
+    ],
+    "national_id": [
+      "Phone contracts, webshop orders or loans in your name; letters from incassobureaus for things you never bought.",
+      "Fake DigiD, Belastingdienst or CJIB messages with a login link."
+    ],
+    "postal_address": [
+      "PostNL or DHL texts asking for a small fee by iDEAL or card to release a parcel."
+    ],
+    "email": [
+      "Password reset emails you didn't request.",
+      "Emails using the organisation's branding from a different domain."
+    ],
+    "insurance_details": [
+      "Calls about a claim or your zorgverzekering that quote real details and then ask for bank details or a DigiD login."
+    ],
+    "gift_voucher": [
+      "A message offering to 'reactivate' or 'verify' your voucher through a link.",
+      "Points or vouchers disappearing from your account."
+    ]
+  },
+  "report_to": [
+    {
+      "name": "Fraudehelpdesk",
+      "use_for": "Advice after any scam; checking a suspicious message",
+      "phone": "088 786 73 72",
+      "email": "valse-email@fraudehelpdesk.nl",
+      "url": "https://www.fraudehelpdesk.nl"
+    },
+    {
+      "name": "Politie",
+      "use_for": "Filing the report (aangifte); online for internet fraud",
+      "phone": "0900 8844",
+      "url": "https://www.politie.nl/aangifte-of-melding-doen"
+    },
+    {
+      "name": "Centraal Meldpunt Identiteitsfraude (RvIG)",
+      "use_for": "Help undoing identity fraud; mediation with the companies involved",
+      "url": "https://www.rvig.nl/cmi"
+    },
+    {
+      "name": "DigiD helpdesk",
+      "use_for": "Misuse of your DigiD",
+      "phone": "088 123 65 55",
+      "url": "https://www.digid.nl",
+      "notes": "Weekdays 8 to 22, Saturday 9 to 17."
+    },
+    {
+      "name": "BKR",
+      "use_for": "Free check of loans and phone contracts registered in your name",
+      "url": "https://www.mijnkredietregistratie.nl"
+    },
+    {
+      "name": "Autoriteit Persoonsgegevens",
+      "use_for": "Complaints about how an organisation handled your data",
+      "url": "https://www.autoriteitpersoonsgegevens.nl"
+    },
+    {
+      "name": "ACM ConsuWijzer",
+      "use_for": "Spam and unwanted messages",
+      "url": "https://www.consuwijzer.nl"
+    }
+  ]
+}

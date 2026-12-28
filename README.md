@@ -5,7 +5,7 @@ When a company is breached, tell the people affected whether the notice they got
 What ships:
 
 1. **Incident record** (`data/incidents.json`): one row per incident with a strict status (confirmed / reported / claimed / disputed), what was exposed, who said so, and sources.
-2. **Country packs** (`packs/*.json`): the concrete actions, phone numbers, USSD codes, regulators and scam patterns for one country, keyed by data type. Kenya, United Kingdom, United States, Canada, Australia, France, Belgium, South Korea and a generic fallback.
+2. **Country packs** (`packs/*.json`): the concrete actions, phone numbers, USSD codes, regulators and scam patterns for one country, keyed by data type. Kenya, United Kingdom, United States, Canada, Australia, France, Germany, Netherlands, Belgium, South Korea and a generic fallback.
 3. **Plan generator + notice checker** (`lib/`): incident × country → a plan for today / this week / the next 90 days; a checker that compares the links and sender in a message with the organisation's real domains.
 4. **The site** (`scripts/build-site.js` → `site/dist/`): a searchable index, one page per incident, `any.html` (a plan for a breach that is not in the record yet, from what the person ticks), and `about.html` (ratings, corrections, privacy). Plus `incidents.json` (open dataset), `feed.xml`, `sitemap.xml`.
 5. **Feed poller and review tool** (`scripts/ingest.js`, `scripts/review.js`): the poller reads the sources in `data/sources.json`, scores items, and appends candidates to `data/inbox.json`. The review tool turns a candidate into a validated row. Nothing reaches the record without a person accepting it.

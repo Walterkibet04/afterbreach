@@ -1,0 +1,384 @@
+{
+  "country": "DE",
+  "name": "Germany",
+  "aliases": [
+    "Germany",
+    "Deutschland",
+    "DE"
+  ],
+  "last_verified": "2026-12-28",
+  "notes": "Germany has one number for blocking: 116 116 (Sperr-Notruf) blocks girocards, most credit cards, online-banking access, SIM cards and the online function of the ID card, free and round the clock. Identity misuse is registered with SCHUFA so lenders are warned, but SCHUFA needs a police complaint certificate first, so the police report comes before the SCHUFA letter. Complaints about how a company handled your data go to the data protection authority of the federal state where the company sits, not to the federal BfDI. The BSI's free service centre (0800 274 1000) helps citizens work out what to do.",
+  "actions": [
+    {
+      "id": "de-verify-notice",
+      "title": "Check the notice is real before you do anything it asks",
+      "kind": "verify_notice",
+      "when": "today",
+      "priority": 3,
+      "triggers": [
+        "*"
+      ],
+      "why": "Breach notices are copied by scammers within days, and the number on your display can be faked, even 116 116. A genuine notice tells you what happened; it does not ask for a PIN, a TAN or card details, and it does not need you to log in from a link.",
+      "steps": [
+        "Do not call numbers or click links in the message. Reach the organisation through its own app or website.",
+        "Your bank, the Sperr-Notruf, parcel services and the tax office never ask for a PIN or TAN, and the Sperr-Notruf never calls you from 116 116.",
+        "Forward phishing emails to phishing@verbraucherzentrale.nrw (directly, not as an attachment); the Verbraucherzentrale's Phishing-Radar warns everyone else. Report scam texts to the Bundesnetzagentur through its SMS complaint form.",
+        "If you are not sure what to do, the BSI service centre answers on 0800 274 1000 (free, Monday to Friday 8 to 18)."
+      ],
+      "channel": {
+        "name": "BSI service centre",
+        "phone": "0800 274 1000",
+        "email": "service-center@bsi.bund.de",
+        "url": "https://www.bsi.bund.de",
+        "cost": "Free from German landlines and mobiles"
+      },
+      "sources": [
+        "https://www.bsi.bund.de/EN/Service-Navi/Kontakt/Service-Center/service-center.html",
+        "https://www.verbraucherzentrale.de/phishing-e-mails-erkennen",
+        "https://www.test.de/Anrufe-vom-Sperr-Notruf-6274234-0/",
+        "https://www.bundesnetzagentur.de/tk-beschwerde"
+      ]
+    },
+    {
+      "id": "de-cards-and-accounts",
+      "title": "Cards: block them on 116 116 and reissue. IBAN: tell the bank and watch direct debits",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "payment_card_partial",
+        "payment_card_full",
+        "bank_account",
+        "financial_transactions",
+        "kyc_documents"
+      ],
+      "why": "A card number is used online within hours; blocking it is the only fix. An IBAN alone cannot empty your account, but it can be used for SEPA direct debits (Lastschriften) in your name and makes a fraud call about your account sound real.",
+      "steps": [
+        "Card details exposed: block the card in your banking app or call 116 116 (free, 24/7; from abroad +49 116 116). Have your bank's name ready; they put you through. Ask for a replacement card.",
+        "IBAN exposed: tell your bank, ask for a note on the account and extra verification on phone requests, and read every statement. An unauthorised direct debit can be returned within eight weeks, and up to 13 months if no mandate existed.",
+        "Turn on push or SMS alerts for every transaction.",
+        "If online-banking access may be affected, 116 116 can block that too; your bank re-issues it."
+      ],
+      "channel": {
+        "name": "Sperr-Notruf 116 116",
+        "phone": "116 116 (from abroad +49 116 116)",
+        "url": "https://www.sperr-notruf.de",
+        "cost": "Free from German networks"
+      },
+      "script": "Mein Name ist [Name]. Meine Daten waren von der Datenpanne bei [Firma] am [Datum] betroffen. Bitte vermerken Sie das auf meinem Konto, verlangen Sie bei telefonischen Aufträgen eine zusätzliche Legitimation und aktivieren Sie Benachrichtigungen für jede Buchung. [Bei Kartendaten:] Bitte sperren Sie die Karte und stellen Sie eine neue aus.",
+      "sources": [
+        "https://www.sparkasse.de/pk/produkte/konten-und-karten/karten/kartenservices/karte-sperren.html",
+        "https://www.test.de/Datenklau-am-Geldautomaten-So-schuetzen-Sie-sich-1785580-1785963/"
+      ]
+    },
+    {
+      "id": "de-police-report",
+      "title": "Identity data out: file a police report now, because SCHUFA and lenders will ask for it",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "national_id",
+        "passport",
+        "passport_partial",
+        "drivers_license",
+        "tax_id",
+        "kyc_documents"
+      ],
+      "why": "In Germany the police complaint certificate (Anzeigenbestätigung) is the document everything else hangs on: SCHUFA's identity-misuse register requires one, and it is what you send to a shop or debt collector to cancel a contract taken in your name. The Onlinewache of your state takes the report without a visit.",
+      "steps": [
+        "File a report (Strafanzeige) at your state's Onlinewache or at any police station. Describe the breach, attach the notice, and say which of your data was exposed.",
+        "Ask for the written confirmation with a file number. For SCHUFA it must name you and the fraud; a bare online acknowledgement is not enough, so if the Onlinewache's confirmation is generic, ask the station for a certificate.",
+        "Keep the breach notice, the report and the file number together; you will quote them for months."
+      ],
+      "channel": {
+        "name": "Onlinewache der Polizei (choose your state)",
+        "url": "https://www.onlinewache.polizei.de"
+      },
+      "sources": [
+        "https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/anzeige-bei-der-polizei-erstatten-so-stellen-sie-eine-strafanzeige-90897",
+        "https://www.schufa.de/en/contact-us/registration-identity-fraud/"
+      ]
+    },
+    {
+      "id": "de-schufa",
+      "title": "Register the identity misuse with SCHUFA and pull your free data copy",
+      "when": "this_week",
+      "priority": 2,
+      "triggers": [
+        "national_id",
+        "passport",
+        "drivers_license",
+        "tax_id",
+        "kyc_documents"
+      ],
+      "why": "Almost every German lender, telecom and online shop checks SCHUFA before a contract. Once you are registered as a fraud victim, every company that queries your file is told so and checks harder; it does not affect your score and you can withdraw it any time. Your free data copy shows contracts and enquiries you don't recognise.",
+      "steps": [
+        "Request the free data copy (Datenkopie nach Art. 15 DSGVO) at meineschufa.de and go through every contract and enquiry. Anything unknown: contact that company in writing with your police report attached.",
+        "Register the identity misuse: download SCHUFA's consent form, add copies of your ID (front and back) and the police complaint certificate, and post it to SCHUFA Holding AG, Privatkunden ServiceCenter, Identitätsschutz, Postfach 103441, 50474 Köln.",
+        "The other credit bureaus (Crif, Creditreform Boniversum, infoscore) owe you a free copy too; ask them if a contract turns up that SCHUFA doesn't list.",
+        "Dispute any wrong entry in writing with the bureau that holds it."
+      ],
+      "channel": {
+        "name": "SCHUFA identity protection",
+        "url": "https://www.schufa.de/en/contact-us/registration-identity-fraud/"
+      },
+      "sources": [
+        "https://www.schufa.de/en/contact-us/registration-identity-fraud/",
+        "https://www.test.de/identitaetsdiebstahl",
+        "https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/welche-folgen-identitaetsdiebstahl-im-internet-haben-kann-17750"
+      ]
+    },
+    {
+      "id": "de-eid-block",
+      "title": "ID card data or scan leaked: block the online ID function if the card itself is at risk",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": [
+        "national_id",
+        "passport",
+        "kyc_documents"
+      ],
+      "why": "The online function (Online-Ausweisfunktion) of the Personalausweis can be blocked on 116 116 with your blocking password (Sperrkennwort) or at the Bürgeramt. It only matters if the physical card or its PIN may be in someone else's hands; a leaked number or scan alone does not need it.",
+      "steps": [
+        "If the card was stolen or its PIN exposed: call 116 116 with your Sperrkennwort, or go to your Personalausweisbehörde. Unblocking is in person only.",
+        "If only the number or a scan leaked: don't block. Report the misuse if a contract or account appears, and consider a new card, which gets a new number.",
+        "Passport scan leaked: a replacement is optional; note it with the breach notice and watch for its misuse."
+      ],
+      "channel": {
+        "name": "Sperr-Notruf 116 116 (Online-Ausweis)",
+        "phone": "116 116",
+        "url": "https://www.sperr-notruf.de"
+      },
+      "sources": [
+        "https://www.bayernportal.de/dokumente/leistung/929079174688",
+        "https://www.verbraucherzentrale.de/wertsachen-im-urlaub-weg"
+      ]
+    },
+    {
+      "id": "de-sim-swap",
+      "title": "Protect your mobile number: customer password at the operator, authenticator instead of SMS",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "phone",
+        "date_of_birth",
+        "national_id",
+        "customer_number",
+        "account_number"
+      ],
+      "why": "With your number, date of birth and customer details a fraudster can order a replacement SIM or an eSIM profile through the operator's hotline and receive your bank's SMS codes. The regulator has pushed operators to tighten hotline checks, but a customer password you set yourself is the strongest lock.",
+      "steps": [
+        "Set a customer password (Kundenkennwort) or service PIN with Telekom, Vodafone, o2 or your provider, and ask that SIM replacements and eSIM transfers require it or an ID check.",
+        "Move banking and email two-step codes from SMS to an authenticator app or the bank's own app.",
+        "If your phone suddenly loses network for no reason, treat it as a SIM swap in progress: call the operator from another phone and tell your bank. 116 116 can block the SIM.",
+        "Never give a hotline agent or caller a code you receive by SMS."
+      ],
+      "sources": [
+        "https://www.otto-schmidt.de/news/wirtschaftsrecht/identitatsdiebstahl-durch-sim-swapping-bfdi-gibt-hinweise-zur-sicheren-authentifizierung-2023-06-28.html",
+        "https://www.sperr-notruf.de/media/pages/presse/7621b24413-1749557495/01__116_116_seit_jahren_bewahrt_millionenfach_bekannt.pdf"
+      ]
+    },
+    {
+      "id": "de-passwords",
+      "title": "Change that password everywhere you reused it",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "password_hashed",
+        "password_plaintext",
+        "security_qna",
+        "internal_credentials"
+      ],
+      "why": "A leaked email-and-password pair is tried against every major site within hours.",
+      "steps": [
+        "Change it on the breached account, then everywhere you used the same or a similar password. Email first, then banking, PayPal and Amazon, then the rest.",
+        "Use a different password per account; a password manager does the remembering.",
+        "Turn on two-step verification, preferably an authenticator app rather than SMS."
+      ],
+      "sources": []
+    },
+    {
+      "id": "de-email-lockdown",
+      "title": "Lock down the email account itself",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "email",
+        "password_hashed",
+        "password_plaintext"
+      ],
+      "why": "Your email resets every other password. If it goes, everything else follows.",
+      "steps": [
+        "Turn on two-step verification for the email account.",
+        "Check recovery phone and email are yours; look for forwarding rules or filters you did not create.",
+        "Sign out all other sessions."
+      ],
+      "sources": []
+    },
+    {
+      "id": "de-health-insurance",
+      "title": "Health or insurance data: find out exactly what, then hold the organisation to it",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": [
+        "health_records",
+        "insurance_details"
+      ],
+      "why": "Health and insurance details can't be reset, and a caller who quotes your treatment or policy sounds real. The protection is knowing what is out and a written record for the data protection authority if the organisation goes quiet.",
+      "steps": [
+        "Write to the organisation's data protection officer (Datenschutzbeauftragter) asking which categories of your data were involved and whether the supervisory authority was notified.",
+        "If the electronic health card (eGK) or its data may be affected, tell your Krankenkasse; it can issue a new card.",
+        "Treat calls about reimbursements, prescriptions or claims that quote your details with suspicion; call back on the published number."
+      ],
+      "sources": []
+    },
+    {
+      "id": "de-not-disclosed",
+      "title": "Nothing disclosed yet: protect the account and watch the official channel",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "not_disclosed"
+      ],
+      "why": "Until the organisation says what was taken, assume your contact details are out, because that is what the phishing wave uses.",
+      "steps": [
+        "Change the password on your account with the organisation and turn on two-step verification if offered.",
+        "Only trust updates on the organisation's official website or verified accounts listed on this page.",
+        "Expect calls and messages that mention the incident by name. That alone does not make them genuine."
+      ],
+      "sources": []
+    },
+    {
+      "id": "de-report",
+      "title": "If money is taken or your identity is used, report it the same day",
+      "when": "ongoing",
+      "priority": 4,
+      "triggers": [
+        "*"
+      ],
+      "why": "Reversals work in the first hours, and the police file number is what the bank, SCHUFA and any debt collector will ask for.",
+      "steps": [
+        "Money gone: call your bank first, or 116 116 to block cards and online banking.",
+        "File a report at the Onlinewache of your state or any police station and keep the file number.",
+        "Contracts or invoices in your name: object in writing with a copy of the police report (the Verbraucherzentrale has a template letter) and tell SCHUFA.",
+        "Scam texts and calls: complaint form at the Bundesnetzagentur, which can switch off German numbers."
+      ],
+      "channel": {
+        "name": "Onlinewache der Polizei",
+        "url": "https://www.onlinewache.polizei.de"
+      },
+      "sources": [
+        "https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/welche-folgen-identitaetsdiebstahl-im-internet-haben-kann-17750",
+        "https://www.bundesnetzagentur.de/smsspam"
+      ]
+    },
+    {
+      "id": "de-data-protection-complaint",
+      "title": "If the organisation goes quiet, complain to your state's data protection authority",
+      "when": "ongoing",
+      "priority": 5,
+      "triggers": [
+        "*"
+      ],
+      "why": "Under the GDPR the organisation must tell you about a breach likely to put you at high risk and notify the supervisory authority within 72 hours. For companies that authority is the Landesdatenschutzbehörde of the state where the company has its seat; you can also complain where you live.",
+      "steps": [
+        "Write to the organisation's data protection officer asking what happened to your data and what they are doing about it. Keep the reply, or note the silence.",
+        "Lodge a complaint with the data protection authority of your state or the company's state; the BfDI website lists all sixteen with their online forms."
+      ],
+      "channel": {
+        "name": "Data protection authorities of the Länder (list at the BfDI)",
+        "url": "https://www.bfdi.bund.de/DE/Infothek/Anschriften_Links/anschriften_links-node.html"
+      },
+      "sources": [
+        "https://bfdi.bund.de/EN/Buerger/Inhalte/Allgemein/Datenschutz/Zust%C3%A4ndigkeit-BfDI.html",
+        "https://www.e-recht24.de/dsg/12614-beschwerderecht-bei-der-zustaendigen-aufsichtsbehoerde.html"
+      ]
+    },
+    {
+      "id": "de-watch-90-days",
+      "title": "Watch for the second wave for 90 days",
+      "when": "ongoing",
+      "priority": 6,
+      "triggers": [
+        "*"
+      ],
+      "why": "Leaked data is sold and resold. Scams peak in the first weeks and come back around holidays and tax time.",
+      "steps": [
+        "Read every transaction alert and query anything you don't recognise the same day.",
+        "Keep the breach notice, reference numbers and the dates you called people.",
+        "Warn anyone who shares the account or the phone line, especially older relatives; the calls will reach them too."
+      ],
+      "sources": []
+    }
+  ],
+  "scam_watch": {
+    "*": [
+      "A message naming the breach and asking you to 'secure your account' through a link, or to call a new number.",
+      "A call from 'the bank's security department', 'the police' or even '116 116' asking you to confirm a TAN, install an app or move money to a safe account. Nobody legitimate does this."
+    ],
+    "phone": [
+      "Your phone losing network for no reason.",
+      "'Hallo Mama, hallo Papa' texts from a 'new number' asking for money."
+    ],
+    "bank_account": [
+      "SEPA direct debits (Lastschriften) you didn't authorise, or small test amounts.",
+      "A spoofed bank number on your display; the number can be faked, the request cannot be genuine."
+    ],
+    "national_id": [
+      "Welcome letters, invoices or Inkasso demands for phone contracts, shops or loans you never signed.",
+      "Fake 'Finanzamt' or 'ELSTER' refund emails with a link."
+    ],
+    "postal_address": [
+      "DHL, Hermes or 'Zoll' texts asking for a small customs fee by card."
+    ],
+    "email": [
+      "Password reset emails you didn't request.",
+      "Emails using the organisation's branding from a different domain."
+    ],
+    "insurance_details": [
+      "Calls about a claim or a reimbursement that quote real details and then ask for bank or card details."
+    ]
+  },
+  "report_to": [
+    {
+      "name": "Sperr-Notruf 116 116",
+      "use_for": "Blocking cards, online banking, SIM cards and the online ID function",
+      "phone": "116 116 (from abroad +49 116 116)",
+      "url": "https://www.sperr-notruf.de",
+      "notes": "24/7, free from German networks. Staff never call you from this number."
+    },
+    {
+      "name": "Onlinewache der Polizei",
+      "use_for": "Filing the police report (Strafanzeige) online in your state",
+      "url": "https://www.onlinewache.polizei.de"
+    },
+    {
+      "name": "BSI service centre",
+      "use_for": "Advice on what to do after a cyber incident",
+      "phone": "0800 274 1000",
+      "email": "service-center@bsi.bund.de",
+      "notes": "Free, Monday to Friday 8 to 18."
+    },
+    {
+      "name": "Verbraucherzentrale Phishing-Radar",
+      "use_for": "Forwarding phishing emails so others are warned",
+      "email": "phishing@verbraucherzentrale.nrw",
+      "url": "https://www.verbraucherzentrale.de/phishing-radar"
+    },
+    {
+      "name": "Bundesnetzagentur",
+      "use_for": "Scam texts, calls and misused numbers",
+      "url": "https://www.bundesnetzagentur.de/tk-beschwerde",
+      "phone": "0228 14 15 16"
+    },
+    {
+      "name": "SCHUFA identity protection",
+      "use_for": "Registering identity misuse so lenders are warned; free data copy",
+      "url": "https://www.schufa.de/en/contact-us/registration-identity-fraud/"
+    },
+    {
+      "name": "Data protection authorities of the Länder",
+      "use_for": "Complaints about how an organisation handled your data",
+      "url": "https://www.bfdi.bund.de/DE/Infothek/Anschriften_Links/anschriften_links-node.html"
+    }
+  ]
+}

@@ -121,6 +121,23 @@
       "sources": []
     },
     {
+      "id": "gen-vouchers-and-points",
+      "title": "Gift vouchers or loyalty points exposed: spend or re-issue them before someone else does",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "gift_voucher",
+        "loyalty_number"
+      ],
+      "why": "A voucher code or loyalty number is money that needs no password. Criminals redeem leaked codes within days, and loyalty accounts are drained into gift cards.",
+      "steps": [
+        "Check the balance of every voucher or points account mentioned in the notice. Spend what you can, or ask the organisation to cancel and re-issue the codes.",
+        "Change the password on the loyalty or customer account and turn on two-step verification if offered.",
+        "Keep the notice; if a code is redeemed by someone else, the organisation should replace it."
+      ],
+      "sources": []
+    },
+    {
       "id": "gen-health",
       "title": "Health or insurance data: ask the organisation what was exposed",
       "when": "this_week",
@@ -186,6 +203,10 @@
     "email": [
       "Password reset emails you didn't request.",
       "Emails using the breached company's branding from a different domain."
+    ],
+    "gift_voucher": [
+      "A message offering to 'reactivate' or 'verify' your voucher through a link.",
+      "Points or vouchers disappearing from your account."
     ]
   },
   "report_to": [

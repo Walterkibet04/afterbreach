@@ -31,7 +31,7 @@ const clientCode = ["lib/plan.js", "lib/verify-notice.js", "site/app.js"].map((f
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const publishable = (i) => i.victim.named && i.status !== "claimed" && i.status !== "disputed";
-const COUNTRY_TABS = [["KE", "Kenya"], ["GB", "United Kingdom"], ["US", "United States"], ["CA", "Canada"], ["AU", "Australia"], ["FR", "France"], ["BE", "Belgium"], ["KR", "South Korea"], ["GENERIC", "Another country"]];
+const COUNTRY_TABS = [["KE", "Kenya"], ["GB", "United Kingdom"], ["US", "United States"], ["CA", "Canada"], ["AU", "Australia"], ["FR", "France"], ["DE", "Germany"], ["NL", "Netherlands"], ["BE", "Belgium"], ["KR", "South Korea"], ["GENERIC", "Another country"]];
 
 // Optional host hooks: extra <head> tags or scripts for a particular hosting environment.
 // scripts/host-hooks.js is not part of the repository; when it is absent the build runs without it.
@@ -234,7 +234,7 @@ setupNoticeCheck(() => incident);`;
     depth: 1,
     hot: true,
     description: `What to do if your data was in the ${inc.victim.name} breach: what was exposed, steps for today, this week and the next 90 days by country, where to report, and a check of whether a notice you received is genuine.`,
-    search: `What to do if your data was in the ${inc.victim.name} breach (${s.sector}, ${s.country}, first reported ${s.first_public}). Shows what was exposed, a plan of steps for today, this week and the next 90 days by country (Kenya, United Kingdom, United States, Canada, Australia, France, Belgium, South Korea or elsewhere), a scam-watch list, where to report, and a tool to check whether a notice you received is genuine. Sources listed. A consumer breach response checklist.`
+    search: `What to do if your data was in the ${inc.victim.name} breach (${s.sector}, ${s.country}, first reported ${s.first_public}). Shows what was exposed, a plan of steps for today, this week and the next 90 days by country (Kenya, United Kingdom, United States, Canada, Australia, France, Germany, Netherlands, Belgium, South Korea or elsewhere), a scam-watch list, where to report, and a tool to check whether a notice you received is genuine. Sources listed. A consumer breach response checklist.`
   });
 }
 

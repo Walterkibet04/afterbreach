@@ -237,3 +237,33 @@ test("pack aliases resolve: 'Korea', 'France', 'Canada'", () => {
   assert.equal(selectPack(packs, "france").pack.country, "FR");
   assert.equal(selectPack(packs, "CANADA").pack.country, "CA");
 });
+
+test("VodafoneZiggo + NL: contact data and customer number -> SIM-swap step and Fraudehelpdesk; no police-report step", () => {
+  const plan = buildPlan(byId("2026-12-vodafoneziggo-frontwave"), packs, "NL");
+  const ids = actionIds(plan);
+  assert.equal(plan.country.fallback, false);
+  assert.ok(ids.includes("nl-sim-swap"));
+  assert.ok(ids.includes("nl-verify-notice"));
+  assert.ok(!ids.includes("nl-police-report"), "no identity document data -> no aangifte step");
+  assert.ok(plan.report_to.some((r) => /Fraudehelpdesk/.test(r.name)));
+});
+
+test("Eurostar + DE person: name/email/phone/DOB -> SIM step; no police report, SCHUFA or card step", () => {
+  const plan = buildPlan(byId("2026-12-eurostar-supplier-app"), packs, "DE");
+  const ids = actionIds(plan);
+  assert.equal(plan.country.fallback, false);
+  assert.ok(ids.includes("de-sim-swap"));
+  assert.ok(!ids.includes("de-police-report"), "a date of birth alone does not justify a Strafanzeige");
+  assert.ok(!ids.includes("de-schufa"));
+  assert.ok(!ids.includes("de-cards-and-accounts"));
+  assert.ok(plan.scam_watch.some((s) => /Hallo Mama/.test(s)));
+});
+
+test("AG Insurance + DE person: national ID and bank account -> police report, SCHUFA, 116 116 step", () => {
+  const plan = buildPlan(byId("2026-12-ag-insurance"), packs, "DE");
+  const ids = actionIds(plan);
+  assert.ok(ids.includes("de-police-report"));
+  assert.ok(ids.includes("de-schufa"));
+  assert.ok(ids.includes("de-cards-and-accounts"));
+  assert.ok(plan.scam_watch.some((s) => /Lastschriften/.test(s)));
+});
