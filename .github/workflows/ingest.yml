@@ -1,0 +1,26 @@
+name: Poll feeds into the inbox
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/ingest.js
+      - name: Commit new candidates
+        run: |
+          git config user.name "feed-poller"
+          git config user.email "feed-poller@users.noreply.github.com"
+          git add data/inbox.json
+          git diff --cached --quiet || git commit -m "inbox: new candidates $(date -u +%Y-%m-%d)"
+          git push

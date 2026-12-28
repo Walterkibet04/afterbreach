@@ -1,0 +1,267 @@
+{
+  "country": "AU",
+  "name": "Australia",
+  "aliases": ["Australia", "AU", "Aus"],
+  "last_verified": "2026-12-28",
+  "notes": "Australia has a free national case-management service for exactly this (IDCARE), a free credit ban you must place with each bureau yourself, and free replacement of Medicare numbers and most driver licences after a breach. Experian and illion merged in April 2026, so there are two bureaus to ban with, not three.",
+  "actions": [
+    {
+      "id": "au-verify-notice",
+      "title": "Check the notice is real before you do anything it asks",
+      "kind": "verify_notice",
+      "when": "today",
+      "priority": 3,
+      "triggers": ["*"],
+      "why": "Breach notices are copied by scammers within days. A genuine notice tells you what happened and may offer support; it does not ask you to log in from a link, confirm card details, pay a fee or call a new number.",
+      "steps": [
+        "Do not call numbers or click links in the message. Go to the organisation's website or app yourself.",
+        "myGov, the ATO and Services Australia never send links asking you to log in or to 'claim' a refund.",
+        "Forward scam texts to 7226 if you're on the Telstra network (including Belong, Boost and Telstra wholesale brands). On any network, report to Scamwatch at scamwatch.gov.au."
+      ],
+      "channel": { "name": "Scamwatch (National Anti-Scam Centre)", "url": "https://www.scamwatch.gov.au", "sms": "7226 (Telstra network)" },
+      "sources": [
+        "https://www.telstra.com.au/exchange/cyber-security-and-safety/cyber-safety/reporting-sms-and-mms-scams-to-telstra---what-you-need-to-know",
+        "https://acma.gov.au/scams"
+      ]
+    },
+    {
+      "id": "au-idcare",
+      "title": "Call IDCARE for a free, tailored response plan",
+      "when": "today",
+      "priority": 1,
+      "triggers": ["national_id", "passport", "passport_partial", "drivers_license", "tax_id", "kyc_documents", "date_of_birth", "health_records", "insurance_details", "bank_account"],
+      "why": "IDCARE is the national identity and cyber support service for Australia and New Zealand: a free charity whose case managers walk you through exactly which documents to replace and which flags to set, based on what leaked. Organisations that get breached usually refer people there.",
+      "steps": [
+        "Call 1800 595 160, Monday to Friday 8am to 5pm AEST, or fill in the Get Help form at idcare.org.",
+        "Have the breach notice in front of you; they will ask what categories of data were involved.",
+        "If you have lost money or your identity has already been misused, you can also apply for a Commonwealth Victims' Certificate through them."
+      ],
+      "channel": { "name": "IDCARE", "phone": "1800 595 160", "url": "https://www.idcare.org", "cost": "Free" },
+      "sources": [
+        "https://www.ato.gov.au/general/online-services/identity-security-and-scams/help-for-identity-theft/data-breach-guidance-for-individuals/",
+        "https://cyber.gov.au/report-and-recover/recover-from/data-breaches"
+      ]
+    },
+    {
+      "id": "au-credit-ban",
+      "title": "Place a free credit ban with Equifax and Experian",
+      "when": "today",
+      "priority": 1,
+      "triggers": ["national_id", "passport", "passport_partial", "drivers_license", "tax_id", "kyc_documents", "date_of_birth", "bank_account"],
+      "why": "A ban stops the credit bureaus releasing your file, so nobody can open a loan, card or phone contract in your name while it's on. It's free under the Privacy Act. The first ban lasts 21 days; extensions run 12 months at a time and usually need a police report number, which the breached organisation sometimes provides for everyone affected.",
+      "steps": [
+        "Equifax: use the 'Place a ban' form at equifax.com.au or email banrequestAu@equifax.com with the subject 'Request a ban'.",
+        "Experian (now including illion): the ban form at experian.com.au/place-a-ban, or call 1300 783 684. You can consent to Experian passing the request to Equifax.",
+        "Diary day 14. Request the 12-month extension before the 21 days end; it needs a police or ReportCyber reference.",
+        "You can get a free credit report from each bureau every three months; order one now and again in three months."
+      ],
+      "channel": { "name": "Equifax and Experian", "url": "https://www.idcare.org/fact-sheets/credit-bans-australia", "cost": "Free" },
+      "sources": [
+        "https://www.idcare.org/fact-sheets/credit-bans-australia",
+        "https://australia.experian.com/consumer/faqs/placing-a-ban-on-my-credit-report",
+        "https://www.oaic.gov.au/privacy/your-privacy-rights/credit-reporting/fraud-and-your-credit-report",
+        "https://www.yourlifechoices.com.au/finance/this-simple-two-minute-move-could-stop-scammers-taking-out-loans-in-your-name/"
+      ]
+    },
+    {
+      "id": "au-tfn",
+      "title": "Tax file number exposed: tell the ATO so they can monitor your account",
+      "when": "this_week",
+      "priority": 2,
+      "triggers": ["tax_id", "kyc_documents"],
+      "why": "A TFN with your name and date of birth is enough to lodge a fraudulent return or redirect a refund. The ATO's Client Identity Support Centre can put extra safeguards and monitoring on your record.",
+      "steps": [
+        "Call 1800 467 033, Monday to Friday 8am to 6pm AEST, and say your TFN was in a data breach.",
+        "Ask about additional security on your account and check your myGov-linked ATO details (bank account, address) have not been changed.",
+        "Secure myGov with a passkey or the myGov Code Generator app rather than SMS codes."
+      ],
+      "channel": { "name": "ATO Client Identity Support Centre", "phone": "1800 467 033", "url": "https://www.ato.gov.au/identitysupport" },
+      "sources": ["https://www.ato.gov.au/identitysupport"]
+    },
+    {
+      "id": "au-medicare-licence-passport",
+      "title": "Medicare, driver licence, passport: replace what can be replaced",
+      "when": "this_week",
+      "priority": 2,
+      "triggers": ["national_id", "drivers_license", "passport", "passport_partial", "insurance_details", "kyc_documents"],
+      "why": "These are the documents identity checks rely on. A new Medicare number is free, and most states will reissue a licence with a new card number after a breach. A passport number alone is rarely enough to be misused, so replacing a passport is a last resort.",
+      "steps": [
+        "Medicare number exposed: ask Services Australia for a new card and number, free. Their Scams and Identity Theft Help Desk is 1800 941 126.",
+        "Driver licence exposed: ask your state or territory transport authority for a replacement with a new card number; several waive the fee after a notified breach. Also update the licence details held by your bank.",
+        "Passport number exposed: watch for misuse and keep the breach notice. Replace it only if IDCARE or the Passport Office advises, or if the physical passport is lost.",
+        "Services Australia also holds Centrelink and Child Support; if your myGov was linked to any of them, set a passkey or code generator on myGov."
+      ],
+      "channel": { "name": "Services Australia Scams and Identity Theft Help Desk", "phone": "1800 941 126", "url": "https://www.servicesaustralia.gov.au/help-if-scam-has-affected-you" },
+      "sources": [
+        "https://www.cyber.gov.au/about-us/alerts/optus-data-breach",
+        "https://ndh.org.au/complex-situations/scams/data-breaches/"
+      ]
+    },
+    {
+      "id": "au-telco-lock",
+      "title": "Ask your telco for extra verification on SIM swaps and ports",
+      "when": "today",
+      "priority": 2,
+      "triggers": ["phone", "national_id", "date_of_birth", "postal_address", "drivers_license"],
+      "why": "With your number and identity details, the next move is moving your number to the fraudster's SIM to receive your bank and myGov codes. Telcos must verify identity before a SIM swap or port, but a PIN of your own on the account makes it much harder.",
+      "steps": [
+        "Call your telco on its official number and ask for a PIN or extra verification on SIM replacement, eSIM transfer and porting.",
+        "If your phone drops to SOS or no service for no reason, call the telco from another phone immediately and tell your bank.",
+        "Move bank and myGov codes from SMS to an authenticator app or passkey where offered."
+      ],
+      "sources": ["https://acma.gov.au/scams"]
+    },
+    {
+      "id": "au-bank-call",
+      "title": "Tell your bank your details were in a breach",
+      "when": "today",
+      "priority": 1,
+      "triggers": ["bank_account", "payment_card_partial", "payment_card_full", "financial_transactions", "kyc_documents"],
+      "why": "Banks can reissue cards, flag the account, tighten verification and watch for unusual transfers, and do it faster when you call before anything goes wrong. BSB and account numbers can't take money out by themselves, but they make a fraud call about your account sound real.",
+      "steps": [
+        "Call the number on the back of your card or in the official app, not one from the notice.",
+        "Ask for a fraud flag, extra verification on phone requests, and alerts on every transaction. If card numbers were exposed, ask for a new card.",
+        "Check PayID and any linked wallets for changes you didn't make."
+      ],
+      "script": "My name is [name]. My details were exposed in the [company] data breach reported on [date]. Please put a fraud flag on my account, add verification to phone requests, and turn on transaction alerts. [If cards:] Please reissue my card.",
+      "sources": []
+    },
+    {
+      "id": "au-passwords",
+      "title": "Change that password everywhere you reused it",
+      "when": "today",
+      "priority": 1,
+      "triggers": ["password_hashed", "password_plaintext", "security_qna", "internal_credentials"],
+      "why": "A leaked email-and-password pair is tried against every major site within hours.",
+      "steps": [
+        "Change it on the breached account, then everywhere you used the same or a similar password. Email first, then banking and myGov, then shopping.",
+        "Use a different password per account; a password manager does the remembering.",
+        "Turn on two-step verification, preferably an authenticator app or passkeys rather than SMS."
+      ],
+      "sources": []
+    },
+    {
+      "id": "au-email-lockdown",
+      "title": "Lock down the email account itself",
+      "when": "today",
+      "priority": 2,
+      "triggers": ["email", "password_hashed", "password_plaintext"],
+      "why": "Your email resets every other password. If it goes, everything else follows.",
+      "steps": [
+        "Turn on two-step verification for the email account.",
+        "Check recovery phone and email are yours; look for forwarding rules or filters you did not create.",
+        "Sign out all other sessions."
+      ],
+      "sources": []
+    },
+    {
+      "id": "au-health-records",
+      "title": "Health data: ask the provider what was exposed, watch for claims you didn't make",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": ["health_records", "insurance_details"],
+      "why": "Health details can't be reset, and callers who quote real treatment details are believable. The protections are knowing what is out, replacing a Medicare number if it was involved, and the OAIC if the provider won't answer.",
+      "steps": [
+        "Ask the provider in writing which categories of your data were involved and whether the OAIC was notified.",
+        "Check your Medicare claims history in myGov for services you didn't receive.",
+        "If the provider's answer is inadequate, complain to the Office of the Australian Information Commissioner."
+      ],
+      "channel": { "name": "OAIC", "url": "https://www.oaic.gov.au/privacy/privacy-complaints" },
+      "sources": []
+    },
+    {
+      "id": "au-not-disclosed",
+      "title": "Nothing disclosed yet: protect the account and watch the official channel",
+      "when": "today",
+      "priority": 2,
+      "triggers": ["not_disclosed"],
+      "why": "Until the organisation says what was taken, assume your contact details are out, because that is what the phishing wave uses. The Notifiable Data Breaches scheme means the detail usually follows within weeks.",
+      "steps": [
+        "Change the password on your account with the organisation and turn on two-step verification if offered.",
+        "Only trust updates on the organisation's official website or verified accounts listed on this page.",
+        "Expect calls and messages that mention the incident by name. That alone does not make them genuine."
+      ],
+      "sources": []
+    },
+    {
+      "id": "au-report",
+      "title": "If money is taken or your identity is used, report it",
+      "when": "ongoing",
+      "priority": 4,
+      "triggers": ["*"],
+      "why": "A ReportCyber or police reference is what the credit bureaus need to extend a ban, and what your bank and insurer will ask for.",
+      "steps": [
+        "Money gone: call your bank first; recovery depends on speed.",
+        "Report the crime at cyber.gov.au/report (ReportCyber). It goes to the right police force and gives you a reference number.",
+        "Report the scam pattern to Scamwatch so others get warned."
+      ],
+      "channel": { "name": "ReportCyber (Australian Signals Directorate)", "url": "https://www.cyber.gov.au/report" },
+      "sources": ["https://acma.gov.au/scams"]
+    },
+    {
+      "id": "au-oaic",
+      "title": "If the organisation goes quiet, complain to the OAIC",
+      "when": "ongoing",
+      "priority": 5,
+      "triggers": ["*"],
+      "why": "Under the Notifiable Data Breaches scheme, organisations must notify affected people when a breach is likely to cause serious harm. The OAIC takes complaints once you've given the organisation a chance to respond.",
+      "steps": [
+        "Write to the organisation asking what happened to your data and what they are doing about it. Keep the reply, or note the silence.",
+        "Complain at oaic.gov.au with your correspondence attached."
+      ],
+      "channel": { "name": "Office of the Australian Information Commissioner", "url": "https://www.oaic.gov.au/privacy/privacy-complaints" },
+      "sources": []
+    },
+    {
+      "id": "au-watch-90-days",
+      "title": "Watch for the second wave for 90 days",
+      "when": "ongoing",
+      "priority": 6,
+      "triggers": ["*"],
+      "why": "Leaked data is sold and resold. Scams peak in the first weeks and come back around tax time and holidays.",
+      "steps": [
+        "Read every transaction alert and query anything you don't recognise the same day.",
+        "Keep the breach notice, reference numbers and the dates you called people.",
+        "Warn anyone who shares the account or the phone plan; the calls will reach them too."
+      ],
+      "sources": []
+    }
+  ],
+  "scam_watch": {
+    "*": [
+      "A message naming the breach and asking you to 'secure your account' through a link, or to pay for 'identity protection'.",
+      "Calls from 'the fraud team' saying your money must be moved or a refund processed. Hang up and call the number on your card."
+    ],
+    "phone": [
+      "Your phone dropping to SOS or no service for no reason, or a text about a SIM change you didn't request. Call the telco from another phone.",
+      "'Hi Mum, new number' texts to your family, and toll-road or parcel texts with a link."
+    ],
+    "national_id": [
+      "Letters about phone plans, buy-now-pay-later accounts or loans you never opened. The credit ban stops most of these; the credit report shows the rest.",
+      "myGov or ATO texts about a refund or a 'suspended' account with a link."
+    ],
+    "bank_account": [
+      "Small test transactions, then larger ones.",
+      "A 'bank' call with a spoofed number on your screen asking you to move money to a safe account."
+    ],
+    "loyalty_number": [
+      "Emails saying your rewards points are expiring and must be 'redeemed' through a link."
+    ],
+    "health_records": [
+      "Calls about a test result, refund or claim that quote real details."
+    ],
+    "email": [
+      "Password reset emails you didn't request.",
+      "Emails using the organisation's branding from a different domain."
+    ]
+  },
+  "report_to": [
+    { "name": "IDCARE", "use_for": "A free tailored plan after any breach or identity misuse", "phone": "1800 595 160", "url": "https://www.idcare.org", "notes": "Mon–Fri 8am–5pm AEST." },
+    { "name": "Scamwatch (National Anti-Scam Centre)", "use_for": "Scams of any kind", "url": "https://www.scamwatch.gov.au" },
+    { "name": "7226", "use_for": "Scam texts on the Telstra network (forward them)", "sms": "7226" },
+    { "name": "ReportCyber", "use_for": "Cybercrime and identity misuse with a reference number", "url": "https://www.cyber.gov.au/report" },
+    { "name": "ATO Client Identity Support Centre", "use_for": "Tax file number or myGov-ATO misuse", "phone": "1800 467 033" },
+    { "name": "Services Australia Scams and Identity Theft Help Desk", "use_for": "Medicare, Centrelink and myGov misuse; new Medicare number", "phone": "1800 941 126" },
+    { "name": "OAIC", "use_for": "Complaints about how an organisation handled your data", "url": "https://www.oaic.gov.au/privacy/privacy-complaints" }
+  ]
+}

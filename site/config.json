@@ -1,0 +1,9 @@
+{
+  "_about": "Site-level settings read by scripts/build-site.js. SITE_URL in the environment overrides site_url.",
+  "site_name": "AfterBreach",
+  "site_url": "",
+  "repo_url": "",
+  "contact_email": "",
+  "data_license": "CC BY 4.0",
+  "code_license": "MIT"
+}

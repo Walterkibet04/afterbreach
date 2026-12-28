@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Fixture</title>
+<item><title>Eurostar confirms supplier breach exposed passenger data</title><link>https://example.com/eurostar-breach</link><pubDate>Thu, 25 Dec 2026 10:00:00 GMT</pubDate><description><![CDATA[Eurostar said names, email addresses and booking references of <b>customers</b> were accessed and that affected individuals have been notified.]]></description></item>
+<item><title>Top 10 webinars on cloud security best practices for 2027</title><link>https://example.com/webinar</link><pubDate>Thu, 25 Dec 2026 09:00:00 GMT</pubDate><description>Sponsored. Join our webinar.</description></item>
+<item><title>Nakuru County Sacco hacked; 40,000 members&#8217; ID numbers and phone numbers stolen</title><link>https://example.com/sacco</link><pubDate>Wed, 24 Dec 2026 08:00:00 GMT</pubDate><description>The Sacco said members' personal data was exfiltrated and it has notified the ODPC.</description></item>
+<item><title>Vendor patches critical vulnerability CVE-2026-12345 in router firmware</title><link>https://example.com/cve</link><pubDate>Wed, 24 Dec 2026 07:00:00 GMT</pubDate><description>Proof of concept exploit available.</description></item>
+<item><title>Old story from last year about a breach</title><link>https://example.com/old</link><pubDate>Wed, 01 Jan 2025 07:00:00 GMT</pubDate><description>Customers' data exposed in data breach.</description></item>
+</channel></rss>

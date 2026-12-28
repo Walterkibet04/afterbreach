@@ -1,0 +1,27 @@
+{
+  "name": "breach-response",
+  "version": "0.1.0",
+  "description": "When a company is breached, tell the people affected whether the notice is real and exactly what to do, by what was exposed and where they live.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "breach-plan": "bin/plan.js"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.js",
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build-site.js",
+    "plan": "node bin/plan.js",
+    "check": "npm run validate && npm test && npm run build",
+    "ingest": "node scripts/ingest.js",
+    "ingest:dry": "node scripts/ingest.js --dry",
+    "review": "node scripts/review.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "country": "GENERIC",
+  "name": "Anywhere (no country pack yet)",
+  "aliases": [],
+  "last_verified": "2026-12-27",
+  "notes": "Used when there is no pack for the person's country. Everything here works in any country; it just can't name the local fraud line, regulator or credit bureau. Add a country pack and this disappears.",
+  "actions": [
+    {
+      "id": "gen-verify-notice",
+      "title": "Check the notice is real before you do anything it asks",
+      "when": "today",
+      "priority": 3,
+      "triggers": [
+        "*"
+      ],
+      "why": "The weeks after a breach are when criminals send messages pretending to be the company that lost your data. A real notice tells you what happened; it does not ask for a PIN, password, code or card number, and it does not ask you to log in from a link.",
+      "steps": [
+        "Do not use phone numbers or links inside the message. Find the company's number on its website, your card or your app.",
+        "Keep the message. If money is later taken, it is evidence."
+      ],
+      "sources": [],
+      "kind": "verify_notice"
+    },
+    {
+      "id": "gen-sim-lock",
+      "title": "Ask your mobile provider to lock SIM swaps and number transfers",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "phone",
+        "national_id",
+        "date_of_birth",
+        "postal_address"
+      ],
+      "why": "With your number and name, plus whatever else leaked, the next move is moving your number to a criminal's SIM to receive your bank's security codes. Most providers can add a PIN or an in-person requirement for SIM replacement.",
+      "steps": [
+        "Call your provider on its official number and ask for a PIN or password that must be given before any SIM replacement, eSIM change or number transfer.",
+        "If your phone loses signal for no reason, call the provider from another phone immediately.",
+        "Where your bank allows it, move security codes from SMS to an authenticator app or the bank's own app."
+      ],
+      "sources": []
+    },
+    {
+      "id": "gen-bank-call",
+      "title": "Tell your bank or card issuer your details were in a breach",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "bank_account",
+        "payment_card_partial",
+        "payment_card_full",
+        "financial_transactions",
+        "kyc_documents"
+      ],
+      "why": "Banks can flag the account, tighten verification on phone requests, reissue cards and watch for unusual transfers, and they do it faster when you call before anything goes wrong.",
+      "steps": [
+        "Call the number on the back of your card or in the official app.",
+        "Ask for a fraud marker, extra verification on phone requests and alerts on every transaction. If card numbers were exposed, ask for a new card.",
+        "Review recent statements for small test transactions."
+      ],
+      "script": "My name is [name]. My details were exposed in the [company] data breach reported on [date]. Please add a fraud marker to my account, apply extra verification to phone requests, and turn on transaction alerts. [If cards:] Please reissue my card.",
+      "sources": []
+    },
+    {
+      "id": "gen-identity",
+      "title": "Identity details out: check your credit file and know where to report misuse",
+      "when": "this_week",
+      "priority": 2,
+      "triggers": [
+        "national_id",
+        "passport",
+        "passport_partial",
+        "drivers_license",
+        "date_of_birth",
+        "tax_id",
+        "kyc_documents"
+      ],
+      "why": "An identity number with a name and date of birth can be used to open credit or accounts in your name. The earliest sign is on your credit file.",
+      "steps": [
+        "Request your credit report from your country's credit bureau(s); many give one free report a year. Dispute anything you don't recognise.",
+        "Find your country's fraud reporting service and data protection authority now, before you need them.",
+        "Keep the breach notice; a report about misuse is stronger with it attached."
+      ],
+      "sources": []
+    },
+    {
+      "id": "gen-passwords",
+      "title": "Change that password everywhere you reused it",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "password_hashed",
+        "password_plaintext",
+        "security_qna",
+        "internal_credentials"
+      ],
+      "why": "A leaked email-and-password pair is tried against every major site within hours.",
+      "steps": [
+        "Change it on the breached account, then everywhere you used the same or a similar password. Email first, then banking, then shopping.",
+        "Use a different password per account; a password manager does the remembering.",
+        "Turn on two-step verification, preferably an authenticator app rather than SMS."
+      ],
+      "sources": []
+    },
+    {
+      "id": "gen-email-lockdown",
+      "title": "Lock down the email account itself",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "email",
+        "password_hashed",
+        "password_plaintext"
+      ],
+      "why": "Your email resets every other password.",
+      "steps": [
+        "Turn on two-step verification for the email account.",
+        "Check recovery phone and email are yours; look for forwarding rules or filters you did not create.",
+        "Sign out all other sessions."
+      ],
+      "sources": []
+    },
+    {
+      "id": "gen-health",
+      "title": "Health or insurance data: ask the organisation what was exposed",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": [
+        "health_records",
+        "insurance_details"
+      ],
+      "why": "Health details can't be reset, so the protection is knowing what is out and who to complain to. Callers who quote real treatment details are believable.",
+      "steps": [
+        "Ask the organisation in writing which categories of your data were involved.",
+        "Treat calls about appointments, refunds or claims that quote your details with suspicion; call back on an official number.",
+        "Complain to your country's data protection authority if the answer is inadequate."
+      ],
+      "sources": []
+    },
+    {
+      "id": "gen-not-disclosed",
+      "title": "Nothing disclosed yet: protect the account and watch the official channel",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "not_disclosed"
+      ],
+      "why": "Until the company says what was taken, assume your contact details are out, because that is what the phishing wave uses.",
+      "steps": [
+        "Change the password on your account with the company and turn on two-step verification if offered.",
+        "Only trust updates on the company's official website or verified accounts listed on this page.",
+        "Expect calls and messages that mention the incident by name. That alone does not make them genuine."
+      ],
+      "sources": []
+    },
+    {
+      "id": "gen-watch-90-days",
+      "title": "Watch for the second wave for 90 days",
+      "when": "ongoing",
+      "priority": 6,
+      "triggers": [
+        "*"
+      ],
+      "why": "Leaked data is sold and resold. Scams peak in the first weeks and come back around paydays and holidays.",
+      "steps": [
+        "Read every transaction alert and query anything you don't recognise the same day.",
+        "Keep the breach notice, reference numbers and dates of every call.",
+        "Warn anyone who shares the account or the phone line."
+      ],
+      "sources": []
+    }
+  ],
+  "scam_watch": {
+    "*": [
+      "A message naming the breach and asking you to 'secure your account' through a link, or to call a new number.",
+      "Calls from 'the fraud team' saying your money must be moved to a safe account."
+    ],
+    "phone": [
+      "Your phone losing signal for no reason, or a text about a SIM change you didn't request.",
+      "Calls that already know your name and number asking you to 'confirm' identity details or a code."
+    ],
+    "bank_account": [
+      "Small test transactions, then larger ones.",
+      "A 'bank' call with a spoofed number asking you to move money."
+    ],
+    "email": [
+      "Password reset emails you didn't request.",
+      "Emails using the breached company's branding from a different domain."
+    ]
+  },
+  "report_to": [
+    {
+      "name": "Your bank's fraud line",
+      "use_for": "Unauthorised transactions, card reissue, fraud markers",
+      "notes": "Use the number on the back of your card or in the official app."
+    },
+    {
+      "name": "Your national data protection authority",
+      "use_for": "Complaints about how a company handled your data"
+    },
+    {
+      "name": "Your national fraud or cybercrime reporting service",
+      "use_for": "Fraud, impersonation, identity misuse"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/country-pack.schema.json",
+  "title": "CountryPack",
+  "description": "What a person in one country should do when a given kind of data about them has leaked. Every channel (phone number, USSD code, URL) carries the date it was last checked.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["country", "name", "last_verified", "actions", "scam_watch", "report_to"],
+  "properties": {
+    "country": { "type": "string", "pattern": "^[A-Z]{2}|GENERIC$" },
+    "name": { "type": "string" },
+    "aliases": { "type": "array", "items": { "type": "string" } },
+    "last_verified": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "notes": { "type": "string" },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "when", "triggers", "why", "steps"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z]{2,7}-[a-z0-9-]+$" },
+          "title": { "type": "string", "maxLength": 100 },
+          "kind": { "type": "string", "enum": ["verify_notice"], "description": "verify_notice: the generator prepends incident-specific steps (real domain, notification route) to this action." },
+          "when": { "type": "string", "enum": ["today", "this_week", "ongoing"] },
+          "priority": { "type": "integer", "minimum": 1, "maximum": 9, "description": "1 = do first within its group." },
+          "triggers": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" },
+            "description": "Data types from the incident schema that make this action relevant, or '*' for every incident, or 'not_disclosed' for incidents where the victim has not said what leaked."
+          },
+          "sectors": { "type": "array", "items": { "type": "string" }, "description": "Optional: only show when the victim is in one of these sectors." },
+          "why": { "type": "string", "maxLength": 400 },
+          "steps": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "channel": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "url": { "type": "string" },
+              "phone": { "type": "string" },
+              "ussd": { "type": "string" },
+              "sms": { "type": "string" },
+              "email": { "type": "string" },
+              "cost": { "type": "string" }
+            }
+          },
+          "script": { "type": "string", "description": "What to say when you call. Plain words, first person." },
+          "caveat": { "type": "string" },
+          "sources": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "scam_watch": {
+      "type": "object",
+      "description": "Keyed by data type (or '*'): what the follow-up scams look like once this kind of data is out.",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "report_to": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "use_for"],
+        "properties": {
+          "name": { "type": "string" },
+          "use_for": { "type": "string" },
+          "url": { "type": "string" },
+          "phone": { "type": "string" },
+          "sms": { "type": "string" },
+          "email": { "type": "string" },
+          "whatsapp": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

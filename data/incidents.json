@@ -1,0 +1,1351 @@
+[
+  {
+    "id": "2026-12-orlando-health",
+    "victim": {
+      "name": "Orlando Health",
+      "named": true,
+      "sector": "healthcare",
+      "country": "US",
+      "website": "https://www.orlandohealth.com",
+      "official_domains": ["orlandohealth.com"],
+      "official_channels": ["Notice on orlandohealth.com", "Orlando Health Facebook page", "MyChart patient portal"]
+    },
+    "countries_affected": ["US"],
+    "timeline": {
+      "detected": "2026-12-20",
+      "first_public": "2026-12-21",
+      "victim_confirmed": "2026-12-21",
+      "last_updated": "2026-12-27"
+    },
+    "status": "confirmed",
+    "status_basis": ["victim_statement_via_press"],
+    "attack": {
+      "type": "intrusion",
+      "vector": "Not disclosed. Orlando Health says it took systems offline to defend them.",
+      "ai_involvement": "confirmed",
+      "ai_basis": "victim_statement_via_press",
+      "tool": "ARTEX",
+      "tool_basis": "victim_statement_via_press"
+    },
+    "impact": {
+      "people_affected": null,
+      "people_affected_qualifier": "unknown",
+      "services_disrupted": ["Electronic health records", "Phone lines", "MyChart patient portal (partial)", "Scheduling and imaging workflows"],
+      "customer_funds_affected": "unknown"
+    },
+    "exposure": {
+      "data_types": [],
+      "basis": "not_disclosed",
+      "notes": "As of 27 December Orlando Health had not said whether any patient or employee information was accessed. Three proposed class actions have already been filed. Expect a HIPAA breach notice if records were involved; the law allows up to 60 days."
+    },
+    "customer_notice": {
+      "issued": "unknown",
+      "channels": ["website"],
+      "what_victim_told_customers": "Keep scheduled appointments unless contacted by your doctor; emergency rooms remain open; MyChart offers some features; bring extra documentation for imaging appointments."
+    },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "FOX 35 Orlando",
+        "title": "'Cyber event' disrupts Orlando Health electronic systems, phone lines",
+        "url": "https://www.fox35orlando.com/news/cyber-event-disrupts-orlando-health-electronic-systems-phone-lines",
+        "date": "2026-12-21",
+        "quote": "Orlando Health experienced a cyber event and is working diligently to restore affected systems",
+        "supports": ["timeline.first_public", "impact.services_disrupted"]
+      },
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "Spectrum News 13",
+        "title": "Orlando Health confirms it defended against cyberattack",
+        "url": "https://spectrumlocalnews.com/orlando/news/2026/12/25/orlando-health-confirms-it-defended-against-cyberattack",
+        "date": "2026-12-25",
+        "quote": "We are actively defending select systems against Artex, an AI-enabled hacking tool",
+        "supports": ["status", "attack.ai_involvement", "attack.tool"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Healthcare IT News",
+        "title": "Cybersecurity roundup: AdvancedMD, WellSky and Orlando Health deal with attacks",
+        "url": "https://healthcareitnews.com/news/cybersecurity-roundup-advancedmd-wellsky-and-orlando-health-deal-attacks",
+        "date": "2026-12-22",
+        "quote": "Out of an abundance of caution, and given the threat landscape we are all operating in today, we took the system offline",
+        "supports": ["attack.vector"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Infobae",
+        "title": "Orlando Health confirmó que un ciberataque con una herramienta de IA lleva cinco días afectando sus sistemas",
+        "url": "https://infobae.com/estados-unidos/2026/12/25/orlando-health-confirmo-que-un-ciberataque-con-una-herramienta-de-ia-lleva-cinco-dias-afectando-sus-sistemas",
+        "date": "2026-12-25",
+        "quote": "Hay tres demandas colectivas propuestas contra Orlando Health.",
+        "supports": ["exposure.notes"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Chief Healthcare Executive",
+        "title": "Orlando Health wrestles with cyberattack",
+        "url": "https://chiefhealthcareexecutive.com/view/orlando-health-wrestles-with-cyberattack",
+        "date": "2026-12-24",
+        "quote": "Orlando Health operates 28 hospitals, 15 freestanding emergency rooms, and hundreds of clinics and practices in Florida, Alabama, and Puerto Rico.",
+        "supports": ["impact"]
+      }
+    ],
+    "related": ["2026-11-orlando-health-vortex-claim"],
+    "notes": "Capture the exact URL of the notice on orlandohealth.com and the date of any HIPAA notification to HHS OCR.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-11-orlando-health-vortex-claim",
+    "victim": {
+      "name": "Orlando Health",
+      "named": true,
+      "sector": "healthcare",
+      "country": "US",
+      "website": "https://www.orlandohealth.com",
+      "official_domains": ["orlandohealth.com"]
+    },
+    "countries_affected": ["US"],
+    "timeline": { "first_public": "2026-11-19", "last_updated": "2026-12-27" },
+    "status": "claimed",
+    "status_basis": ["threat_actor_claim"],
+    "attack": { "type": "ransomware", "ai_involvement": "not_stated", "actor": "VORTEX (self-described ransomware group)", "actor_basis": "threat_actor_claim" },
+    "impact": { "people_affected": null, "people_affected_qualifier": "unknown" },
+    "exposure": {
+      "data_types": [],
+      "basis": "threat_actor_claim",
+      "notes": "The group claimed 10.91 GB of data on its Tor site on 19 November 2026. Orlando Health has not confirmed this claim and it is not known whether it is connected to the December incident."
+    },
+    "customer_notice": { "issued": "no" },
+    "sources": [
+      {
+        "type": "threat_actor_claim",
+        "publisher": "ClaimDepot (reporting the Tor post)",
+        "title": "Orlando Health Security Incident Leads to Service Outages",
+        "url": "https://www.claimdepot.com/data-breach/orlando-health-2026-12",
+        "date": "2026-12-21",
+        "quote": "On Nov. 19, 2026, a ransomware group known as VORTEX posted on the Tor network, claiming it had breached Orlando Health's systems and obtained 10.91 GB of data.",
+        "supports": ["status", "exposure.notes"]
+      }
+    ],
+    "related": ["2026-12-orlando-health"],
+    "notes": "Kept as a separate row so the claim is never shown as fact. If Orlando Health or a court filing confirms a link, merge into the December row.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-12-korea-customs-service",
+    "victim": {
+      "name": "Korea Customs Service",
+      "named": true,
+      "aliases": ["KCS", "관세청"],
+      "sector": "government",
+      "country": "KR",
+      "website": "https://www.customs.go.kr",
+      "official_domains": ["customs.go.kr"],
+      "official_channels": ["Korea Customs Service press releases (via Yonhap)"]
+    },
+    "countries_affected": ["KR"],
+    "timeline": { "first_public": "2026-12-25", "victim_confirmed": "2026-12-25", "last_updated": "2026-12-27" },
+    "status": "confirmed",
+    "status_basis": ["victim_statement_via_press"],
+    "attack": {
+      "type": "data_theft",
+      "vector": "Breach of the online customs declaration system for travellers. The agency has not said how access was gained.",
+      "ai_involvement": "suspected",
+      "ai_basis": "victim_statement_via_press",
+      "tool": "unknown"
+    },
+    "impact": {
+      "people_affected": 860000,
+      "people_affected_qualifier": "approx",
+      "people_affected_basis": "victim_statement_via_press",
+      "services_disrupted": ["Online traveller declaration system (emergency security measures)"]
+    },
+    "exposure": {
+      "data_types": ["name", "date_of_birth", "passport_partial"],
+      "basis": "media_citing_victim",
+      "notes": "Names, dates of birth and part of passport numbers, per the agency. The agency has not explained why it believes AI was used and has named no suspects."
+    },
+    "customer_notice": {
+      "issued": "planned",
+      "what_victim_told_customers": "The agency said it plans to notify everyone potentially affected."
+    },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "The Korea Times (Yonhap)",
+        "title": "Data of 860,000 people may have been exposed in AI-assisted hack of S. Korea customs declaration site",
+        "url": "https://www.koreatimes.co.kr/economy/20261225/data-of-860000-people-may-have-been-exposed-in-ai-assisted-hack-of-s-korea-customs-declaration-site",
+        "date": "2026-12-25",
+        "quote": "The personal information of an estimated 860,000 people may have been exposed in a cyberattack involving artificial intelligence",
+        "supports": ["status", "impact.people_affected", "attack.ai_involvement"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Asia Economy (asiae)",
+        "title": "Korea Customs Service's Customs Declaration Website Hit by 'AI Hacking'; Data of 860,000 Believed Exposed",
+        "url": "https://view.asiae.co.kr/en/article/2026122514591631231",
+        "date": "2026-12-25",
+        "quote": "Names, dates of birth, part of passport numbers, and more",
+        "supports": ["exposure.data_types"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "CTV News (Reuters)",
+        "title": "South Korea says suspected AI hack exposes data of 860,000 travellers",
+        "url": "https://www.ctvnews.ca/sci-tech/article/south-korea-says-suspected-ai-hack-exposes-data-of-860000-travellers/",
+        "date": "2026-12-25",
+        "quote": "It did not identify any suspects or explain why it believed AI had been used in the attack.",
+        "supports": ["attack.ai_involvement", "exposure.notes"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "The Nation Thailand",
+        "title": "AI use suspected in South Korean customs data breach affecting 860,000",
+        "url": "https://www.nationthailand.com/news/40075065",
+        "date": "2026-12-25",
+        "quote": "South Korea's customs agency plans to notify everyone potentially affected",
+        "supports": ["customer_notice"]
+      }
+    ],
+    "notes": "Affected people are mostly travellers who used the declaration site, so they are not all Korean residents. A KR country pack is the next one to write after this row.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-12-carnegie-mellon-university",
+    "victim": {
+      "name": "Carnegie Mellon University",
+      "named": true,
+      "aliases": ["CMU"],
+      "sector": "education",
+      "country": "US",
+      "website": "https://www.cmu.edu",
+      "official_domains": ["cmu.edu"],
+      "official_channels": ["Computing Services Status page", "Campus updates from the CIO"]
+    },
+    "countries_affected": ["US"],
+    "timeline": { "detected": "2026-12-18", "first_public": "2026-12-21", "victim_confirmed": "2026-12-21", "last_updated": "2026-12-27" },
+    "status": "confirmed",
+    "status_basis": ["victim_statement"],
+    "attack": {
+      "type": "intrusion",
+      "vector": "Not disclosed. The university moved to a 'default-protect' posture and restricted remote access.",
+      "ai_involvement": "confirmed",
+      "ai_basis": "victim_statement",
+      "tool": "unknown"
+    },
+    "impact": {
+      "people_affected": null,
+      "people_affected_qualifier": "unknown",
+      "services_disrupted": ["Remote access to certain computing services", "Some university websites", "New VPNs added during restoration"]
+    },
+    "exposure": {
+      "data_types": ["none_confirmed"],
+      "basis": "victim_statement",
+      "notes": "The university said it had no evidence that personal or institutional data was exfiltrated and that its assessment was nearly complete. Cloud services (Gmail, Calendar, Canvas, Slate, Workday) were not affected."
+    },
+    "customer_notice": {
+      "issued": "yes",
+      "date": "2026-12-21",
+      "channels": ["website", "email"],
+      "url": "https://www.cmu.edu/computing/verify/12.21.26_campus_update.pdf",
+      "what_victim_told_customers": "Monitor the Computing Services Status page; next steps to be shared after winter break."
+    },
+    "sources": [
+      {
+        "type": "victim_statement",
+        "publisher": "Carnegie Mellon University (Office of the CIO)",
+        "title": "Campus update, 21 December 2026",
+        "url": "https://www.cmu.edu/computing/verify/12.21.26_campus_update.pdf",
+        "date": "2026-12-21",
+        "quote": "At noon, ET, the university detected an AI-assisted attack on our computing systems.",
+        "supports": ["status", "attack.ai_involvement", "exposure", "impact.services_disrupted"]
+      }
+    ],
+    "notes": "Signed by Stan Waddell, VP for IT and CIO. Good example of a victim statement that explicitly addresses data exfiltration.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-12-france-interior-ministry-hesperis",
+    "victim": {
+      "name": "French Ministry of the Interior",
+      "named": true,
+      "aliases": ["Ministère de l'Intérieur", "Place Beauvau"],
+      "sector": "government",
+      "country": "FR",
+      "website": "https://www.interieur.gouv.fr",
+      "official_domains": ["interieur.gouv.fr"],
+      "official_channels": ["Ministry press statements"]
+    },
+    "countries_affected": ["FR"],
+    "timeline": { "first_public": "2026-12-24", "victim_confirmed": "2026-12-24", "last_updated": "2026-12-27" },
+    "status": "confirmed",
+    "status_basis": ["victim_statement_via_press"],
+    "attack": {
+      "type": "intrusion",
+      "vector": "Compromise of HESPERIS, the system that manages staff work phones and gives them remote access to their mailboxes. The system was shut down for investigation.",
+      "ai_involvement": "not_stated"
+    },
+    "impact": {
+      "people_affected": 20,
+      "people_affected_qualifier": "up_to",
+      "people_affected_basis": "reputable_media",
+      "services_disrupted": ["HESPERIS mobile email access for ministry staff"]
+    },
+    "exposure": {
+      "data_types": ["email_contents", "internal_credentials"],
+      "basis": "media_citing_victim",
+      "notes": "Fewer than 20 of roughly 15,000 accounts affected so far, per AFP. This concerns ministry staff, not members of the public. The DGSI is examining whether a foreign power was involved. Separate from the December 2025 attack on the ministry's email servers."
+    },
+    "customer_notice": { "issued": "not_applicable" },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "The Next Web",
+        "title": "France's intelligence agency probes hack of interior ministry phone email",
+        "url": "https://thenextweb.com/news/french-interior-ministry-hack-hesperis-dgsi-foreign-power",
+        "date": "2026-12-26",
+        "quote": "It has found fewer than 20 affected accounts out of 15,000 so far, Agence France-Presse (AFP) reported.",
+        "supports": ["impact.people_affected", "attack.vector"]
+      },
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "Selectra",
+        "title": "Ministère de l'Intérieur : cyberattaque contre Hesperis",
+        "url": "https://selectra.info/telecom/actualites/marche/ministere-interieur-2026-cyberattaque-hesperis",
+        "date": "2026-12-24",
+        "quote": "Le ministère de l'Intérieur a annoncé le 24 décembre 2026 une cyberattaque contre Hesperis",
+        "supports": ["status", "timeline"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "The Brussels Times",
+        "title": "French Interior Ministry probes breach targeting staff mail system",
+        "url": "https://www.brusselstimes.com/2463182/french-interior-ministry-probes-breach-targeting-staff-mail-system",
+        "date": "2026-12-24",
+        "quote": "The ministry also said it had informed France's data protection authority, the CNIL",
+        "supports": ["notes"]
+      }
+    ],
+    "notes": "No consumer plan applies; staff-only. Kept because it is part of the December wave and will be cited.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-12-coinbase-deposit-bug",
+    "victim": {
+      "name": "Coinbase",
+      "named": true,
+      "sector": "crypto",
+      "country": "US",
+      "website": "https://www.coinbase.com",
+      "official_domains": ["coinbase.com"],
+      "official_channels": ["@CoinbaseSupport on X", "Coinbase status page and blog"]
+    },
+    "countries_affected": ["US", "ZZ"],
+    "timeline": { "detected": "2026-12-25", "first_public": "2026-12-25", "victim_confirmed": "2026-12-25", "last_updated": "2026-12-27" },
+    "status": "confirmed",
+    "status_basis": ["victim_statement"],
+    "attack": {
+      "type": "fraudulent_transactions",
+      "vector": "A deposit-processing bug was exploited to take corporate funds. Coinbase says there was no access to its systems or customer accounts.",
+      "ai_involvement": "not_stated"
+    },
+    "impact": {
+      "people_affected": 0,
+      "people_affected_qualifier": "exact",
+      "people_affected_basis": "victim_statement",
+      "money_lost_usd": 80000000,
+      "money_lost_qualifier": "estimated_third_party",
+      "customer_funds_affected": "no"
+    },
+    "exposure": {
+      "data_types": ["none_confirmed"],
+      "basis": "victim_statement",
+      "notes": "Coinbase described the loss as a 'small amount' of corporate cash and did not confirm a figure. On-chain analysts counted roughly $80M (PeckShield, MLM) to $85.6M (Lookonchain) in withdrawals. The 'AI cyberattack' label came from a prediction-market post, not from Coinbase."
+    },
+    "customer_notice": { "issued": "not_applicable", "what_victim_told_customers": "No customer funds affected; bug patched; funds being pursued." },
+    "sources": [
+      {
+        "type": "victim_statement",
+        "publisher": "Coinbase Support (X), as reported by Stock Analysis",
+        "title": "Coinbase says deposit bug let attacker take corporate cash as trackers estimate $80M loss",
+        "url": "https://stockanalysis.com/news/coinbase-bug-corporate-cash-theft/",
+        "date": "2026-12-25",
+        "quote": "a deposit processing bug that was exploited to take a small amount of our corporate cash",
+        "supports": ["status", "attack.vector", "impact.customer_funds_affected"]
+      },
+      {
+        "type": "blockchain_analysis",
+        "publisher": "CryptoSlate",
+        "title": "Coinbase suffers $85 million Christmas Day exploit",
+        "url": "https://cryptoslate.com/coinbase-suffers-85-million-christmas-day-exploit-as-crypto-thefts-approach-9-billion-in-2026/",
+        "date": "2026-12-26",
+        "quote": "Blockchain security firm PeckShield traced approximately $80 million in withdrawals from Coinbase over several hours",
+        "supports": ["impact.money_lost_usd"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Cointelegraph",
+        "title": "Coinbase confirms Christmas Day exploit, says user funds safe",
+        "url": "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe",
+        "date": "2026-12-25",
+        "quote": "Analyst MLM flagged about $80 million in withdrawals, but Coinbase did not confirm whether they were linked to the exploit",
+        "supports": ["impact.money_lost_qualifier"]
+      }
+    ],
+    "notes": "The only customer-facing risk is phishing that uses the headline ('secure your Coinbase account'). No data exposure confirmed.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-10-binance-heist",
+    "victim": {
+      "name": "Binance",
+      "named": true,
+      "sector": "crypto",
+      "country": "ZZ",
+      "website": "https://www.binance.com",
+      "official_domains": ["binance.com"],
+      "official_channels": ["Binance blog and status announcements", "@binance on X"]
+    },
+    "countries_affected": ["ZZ"],
+    "timeline": { "attack_window_start": "2026-10-29", "attack_window_end": "2026-10-29", "first_public": "2026-10-29", "victim_confirmed": "2026-10-30", "last_updated": "2026-12-27" },
+    "status": "confirmed",
+    "status_basis": ["victim_statement_via_press", "government_advisory"],
+    "attack": {
+      "type": "fraudulent_transactions",
+      "vector": "Attackers caused Binance wallets on ten blockchains to empty into their own wallets, most of it in about 20 minutes. Binance pointed to a compromised engineer's laptop as a possible entry point.",
+      "ai_involvement": "suspected",
+      "ai_basis": "reputable_media",
+      "actor": "North Korea (TraderTraitor / Lazarus), per TRM Labs, Chainalysis and the FBI",
+      "actor_basis": "government_advisory"
+    },
+    "impact": {
+      "people_affected": null,
+      "people_affected_qualifier": "unknown",
+      "money_lost_usd": 6300000000,
+      "money_lost_qualifier": "confirmed",
+      "services_disrupted": ["Withdrawals paused from late 29 October"],
+      "customer_funds_affected": "no"
+    },
+    "exposure": {
+      "data_types": [],
+      "basis": "not_disclosed",
+      "notes": "Theft of assets, not a personal-data breach as far as reported. Binance said it would cover the losses and froze a portion of the stolen assets. Bloomberg reported security experts' belief that AI tools were used in planning; this is suspicion, not confirmation."
+    },
+    "customer_notice": { "issued": "not_applicable", "what_victim_told_customers": "Losses covered by Binance; withdrawals restored in stages." },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "Al Jazeera",
+        "title": "Binance says $6.3bn stolen in biggest crypto heist in history: What we know",
+        "url": "https://aljazeera.com/news/2026/10/30/binance-says-6-3bn-stolen-in-biggest-crypto-heist-in-history-what-we-know",
+        "date": "2026-10-30",
+        "supports": ["status", "impact.money_lost_usd"]
+      },
+      {
+        "type": "government_advisory",
+        "publisher": "FBI, as quoted by TechJuice",
+        "title": "Binance replaces 90% of stolen assets following historic $6.3 billion crypto hack",
+        "url": "https://www.techjuice.pk/binance-replaces-90-of-stolen-assets-following-historic-6-3-billion-crypto-hack/",
+        "date": "2026-11-02",
+        "quote": "the Democratic People's Republic of Korea (North Korea) was responsible for the theft of more than $6 billion USD in virtual assets from cryptocurrency exchange, Binance, on or about October 29, 2026",
+        "supports": ["attack.actor"]
+      },
+      {
+        "type": "blockchain_analysis",
+        "publisher": "PBS NewsHour (quoting TRM Labs)",
+        "title": "What to know about the $6.3B hack on Binance",
+        "url": "https://pbs.org/newshour/world/what-to-know-about-the-6-3b-hack-on-binance-likely-the-biggest-ever-crypto-theft",
+        "date": "2026-10-30",
+        "quote": "An attacker moved approximately USD 6.36 billion out of Binance wallets on ten blockchains, most of it in about 20 minutes",
+        "supports": ["attack.vector"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "WinBuzzer",
+        "title": "Binance pauses withdrawals after $6.3 billion crypto theft",
+        "url": "https://winbuzzer.com/2026/10/30/binance-pauses-withdrawals-after-6-3-billion-crypto-theft-xcxwbn/",
+        "date": "2026-10-30",
+        "quote": "pointed to a compromised engineer's laptop as a possible entry point",
+        "supports": ["attack.vector", "impact.services_disrupted"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "The Next Web (citing Bloomberg)",
+        "title": "North Korean hackers used AI in crypto heists record $6bn Binance theft",
+        "url": "https://thenextweb.com/news/north-korean-hackers-ai-crypto-heists-binance",
+        "date": "2026-11-02",
+        "quote": "North Korean hackers may be using AI to plan and carry out cryptocurrency thefts, according to security experts cited in a Bloomberg report",
+        "supports": ["attack.ai_involvement"]
+      }
+    ],
+    "notes": "Country set to ZZ (international). Customer-facing risk is phishing riding the headline.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-11-credit-mutuel-arkea",
+    "victim": {
+      "name": "Crédit Mutuel Arkéa",
+      "named": true,
+      "aliases": ["Arkéa", "Fortuneo", "Crédit Mutuel de Bretagne", "Crédit Mutuel du Sud-Ouest"],
+      "sector": "finance",
+      "country": "FR",
+      "website": "https://www.arkea.com",
+      "official_domains": ["arkea.com", "cmb.fr", "cmso.com", "fortuneo.fr"],
+      "official_channels": ["Press releases on arkea.com", "In-app messages"]
+    },
+    "countries_affected": ["FR", "BE"],
+    "timeline": { "first_public": "2026-11-02", "victim_confirmed": "2026-11-04", "last_updated": "2026-12-27" },
+    "status": "confirmed",
+    "status_basis": ["victim_statement_via_press"],
+    "attack": {
+      "type": "fraudulent_transactions",
+      "vector": "Access through an external service provider's platform, reached using an Arkéa account, enabling fraudulent operations.",
+      "ai_involvement": "not_stated"
+    },
+    "impact": {
+      "people_affected": null,
+      "people_affected_qualifier": "unknown",
+      "money_lost_usd": 133000000,
+      "money_lost_qualifier": "order_of_magnitude",
+      "services_disrupted": ["Apps of Crédit Mutuel de Bretagne, Crédit Mutuel du Sud-Ouest and Fortuneo showed errors", "Some transfers suspended as a precaution"],
+      "customer_funds_affected": "unknown"
+    },
+    "exposure": {
+      "data_types": [],
+      "basis": "not_disclosed",
+      "notes": "The bank confirmed the attack and later acknowledged that the €118M (about $133M) figure reported by Le Télégramme was the right order of magnitude without confirming an exact amount. It has not described any personal-data exposure, and it warned customers to expect phishing. The story surfaced first on-chain via ZachXBT on 2 November, two days before the bank confirmed."
+    },
+    "customer_notice": { "issued": "yes", "channels": ["press", "website"], "what_victim_told_customers": "Be vigilant about phishing attempts following the attack; some transfers delayed." },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "Le Monde Informatique",
+        "title": "Crédit Mutuel Arkéa victime d'un piratage de 118 M€",
+        "url": "https://www.lemondeinformatique.fr/actualites/lire-credit-mutuel-arkea-victime-d-un-piratage-de-118-meteuro-100910.html",
+        "date": "2026-11-04",
+        "quote": "Le 4 novembre 2026, le Crédit Mutuel Arkéa a reconnu avoir subi une cyberattaque ayant permis « la réalisation d'opérations frauduleuses ».",
+        "supports": ["status", "attack.type"]
+      },
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "NeoTeo",
+        "title": "Crédit Mutuel Arkéa confirms fraudulent transfers",
+        "url": "https://www.neoteo.com/en/credit-mutuel-arkea-confirms-fraudulent-transfers",
+        "date": "2026-11-05",
+        "quote": "The bank described the access route as a service provider's platform, reached using an Arkéa account.",
+        "supports": ["attack.vector"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "JustGeek",
+        "title": "Cyberattaque Crédit Mutuel Arkéa : des millions d'euros détournés",
+        "url": "https://www.justgeek.fr/?p=160895",
+        "date": "2026-11-05",
+        "quote": "le Crédit Mutuel Arkéa reconnaît que les 118 millions d'euros évoqués correspondent bien à l'ordre de grandeur des sommes concernées",
+        "supports": ["impact.money_lost_usd", "impact.money_lost_qualifier"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Toutsurmesfinances",
+        "title": "Crédit Mutuel Arkéa victime d'une cyberattaque : des virements retardés, les clients appelés à la vigilance",
+        "url": "https://www.toutsurmesfinances.com/actualites/a/credit-mutuel-arkea-victime-dune-cyberattaque-des-virements-retardes-les-clients-appeles-a-la-vigilance",
+        "date": "2026-11-04",
+        "quote": "Crédit Mutuel Arkéa met toutefois en garde contre de possibles tentatives d'hameçonnage (phishing) à la suite de l'attaque.",
+        "supports": ["customer_notice"]
+      }
+    ],
+    "notes": "Arkéa is also the parent of Keytrade Bank in Belgium, hence BE in countries_affected. Verify whether any customer accounts were debited; the bank's wording suggests the losses were its own.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-12-caixa-geral-de-depositos",
+    "victim": {
+      "name": "Caixa Geral de Depósitos",
+      "named": true,
+      "aliases": ["CGD", "Caixa"],
+      "sector": "finance",
+      "country": "PT",
+      "website": "https://www.cgd.pt",
+      "official_domains": ["cgd.pt"],
+      "official_channels": ["cgd.pt announcements", "Caixadirecta app"]
+    },
+    "countries_affected": ["PT"],
+    "timeline": { "detected": "2026-12-20", "first_public": "2026-12-20", "victim_confirmed": "2026-12-21", "last_updated": "2026-12-27" },
+    "status": "confirmed",
+    "status_basis": ["victim_statement_via_press"],
+    "attack": {
+      "type": "unknown",
+      "vector": "Not disclosed. Internal security systems detected the attack; digital channels were suspended as a precaution.",
+      "ai_involvement": "not_stated"
+    },
+    "impact": {
+      "people_affected": null,
+      "people_affected_qualifier": "unknown",
+      "services_disrupted": ["Website", "Mobile app", "Online banking (about 2.6 million digital customers)"],
+      "customer_funds_affected": "no"
+    },
+    "exposure": {
+      "data_types": ["none_confirmed"],
+      "basis": "victim_statement_via_press",
+      "notes": "The bank said no customer data or financial assets were compromised. Disruption began on Saturday 20 December and was at first attributed to system instability."
+    },
+    "customer_notice": { "issued": "yes", "channels": ["website", "press"], "what_victim_told_customers": "Channels restored once security conditions are met; no customer data or assets affected." },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "The Express Tribune (AA)",
+        "title": "Portugal's largest bank suspends online services after cyberattack",
+        "url": "https://tribune.com.pk/story/2646717/portugals-largest-bank-suspends-online-services-after-cyberattack",
+        "date": "2026-12-21",
+        "quote": "As a precaution, Caixa has temporarily suspended access to its website and app, anticipating instability in the operation of its systems.",
+        "supports": ["status", "impact.services_disrupted"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Gulf News",
+        "title": "Portugal's largest bank hit by cyberattack, disrupting digital banking for 2.6 million customers",
+        "url": "https://gulfnews.com/business/banking/portugals-largest-bank-hit-by-cyberattack-disrupting-digital-banking-for-26-million-customers-1.500794616",
+        "date": "2026-12-21",
+        "quote": "Bank assures no customer data or financial assets compromised in cyberattack",
+        "supports": ["exposure", "impact.customer_funds_affected"]
+      }
+    ],
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-12-belgium-fps-finance",
+    "victim": {
+      "name": "Belgian Federal Public Service Finance",
+      "named": true,
+      "aliases": ["FPS Finance", "SPF Finances", "FOD Financiën", "Belgian tax authority"],
+      "sector": "government",
+      "country": "BE",
+      "website": "https://finances.belgium.be",
+      "official_domains": ["finances.belgium.be", "fin.belgium.be", "financien.belgium.be", "myminfin.be"],
+      "official_channels": ["eBox (official government mailbox)", "Letters by post", "finances.belgium.be news"]
+    },
+    "countries_affected": ["BE"],
+    "timeline": { "first_public": "2026-12-18", "victim_confirmed": "2026-12-18", "notices_sent": "2026-12-21", "last_updated": "2026-12-27" },
+    "status": "confirmed",
+    "status_basis": ["victim_statement_via_press"],
+    "attack": {
+      "type": "data_theft",
+      "vector": "Not disclosed. Authorities halted further transfers once detected.",
+      "ai_involvement": "not_stated"
+    },
+    "impact": {
+      "people_affected": 600000,
+      "people_affected_qualifier": "approx",
+      "people_affected_basis": "victim_statement_via_press"
+    },
+    "exposure": {
+      "data_types": ["name", "postal_address", "bank_account", "other"],
+      "basis": "media_citing_victim",
+      "notes": "Personal identifiers for about 600,000 people (roughly one in twenty residents). Records dating from before mid-2020 also included postal addresses and bank account numbers, affecting about 27,000 people. Authorities said the stolen data alone is not enough to access bank accounts, use someone's identity card or authenticate through itsme. Second attack on the tax authority in two months."
+    },
+    "customer_notice": {
+      "issued": "yes",
+      "date": "2026-12-21",
+      "channels": ["government_mailbox", "letter"],
+      "what_victim_told_customers": "Individual notifications via eBox from 21 December; warning to expect phishing."
+    },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "The Sun (Malaysia) / AFP",
+        "title": "Belgian tax authority hit by cyberattack, data stolen",
+        "url": "https://thesun.my/news/belgian-tax-authority-cyberattack-data-stolen/",
+        "date": "2026-12-18",
+        "quote": "a cyberattack led to the theft of personal data from some 600,000 people, including bank account numbers in about 27,000 cases",
+        "supports": ["status", "impact.people_affected", "exposure.data_types"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Beinsure",
+        "title": "Belgium tax authority cyberattack exposes personal data of 600K citizens",
+        "url": "https://beinsure.com/news/belgium-tax-authority-cyberattack-exposes-personal-data-of-600k-citizens/",
+        "date": "2026-12-19",
+        "quote": "Individual breach notifications will be delivered through eBox, Belgium's official electronic mailbox for government communications, beginning Monday, December 21.",
+        "supports": ["customer_notice", "exposure.notes"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Brussels Morning",
+        "title": "600K Tax Data & 27K Bank Accounts Stolen in Belgium 2026",
+        "url": "https://brusselsmorning.com/600k-tax-data-27k-bank-accounts-stolen-in-belgium-2026/107896/",
+        "date": "2026-12-19",
+        "quote": "notified three national bodies: the Centre for Cybersecurity Belgium, the Belgian Data Protection Authority, and the Federal Police",
+        "supports": ["notes"]
+      }
+    ],
+    "notes": "A BE country pack would pay off: Belgium had at least six disclosed incidents in December (FPS Finance, Argenta, AG Insurance, Eurostar, Europabank, bpost).",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-12-argenta-contact-forms",
+    "victim": {
+      "name": "Argenta",
+      "named": true,
+      "sector": "finance",
+      "country": "BE",
+      "website": "https://www.argenta.be",
+      "official_domains": ["argenta.be"],
+      "official_channels": ["eBox notifications", "Letters by post", "argenta.be"]
+    },
+    "countries_affected": ["BE"],
+    "timeline": { "first_public": "2026-12-18", "victim_confirmed": "2026-12-18", "notices_sent": "2026-12-21", "last_updated": "2026-12-27" },
+    "status": "confirmed",
+    "status_basis": ["victim_statement_via_press"],
+    "attack": {
+      "type": "data_theft",
+      "vector": "Hackers accessed data from roughly 3,000 contact forms submitted through the public website, which was taken offline on 18 December as a precaution.",
+      "ai_involvement": "not_stated"
+    },
+    "impact": {
+      "people_affected": 3000,
+      "people_affected_qualifier": "records_not_people",
+      "people_affected_basis": "victim_statement_via_press",
+      "services_disrupted": ["Public Belgian website taken offline"]
+    },
+    "exposure": {
+      "data_types": ["other"],
+      "basis": "media_citing_victim",
+      "notes": "Whatever people typed into website contact forms, so typically name, contact details and the content of their query. Internal systems, online banking and the mobile app were reported unaffected."
+    },
+    "customer_notice": { "issued": "yes", "date": "2026-12-21", "channels": ["government_mailbox", "letter"] },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "Brussels Signal",
+        "title": "Belgium hit by another wave of cyberattacks",
+        "url": "https://brusselssignal.eu/2026/12/belgium-hit-by-another-wave-of-cyberattacks/",
+        "date": "2026-12-22",
+        "quote": "Antwerp-based bank Argenta disclosed that it had taken its public Belgian website offline on December 18 as a precaution after hackers accessed data from roughly 3,000 submitted contact forms.",
+        "supports": ["status", "attack.vector", "impact.people_affected", "customer_notice"]
+      }
+    ],
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-12-ag-insurance",
+    "victim": {
+      "name": "AG Insurance",
+      "named": true,
+      "sector": "insurance",
+      "country": "BE",
+      "website": "https://www.aginsurance.be",
+      "official_domains": ["aginsurance.be", "ag.be"],
+      "official_channels": ["aginsurance.be", "Customer letters and emails"]
+    },
+    "countries_affected": ["BE"],
+    "timeline": { "first_public": "2026-12-08", "victim_confirmed": "2026-12-08", "last_updated": "2026-12-27" },
+    "status": "confirmed",
+    "status_basis": ["victim_statement_via_press"],
+    "attack": {
+      "type": "data_theft",
+      "vector": "Breach of cloud-hosted support systems.",
+      "ai_involvement": "not_stated"
+    },
+    "impact": { "people_affected": null, "people_affected_qualifier": "unknown" },
+    "exposure": {
+      "data_types": ["name", "email", "phone", "postal_address", "bank_account", "national_id"],
+      "basis": "media_citing_victim",
+      "notes": "Customer contact details and, in limited cases, bank account or national register numbers."
+    },
+    "customer_notice": { "issued": "unknown" },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "Brussels Signal",
+        "title": "Belgium hit by another wave of cyberattacks",
+        "url": "https://brusselssignal.eu/2026/12/belgium-hit-by-another-wave-of-cyberattacks/",
+        "date": "2026-12-22",
+        "quote": "On December 8, AG Insurance, the country's largest insurer, disclosed a breach of cloud-hosted support systems affecting customer contact details and, in limited cases, bank or national register numbers.",
+        "supports": ["status", "attack.vector", "exposure.data_types"]
+      }
+    ],
+    "notes": "Find AG Insurance's own statement and the number of people affected.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-12-eurostar-supplier-app",
+    "victim": {
+      "name": "Eurostar",
+      "named": true,
+      "sector": "transport",
+      "country": "GB",
+      "website": "https://www.eurostar.com",
+      "official_domains": ["eurostar.com"],
+      "official_channels": ["Statement on eurostar.com", "Email to affected customers"]
+    },
+    "countries_affected": ["GB", "FR", "BE", "NL", "DE"],
+    "timeline": { "attack_window_start": "2026-12-17", "detected": "2026-12-17", "first_public": "2026-12-19", "victim_confirmed": "2026-12-19", "last_updated": "2026-12-27" },
+    "status": "confirmed",
+    "status_basis": ["victim_statement", "victim_statement_via_press"],
+    "attack": {
+      "type": "supply_chain",
+      "vector": "Unauthorised activity in an application supplied by an external provider and used by Eurostar's operational teams. The supplier has not been named.",
+      "ai_involvement": "not_stated"
+    },
+    "impact": { "people_affected": null, "people_affected_qualifier": "unknown" },
+    "exposure": {
+      "data_types": ["name", "email", "phone", "date_of_birth", "travel_booking"],
+      "basis": "victim_statement_via_press",
+      "explicitly_not_exposed": ["payment_card_full", "passport", "password_plaintext"],
+      "notes": "Names, email addresses and booking references; for some passengers phone numbers and dates of birth; travel dates, routes and seat numbers for December journeys. Eurostar says every affected customer has been told, but not how many there are."
+    },
+    "customer_notice": { "issued": "yes", "channels": ["email", "website"], "what_victim_told_customers": "No payment, passport or password information compromised; be alert to messages that use booking details to look convincing." },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "BleepingComputer",
+        "title": "European railway operator Eurostar discloses data breach",
+        "url": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/amp/",
+        "date": "2026-12-21",
+        "quote": "We are aware of a data security incident involving a Eurostar supplier app on 17 December. Importantly, no customer payment, passport, or password information has been compromised",
+        "supports": ["status", "exposure.explicitly_not_exposed", "timeline"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Neowin",
+        "title": "High-speed rail service Eurostar hacked, exposing passengers' personal information",
+        "url": "https://www.neowin.net/news/high-speed-rail-service-eurostar-hacked-exposing-passengers-personal-information/",
+        "date": "2026-12-21",
+        "quote": "Travelers' first and last names, Email addresses, Phone numbers, Dates of birth",
+        "supports": ["exposure.data_types"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "SQ Magazine",
+        "title": "Eurostar data breach: supplier app",
+        "url": "https://sqmagazine.co.uk/eurostar-data-breach-supplier-app/",
+        "date": "2026-12-22",
+        "quote": "Exposed records may include travel dates, rail routes and seat numbers, plus phone numbers and birth dates for some passengers.",
+        "supports": ["exposure.data_types", "exposure.notes"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "The Record",
+        "title": "Rail operator Eurostar discloses data breach involving third-party software provider",
+        "url": "https://therecord.media/eurostar-cyberattack-europe-trains",
+        "date": "2026-12-20",
+        "quote": "detected unauthorized activity on December 17 involving an application supplied by one of its external providers and used by its operational teams",
+        "supports": ["attack.vector"]
+      }
+    ],
+    "notes": "Good first page candidate for the GB pack: clear data types, explicit not-exposed list, and a scam pattern (fake 'journey' messages) worth showing.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-12-renfe",
+    "victim": {
+      "name": "Renfe",
+      "named": true,
+      "sector": "transport",
+      "country": "ES",
+      "website": "https://www.renfe.com",
+      "official_domains": ["renfe.com"],
+      "official_channels": ["renfe.com", "Customer email"]
+    },
+    "countries_affected": ["ES"],
+    "timeline": { "detected": "2026-12-14", "first_public": "2026-12-18", "last_updated": "2026-12-27" },
+    "status": "reported",
+    "status_basis": ["reputable_media"],
+    "attack": { "type": "data_theft", "vector": "Unauthorised access to corporate systems detected on 14 December, per press reports.", "ai_involvement": "not_stated" },
+    "impact": { "people_affected": null, "people_affected_qualifier": "unknown" },
+    "exposure": {
+      "data_types": ["email", "phone", "password_hashed", "loyalty_number"],
+      "basis": "media_citing_victim",
+      "notes": "Press reports describe emails, phone numbers, encrypted passwords and loyalty numbers from Renfe's own website user data. No Renfe statement captured yet; upgrade to confirmed once one is on file."
+    },
+    "customer_notice": { "issued": "unknown" },
+    "sources": [
+      {
+        "type": "reputable_media",
+        "publisher": "ppc.land",
+        "title": "Eurostar says passports are safe, trip details are another matter",
+        "url": "https://ppc.land/eurostar-says-passports-are-safe-trip-details-are-another-matter/",
+        "date": "2026-12-21",
+        "quote": "Renfe | Not disclosed | Emails, phone numbers, encrypted passwords, loyalty numbers | Renfe's own website user data",
+        "supports": ["exposure.data_types"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Beinsure",
+        "title": "Eurostar cyber attack exposes passenger data ahead of Christmas travel",
+        "url": "https://beinsure.com/news/eurostar-cyber-attack-exposes-passenger-data-ahead-of-christmas-travel/",
+        "date": "2026-12-22",
+        "quote": "a breach at Spain's state-owned railway operator Renfe, which detected unauthorized access to corporate systems on December 14",
+        "supports": ["timeline.detected", "attack.vector"]
+      }
+    ],
+    "notes": "first_public date is approximate (week of 18 December); confirm from Spanish press.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27", "review_notes": "Status deliberately 'reported': no primary source yet." }
+  },
+  {
+    "id": "2026-12-woolworths-everyday-rewards",
+    "victim": {
+      "name": "Woolworths Group",
+      "named": true,
+      "aliases": ["Woolworths", "Everyday Rewards", "Woolies"],
+      "sector": "retail",
+      "country": "AU",
+      "website": "https://www.woolworthsgroup.com.au",
+      "official_domains": ["woolworths.com.au", "woolworthsgroup.com.au", "everyday.com.au"],
+      "official_channels": ["woolworthsgroup.com.au statements", "Everyday Rewards app and email"]
+    },
+    "countries_affected": ["AU", "NZ"],
+    "timeline": { "first_public": "2026-12-04", "victim_confirmed": "2026-12-04", "last_updated": "2026-12-27" },
+    "status": "confirmed",
+    "status_basis": ["victim_statement_via_press"],
+    "attack": {
+      "type": "data_theft",
+      "vector": "Unauthorised access to a customer database. Websites and apps were taken offline on 8 December after further suspicious activity.",
+      "ai_involvement": "not_stated"
+    },
+    "impact": {
+      "people_affected": 14000000,
+      "people_affected_qualifier": "records_not_people",
+      "people_affected_basis": "victim_statement_via_press",
+      "services_disrupted": ["Everyday Rewards app and website access restricted", "Websites and apps offline on 8 December"]
+    },
+    "exposure": {
+      "data_types": ["name", "date_of_birth", "postal_address", "email", "phone", "loyalty_number"],
+      "basis": "victim_statement_via_press",
+      "explicitly_not_exposed": ["bank_account", "payment_card_full", "password_plaintext", "purchase_history", "national_id"],
+      "notes": "The database held about 14 million Australian member and customer records; Woolworths has not confirmed how many individuals are affected. A seller using the name KrimCo advertised what it claimed were 10.3 million records on 7 December; Woolworths said it had not verified the sample. On 19 December Woolworths told New Zealand customers their details may have been accessed in a second incident, reversing its earlier statement that NZ customers were unaffected."
+    },
+    "customer_notice": { "issued": "yes", "channels": ["email", "app", "website"], "what_victim_told_customers": "Banking details, card information, passwords, transaction histories and identity documents were not affected; watch for scams." },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "BleepingComputer",
+        "title": "Woolworths discloses data breach affecting up to 14 million Australians",
+        "url": "https://bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians",
+        "date": "2026-12-04",
+        "quote": "attackers accessed a customer database containing the personal information of up to 14 million Australians",
+        "supports": ["status", "impact.people_affected"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "InDaily",
+        "title": "Your Woolies details are out there. What that means",
+        "url": "https://www.indailysa.com.au/news/just-in/2026/12/15/woolworths-details-christmas",
+        "date": "2026-12-15",
+        "quote": "The details involved include names, dates of birth, addresses, email addresses, phone numbers and Everyday Rewards card numbers.",
+        "supports": ["exposure.data_types", "attack.vector"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "International Business Times UK",
+        "title": "Woolworths Cyberattack: Retailer Confirms Purported Customer Data Sample Online and Warns of Scams",
+        "url": "https://www.ibtimes.co.uk/woolworths-customer-data-dark-web-listing-1837201",
+        "date": "2026-12-08",
+        "quote": "The company said banking details, credit card information, passwords, transaction histories, and identity documents were unaffected.",
+        "supports": ["exposure.explicitly_not_exposed"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Insurance Business",
+        "title": "Woolworths says Kiwi data may be exposed, privacy breach notices jump tenfold",
+        "url": "https://www.insurancebusinessmag.com/nz/news/cyber/woolworths-says-kiwi-data-may-be-exposed-privacy-breach-notices-jump-tenfold-601661.aspx",
+        "date": "2026-12-19",
+        "quote": "The retailer now says loyalty members' personal details may have been accessed, two weeks after telling New Zealanders they were unaffected",
+        "supports": ["countries_affected", "exposure.notes"]
+      }
+    ],
+    "notes": "Consider splitting the NZ second incident into its own row once Woolworths gives details. An AU pack (IDCARE, Scamwatch, OAIC, credit bans) is a high-value addition.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-11-bell-canada",
+    "victim": {
+      "name": "Bell Canada",
+      "named": true,
+      "aliases": ["Bell"],
+      "sector": "telecom",
+      "country": "CA",
+      "website": "https://www.bell.ca",
+      "official_domains": ["bell.ca"],
+      "official_channels": ["bell.ca/Residential_services/cybernotice", "Direct customer notifications"]
+    },
+    "countries_affected": ["CA"],
+    "timeline": { "attack_window_start": "2026-11-17", "attack_window_end": "2026-11-17", "first_public": "2026-11-17", "victim_confirmed": "2026-11-17", "last_updated": "2026-12-27" },
+    "status": "confirmed",
+    "status_basis": ["victim_statement"],
+    "attack": {
+      "type": "intrusion",
+      "vector": "An unknown party gained unauthorised access to an internal Bell system holding customer personal information.",
+      "ai_involvement": "not_stated"
+    },
+    "impact": { "people_affected": null, "people_affected_qualifier": "unknown" },
+    "exposure": {
+      "data_types": ["name", "postal_address", "phone", "email", "account_number", "other"],
+      "basis": "victim_statement",
+      "notes": "Bell lists names, mailing addresses, phone numbers, email addresses, account numbers, product information and the date and amount of customers' last payment. Bell says no highly sensitive personal information was involved."
+    },
+    "customer_notice": {
+      "issued": "yes",
+      "channels": ["website", "email"],
+      "url": "https://www.bell.ca/Residential_services/cybernotice",
+      "what_victim_told_customers": "Bell started informing customers as soon as it confirmed some customer data may have been impacted."
+    },
+    "sources": [
+      {
+        "type": "victim_statement",
+        "publisher": "Bell Canada",
+        "title": "Cyber security notice",
+        "url": "https://www.bell.ca/Residential_services/cybernotice",
+        "date": "2026-11-17",
+        "quote": "On November 17, 2026, an unknown party gained unauthorized access to an internal Bell system that included certain customer personal information.",
+        "supports": ["status", "attack.vector", "timeline"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "CTV News",
+        "title": "Bell investigating cyberattack that exposed customer information last week",
+        "url": "https://www.ctvnews.ca/business/article/bell-investigating-cyberattack-that-exposed-customer-information-last-week/",
+        "date": "2026-11-24",
+        "quote": "names, mailing addresses, phone numbers, email addresses, account numbers, product information and the date and amount of customers' last payments",
+        "supports": ["exposure.data_types"]
+      }
+    ],
+    "notes": "Dates: the incident date (17 November) is from Bell's notice; the exact day the notice was published and the CTV article date were not captured and should be checked. The 'Rogers' item circulating on X in late December appears to refer to the March 2026 Rogers/Fido breach, not a new one.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27", "review_notes": "Confirm first_public and the CTV date." }
+  },
+  {
+    "id": "2026-12-vodafoneziggo-frontwave",
+    "victim": {
+      "name": "VodafoneZiggo",
+      "named": true,
+      "aliases": ["Vodafone Netherlands", "Ziggo"],
+      "sector": "telecom",
+      "country": "NL",
+      "website": "https://www.vodafoneziggo.nl",
+      "official_domains": ["vodafoneziggo.nl", "vodafone.nl", "ziggo.nl"],
+      "official_channels": ["vodafoneziggo.nl news", "Customer email"]
+    },
+    "countries_affected": ["NL"],
+    "timeline": { "first_public": "2026-12-16", "victim_confirmed": "2026-12-16", "last_updated": "2026-12-27" },
+    "status": "confirmed",
+    "status_basis": ["victim_statement_via_press"],
+    "attack": {
+      "type": "supply_chain",
+      "vector": "Cyberattack on Frontwave, the external company that issues VodafoneZiggo's gift vouchers.",
+      "ai_involvement": "not_stated"
+    },
+    "impact": { "people_affected": 148000, "people_affected_qualifier": "approx", "people_affected_basis": "victim_statement_via_press" },
+    "exposure": {
+      "data_types": ["name", "email", "phone", "customer_number", "gift_voucher"],
+      "basis": "media_citing_victim",
+      "explicitly_not_exposed": ["password_plaintext", "bank_account", "postal_address"],
+      "notes": "Names and email addresses for about 148,000 customers and employees; in some cases mobile numbers, customer numbers and gift voucher details. VodafoneZiggo said no passwords, bank details or home addresses leaked and the gap was closed."
+    },
+    "customer_notice": { "issued": "yes", "channels": ["email"] },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "SecNews (citing NOS)",
+        "title": "VodafoneZiggo: data leak via Frontwave",
+        "url": "https://www.secnews.gr/en/759760/vodafoneziggo-frontwave-diarroi/",
+        "date": "2026-12-16",
+        "quote": "VodafoneZiggo announced on December 16, 2026 that no passwords, bank details or home addresses were leaked",
+        "supports": ["status", "exposure", "impact.people_affected"]
+      }
+    ],
+    "notes": "Replace the secondary source with the NOS report or VodafoneZiggo's own statement.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-12-europabank-billing-partner",
+    "victim": {
+      "name": "Europabank",
+      "named": true,
+      "sector": "finance",
+      "country": "BE",
+      "website": "https://www.europabank.be",
+      "official_domains": ["europabank.be"],
+      "official_channels": ["Customer notifications"]
+    },
+    "countries_affected": ["BE"],
+    "timeline": { "first_public": "2026-12-24", "victim_confirmed": "2026-12-24", "notices_sent": "2026-12-24", "last_updated": "2026-12-27" },
+    "status": "confirmed",
+    "status_basis": ["victim_statement_via_press"],
+    "attack": { "type": "supply_chain", "vector": "Security incident at the bank's billing (invoicing) partner.", "ai_involvement": "not_stated" },
+    "impact": { "people_affected": null, "people_affected_qualifier": "unknown" },
+    "exposure": {
+      "data_types": ["other"],
+      "basis": "media_citing_victim",
+      "notes": "Invoice-related data held by the billing partner; categories not yet detailed. The bank told customers to contact their usual Europabank adviser if in doubt about an invoice."
+    },
+    "customer_notice": { "issued": "yes", "date": "2026-12-24" },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "DH (Belga)",
+        "title": "Cyberattaques - Un incident de sécurité chez le partenaire de facturation d'Europabank",
+        "url": "https://www.dhnet.be/dernieres-depeches/2026/12/24/cyberattaques-un-incident-de-securite-chez-le-partenaire-de-facturation-deuropabank-BF3LKLIPORERXKNKQWOH4KMJ5M/",
+        "date": "2026-12-24",
+        "quote": "En cas de doute sur une facture, les clients peuvent prendre contact avec leur interlocuteur habituel chez Europabank",
+        "supports": ["status", "customer_notice"]
+      }
+    ],
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-12-bgl-bnp-paribas-precaution",
+    "victim": {
+      "name": "BGL BNP Paribas",
+      "named": true,
+      "sector": "finance",
+      "country": "LU",
+      "website": "https://www.bgl.lu",
+      "official_domains": ["bgl.lu"],
+      "official_channels": ["bgl.lu", "Web Banking messages"]
+    },
+    "countries_affected": ["LU"],
+    "timeline": { "first_public": "2026-12-22", "last_updated": "2026-12-27" },
+    "status": "reported",
+    "status_basis": ["victim_statement_via_press"],
+    "attack": { "type": "unknown", "vector": "The bank suspended access to its website on the evening of 22 December after detecting 'unusual connections'. It has not confirmed an intrusion or attack.", "ai_involvement": "not_stated" },
+    "impact": { "people_affected": null, "people_affected_qualifier": "unknown", "services_disrupted": ["Public website suspended as a precaution"] },
+    "exposure": { "data_types": [], "basis": "not_disclosed", "notes": "Precautionary shutdown; no attack confirmed. Kept at 'reported' on purpose." },
+    "customer_notice": { "issued": "unknown" },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "Paperjam",
+        "title": "A tense Christmas at BGL BNP Paribas",
+        "url": "https://en.paperjam.lu/article/a-tense-christmas-at-bgl-bnp-paribas",
+        "date": "2026-12-23",
+        "quote": "BGL BNP Paribas suspended access to its website on Tuesday evening after detecting \"unusual connections\". The bank has not, at this stage, confirmed any cyberattack.",
+        "supports": ["status", "attack.vector"]
+      }
+    ],
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-12-cyberstrikeai-25-financial-hostnames",
+    "victim": {
+      "name": "25 financial institutions (unnamed)",
+      "named": false,
+      "sector": "finance",
+      "country": "ZZ",
+      "official_domains": []
+    },
+    "countries_affected": ["ZZ"],
+    "timeline": { "first_public": "2026-12-23", "last_updated": "2026-12-27" },
+    "status": "reported",
+    "status_basis": ["vendor_research"],
+    "attack": {
+      "type": "intrusion",
+      "vector": "Microsoft Security Research read attackers' own chats on hundreds of exposed servers running agentic offensive frameworks. One CyberStrikeAI deployment ran more than 17,000 model calls against 25 financial-institution hostnames over five days for about $30 in inference.",
+      "ai_involvement": "confirmed",
+      "ai_basis": "vendor_research",
+      "tool": "CyberStrikeAI",
+      "tool_basis": "vendor_research"
+    },
+    "impact": { "people_affected": null, "people_affected_qualifier": "unknown" },
+    "exposure": {
+      "data_types": [],
+      "basis": "not_disclosed",
+      "notes": "Victims are not named, so no customer plan applies. A separate exposed server running ARTEX held passports, bank statements and KYC documents that Microsoft assesses came from financial institutions in Western countries. The logs also show agents fabricating results and a coordinator directing 14 workers."
+    },
+    "customer_notice": { "issued": "not_applicable" },
+    "sources": [
+      {
+        "type": "vendor_research",
+        "publisher": "OpenTools (summarising Microsoft Security Research)",
+        "title": "Microsoft: AI-run attack on banks cost about $30",
+        "url": "https://opentools.ai/news/microsoft-cyberstrikeai-agentic-attack-30-dollars-financial-institutions",
+        "date": "2026-12-23",
+        "quote": "one attacker using CyberStrikeAI, a tool that runs teams of AI agents, spent an estimated $30 on model inference over five days while targeting financial institutions around the world",
+        "supports": ["attack", "status"]
+      },
+      {
+        "type": "vendor_research",
+        "publisher": "Let's Data Science (summarising Microsoft)",
+        "title": "Microsoft Analyzes Exposed Attacker Servers to Show How Agentic Attacks Work",
+        "url": "https://letsdatascience.com/news/microsoft-analyzes-exposed-attacker-servers-to-show-how-agen-e1177914",
+        "date": "2026-12-24",
+        "quote": "These included passports, bank statements and know-your-customer documents, which Microsoft assesses came from financial institutions in Western countries.",
+        "supports": ["exposure.notes"]
+      }
+    ],
+    "notes": "Link to the Microsoft Security blog post itself once captured. Context row: it explains the tooling behind the wave.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27" }
+  },
+  {
+    "id": "2026-12-vodafone-uk-claimed",
+    "victim": {
+      "name": "Vodafone UK",
+      "named": true,
+      "aliases": ["VodafoneThree"],
+      "sector": "telecom",
+      "country": "GB",
+      "website": "https://www.vodafone.co.uk",
+      "official_domains": ["vodafone.co.uk"],
+      "official_channels": ["vodafone.co.uk/newscentre"]
+    },
+    "countries_affected": ["GB"],
+    "timeline": { "first_public": "2026-12-27", "last_updated": "2026-12-27" },
+    "status": "claimed",
+    "status_basis": ["social_media"],
+    "attack": { "type": "data_theft", "ai_involvement": "not_stated" },
+    "impact": { "people_affected": 25000, "people_affected_qualifier": "up_to", "people_affected_basis": "social_media" },
+    "exposure": {
+      "data_types": ["name", "email", "bank_account", "payment_card_partial"],
+      "basis": "threat_actor_claim",
+      "notes": "Posts on X on 27 December describe a Vodafone UK attack detected on 22 December affecting fewer than 25,000 customers, with email, personal information, bank sort codes and partial card details. No Vodafone statement, regulator notice or reputable report was found on 27 December. The data types described closely match Vodafone UK's October 2015 incident (1,827 customers; names, numbers, sort codes, last four digits of accounts), so treat as unverified until the Vodafone newsroom confirms."
+    },
+    "customer_notice": { "issued": "unknown" },
+    "sources": [
+      {
+        "type": "social_media",
+        "publisher": "@coinbureau on X",
+        "title": "Vodafone confirms a cyberattack affecting nearly 25,000 customers (post)",
+        "url": "https://x.com/coinbureau/status/2137250911890157810",
+        "date": "2026-12-27",
+        "supports": ["status"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "IT Pro (2015 incident, for comparison)",
+        "title": "Hackers steal nearly 2,000 Vodafone customer accounts",
+        "url": "https://www.itpro.com/hacking/25524/hackers-steal-nearly-2000-vodafone-customer-accounts",
+        "date": "2015-11-02",
+        "quote": "The personal details of 1,827 Vodafone customers were stolen by hackers last week",
+        "supports": ["exposure.notes"]
+      }
+    ],
+    "notes": "Check vodafone.co.uk/newscentre and the ICO. Upgrade or delete.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27", "review_notes": "Unverified. Do not publish a plan page for this row until confirmed." }
+  },
+  {
+    "id": "2026-12-bank-of-cyprus-claimed",
+    "victim": {
+      "name": "Bank of Cyprus",
+      "named": true,
+      "sector": "finance",
+      "country": "CY",
+      "website": "https://www.bankofcyprus.com",
+      "official_domains": ["bankofcyprus.com"],
+      "official_channels": ["bankofcyprus.com announcements"]
+    },
+    "countries_affected": ["CY"],
+    "timeline": { "first_public": "2026-12-27", "last_updated": "2026-12-27" },
+    "status": "claimed",
+    "status_basis": ["social_media"],
+    "attack": { "type": "unknown", "ai_involvement": "not_stated" },
+    "impact": { "people_affected": null, "people_affected_qualifier": "unknown", "services_disrupted": ["Web banking and some digital services suspended (per posts)"] },
+    "exposure": { "data_types": [], "basis": "not_disclosed", "notes": "Posts on X describe a suspected cyberattack with web banking suspended while mobile banking and cards kept working. No bank statement or reputable report found on 27 December." },
+    "customer_notice": { "issued": "unknown" },
+    "sources": [
+      {
+        "type": "social_media",
+        "publisher": "@MarioNawfal on X",
+        "title": "Bank of Cyprus suspends multiple banking services following a suspected cyberattack (post)",
+        "url": "https://x.com/MarioNawfal/status/2137250911873589514",
+        "date": "2026-12-27",
+        "supports": ["status"]
+      }
+    ],
+    "notes": "Check bankofcyprus.com and Cyprus News Agency. Upgrade or delete.",
+    "review": { "needs_human_review": true, "drafted_at": "2026-12-27", "review_notes": "Unverified. Do not publish a plan page for this row until confirmed." }
+  },
+  {
+    "id": "2026-11-ecitizen-kenya",
+    "victim": {
+      "name": "eCitizen",
+      "named": true,
+      "aliases": ["eCitizen (Kenya government services portal)", "Kenya eCitizen portal", "ecitizen.go.ke", "State Department for Immigration and Citizen Services"],
+      "sector": "government",
+      "country": "KE",
+      "website": "https://www.ecitizen.go.ke",
+      "official_domains": ["ecitizen.go.ke", "accounts.ecitizen.go.ke", "immigration.go.ke", "interior.go.ke"],
+      "official_channels": ["ecitizen.go.ke", "Ministry of Interior and State Department for Immigration social media accounts", "Statements carried by Nation, Citizen Digital and other Kenyan press"]
+    },
+    "countries_affected": ["KE"],
+    "timeline": {
+      "first_public": "2026-11-22",
+      "last_updated": "2026-12-28"
+    },
+    "status": "reported",
+    "status_basis": ["victim_statement_via_press", "reputable_media"],
+    "attack": {
+      "type": "data_theft",
+      "vector": "Claimed by the attacker: a file-upload flaw used to place a webshell on the servers. The government has said only that it is investigating reports of unauthorised access.",
+      "ai_involvement": "not_stated",
+      "tool": "unknown",
+      "actor": "ByteToBreach (self-described, underground forum)",
+      "actor_basis": "threat_actor_claim"
+    },
+    "impact": {
+      "people_affected": null,
+      "people_affected_qualifier": "unknown",
+      "people_affected_basis": "threat_actor_claim",
+      "services_disrupted": [],
+      "customer_funds_affected": "unknown"
+    },
+    "exposure": {
+      "data_types": ["name", "national_id", "passport", "date_of_birth", "kyc_documents", "tax_id", "other"],
+      "basis": "threat_actor_claim",
+      "notes": "No official figure for people affected exists; the attacker claims about 740 GB of data and Nation reported leaked samples it described as covering tens of millions of people. This list is what the attacker claims and what journalists say they saw in leaked samples (identity verification documents, national ID numbers, passport copies, dates of birth, KRA PINs and fingerprint records), not what the government has confirmed. The State Department for Immigration and Citizen Services acknowledged the reports on 24 November 2026, said investigations were under way, kept eCitizen running and advised users to change reused passwords and to expect fraud messages. It has not said what, if anything, was taken. Because eCitizen holds identity documents for most adults in Kenya, this plan assumes the worst until the government says otherwise."
+    },
+    "customer_notice": {
+      "issued": "no",
+      "date": "2026-11-24",
+      "channels": ["press", "website"],
+      "what_victim_told_customers": "Services remain available; change your eCitizen password if you use the same password elsewhere; be alert to messages that mention the incident and ask for details or money."
+    },
+    "sources": [
+      {
+        "type": "victim_statement_via_press",
+        "publisher": "Nation",
+        "title": "State investigates eCitizen hack, government identity databases",
+        "url": "https://nation.africa/kenya/news/state-investigates-ecitizen-hack-government-identity-databases-11226804",
+        "date": "2026-11-24",
+        "quote": "eCitizen services remain available, and the public can continue to access government services as usual",
+        "supports": ["status", "customer_notice.what_victim_told_customers", "impact.services_disrupted"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Citizen Digital",
+        "title": "Probe after hackers allegedly breach eCitizen, steal millions of personal data",
+        "url": "https://citizen.digital/article/probe-after-hackers-allegedly-breach-ecitizen-steal-millions-of-personal-data-n394464",
+        "date": "2026-11-24",
+        "supports": ["status", "timeline.first_public"]
+      },
+      {
+        "type": "threat_actor_claim",
+        "publisher": "TechTrendsKE (reporting the forum post and the VECERT Analyzer account)",
+        "title": "The alleged eCitizen breach exposes the risks of concentrating government services and identity data on one platform",
+        "url": "https://techtrendske.co.ke/2026/11/25/ecitizen-data-breach/",
+        "date": "2026-11-25",
+        "supports": ["attack.vector", "attack.actor", "exposure.data_types", "exposure.notes", "impact.people_affected_basis"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Nation",
+        "title": "eCitizen hackers begin leaking data of 32 million Kenyans on dark web",
+        "url": "https://nation.africa/kenya/news/ecitizen-hackers-begin-leaking-data-of-32-million-kenyans-on-dark-web-5687214",
+        "date": "2026-11-26",
+        "supports": ["exposure.notes", "impact.people_affected_basis"]
+      },
+      {
+        "type": "reputable_media",
+        "publisher": "Kenyans.co.ke",
+        "title": "Kenyans Advised to Change eCitizen Passwords After Reports of Data Breach",
+        "url": "https://www.kenyans.co.ke/news/129647-kenyans-advised-change-ecitizen-passwords-after-reports-data-breach",
+        "date": "2026-11-24",
+        "quote": "is aware of reports circulating online on unauthorised access to data on the eCitizen platform",
+        "supports": ["customer_notice.what_victim_told_customers", "customer_notice.date"]
+      }
+    ],
+    "notes": "Status stays at reported until the government or the Office of the Data Protection Commissioner confirms that data left eCitizen and says what it was. If that happens, move to confirmed and change exposure.basis. The date on the second Nation article is approximate (the page could not be fetched); check it on review. Separate from the Business Registration Service breach the ODPC was investigating earlier in 2026.",
+    "review": {
+      "needs_human_review": true,
+      "drafted_at": "2026-12-28"
+    }
+  }
+]

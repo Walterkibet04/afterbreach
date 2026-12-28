@@ -1,0 +1,17 @@
+{
+  "_about": "Feeds the poller reads. Add or remove freely; each entry is fetched independently and a failure in one does not stop the rest. Google News queries are broad catch-alls; the security press is the quality signal.",
+  "sources": [
+    { "name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/feed/", "weight": 2 },
+    { "name": "The Record", "url": "https://therecord.media/feed", "weight": 2 },
+    { "name": "SecurityWeek", "url": "https://www.securityweek.com/feed/", "weight": 2 },
+    { "name": "DataBreaches.net", "url": "https://www.databreaches.net/feed/", "weight": 3 },
+    { "name": "Help Net Security", "url": "https://www.helpnetsecurity.com/feed/", "weight": 1 },
+    { "name": "The Register: Security", "url": "https://www.theregister.com/security/headlines.atom", "weight": 1 },
+    { "name": "Krebs on Security", "url": "https://krebsonsecurity.com/feed/", "weight": 2 },
+    { "name": "CISA advisories", "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml", "weight": 1 },
+    { "name": "Google News: data breach", "url": "https://news.google.com/rss/search?q=%22data+breach%22+when:2d&hl=en-US&gl=US&ceid=US:en", "weight": 1 },
+    { "name": "Google News: cyberattack customers", "url": "https://news.google.com/rss/search?q=cyberattack+customers+when:2d&hl=en-US&gl=US&ceid=US:en", "weight": 1 },
+    { "name": "Google News: ARTEX", "url": "https://news.google.com/rss/search?q=ARTEX+cyberattack+when:7d&hl=en-US&gl=US&ceid=US:en", "weight": 2 },
+    { "name": "Google News: Kenya data breach", "url": "https://news.google.com/rss/search?q=Kenya+%28data+breach+OR+cyberattack+OR+hacked%29+when:7d&hl=en-KE&gl=KE&ceid=KE:en", "weight": 2 }
+  ]
+}

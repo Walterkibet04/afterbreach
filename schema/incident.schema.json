@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/incident.schema.json",
+  "title": "Incident",
+  "description": "One confirmed, reported, claimed or disputed cyber incident, written for the people whose data it touched. Every field that drives advice must be traceable to a source entry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "victim", "countries_affected", "timeline", "status", "status_basis", "attack", "impact", "exposure", "customer_notice", "sources", "review"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[a-z0-9-]+$",
+      "description": "YYYY-MM-slug, month of first public report."
+    },
+    "victim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "named", "sector", "country", "official_domains"],
+      "properties": {
+        "name": { "type": "string" },
+        "named": { "type": "boolean", "description": "false for campaigns where victims are unnamed (e.g. '25 financial institutions')." },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "sector": { "$ref": "#/$defs/sector" },
+        "country": { "$ref": "#/$defs/country" },
+        "website": { "type": "string" },
+        "official_domains": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$" },
+          "description": "Domains the victim really uses to contact customers. Used to check whether a notice is genuine."
+        },
+        "official_channels": { "type": "array", "items": { "type": "string" }, "description": "Where the victim actually publishes updates (newsroom URL, status page, verified social account)." }
+      }
+    },
+    "countries_affected": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/country" } },
+    "timeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["first_public", "last_updated"],
+      "properties": {
+        "attack_window_start": { "$ref": "#/$defs/date" },
+        "attack_window_end": { "$ref": "#/$defs/date" },
+        "detected": { "$ref": "#/$defs/date" },
+        "first_public": { "$ref": "#/$defs/date", "description": "First public report from any source." },
+        "victim_confirmed": { "$ref": "#/$defs/date", "description": "Date the victim itself confirmed." },
+        "notices_sent": { "$ref": "#/$defs/date" },
+        "last_updated": { "$ref": "#/$defs/date" }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["confirmed", "reported", "claimed", "disputed"],
+      "description": "confirmed = victim statement, regulator or court filing, or government advisory on file. reported = reputable outlet citing named officials, no primary document yet. claimed = threat-actor claim or social media only. disputed = victim denies."
+    },
+    "status_basis": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/source_type" }
+    },
+    "attack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "ai_involvement"],
+      "properties": {
+        "type": { "type": "string", "enum": ["intrusion", "data_theft", "ransomware", "fraudulent_transactions", "account_takeover", "ddos", "supply_chain", "unknown"] },
+        "vector": { "type": "string", "description": "Plain-language entry route if known: stolen credentials, supplier app, deposit-processing bug, compromised engineer laptop." },
+        "ai_involvement": { "type": "string", "enum": ["confirmed", "suspected", "not_stated", "denied"] },
+        "ai_basis": { "$ref": "#/$defs/source_type" },
+        "tool": { "type": "string", "enum": ["ARTEX", "CyberStrikeAI", "DeepSeek Harness", "Cairn", "PentAGI", "HexStrike", "Strix", "Hermes", "other", "unknown"] },
+        "tool_basis": { "$ref": "#/$defs/source_type" },
+        "actor": { "type": "string" },
+        "actor_basis": { "$ref": "#/$defs/source_type" }
+      }
+    },
+    "impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "people_affected": { "type": ["integer", "null"], "minimum": 0 },
+        "people_affected_qualifier": { "type": "string", "enum": ["exact", "approx", "up_to", "records_not_people", "unknown"] },
+        "people_affected_basis": { "$ref": "#/$defs/source_type" },
+        "services_disrupted": { "type": "array", "items": { "type": "string" } },
+        "money_lost_usd": { "type": ["number", "null"] },
+        "money_lost_qualifier": { "type": "string", "enum": ["confirmed", "estimated_third_party", "order_of_magnitude", "unknown"] },
+        "customer_funds_affected": { "type": "string", "enum": ["yes", "no", "unknown"] }
+      }
+    },
+    "exposure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["data_types", "basis"],
+      "properties": {
+        "data_types": { "type": "array", "items": { "$ref": "#/$defs/data_type" }, "uniqueItems": true },
+        "basis": { "type": "string", "enum": ["victim_statement", "victim_statement_via_press", "regulator", "media_citing_victim", "threat_actor_claim", "not_disclosed"] },
+        "explicitly_not_exposed": { "type": "array", "items": { "$ref": "#/$defs/data_type" }, "description": "What the victim said was NOT taken. Worth showing: it calms people down and it shapes the plan." },
+        "notes": { "type": "string" }
+      }
+    },
+    "customer_notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["issued"],
+      "properties": {
+        "issued": { "type": "string", "enum": ["yes", "planned", "no", "unknown", "not_applicable"] },
+        "date": { "$ref": "#/$defs/date" },
+        "channels": { "type": "array", "items": { "type": "string", "enum": ["email", "sms", "letter", "app", "website", "government_mailbox", "press"] } },
+        "url": { "type": "string" },
+        "what_victim_told_customers": { "type": "string" }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "publisher", "url", "date"],
+        "properties": {
+          "type": { "$ref": "#/$defs/source_type" },
+          "publisher": { "type": "string" },
+          "title": { "type": "string" },
+          "url": { "type": "string", "pattern": "^https?://" },
+          "date": { "$ref": "#/$defs/date" },
+          "quote": { "type": "string", "maxLength": 300, "description": "Short supporting quote. Keep it short; this is evidence, not a copy of the article." },
+          "supports": { "type": "array", "items": { "type": "string" }, "description": "Which fields this source backs, e.g. status, exposure.data_types, impact.people_affected." }
+        }
+      }
+    },
+    "related": { "type": "array", "items": { "type": "string" }, "description": "ids of related incidents (earlier claim, second wave, parent campaign)." },
+    "notes": { "type": "string" },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["needs_human_review", "drafted_at"],
+      "properties": {
+        "needs_human_review": { "type": "boolean" },
+        "drafted_at": { "$ref": "#/$defs/date" },
+        "reviewed_by": { "type": "string" },
+        "reviewed_at": { "$ref": "#/$defs/date" },
+        "review_notes": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "country": { "type": "string", "pattern": "^[A-Z]{2}$", "description": "ISO 3166-1 alpha-2. GB for the United Kingdom." },
+    "sector": {
+      "type": "string",
+      "enum": ["finance", "crypto", "telecom", "healthcare", "government", "education", "retail", "transport", "insurance", "postal", "technology", "energy", "media", "other"]
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "victim_statement",
+        "victim_statement_via_press",
+        "regulator_filing",
+        "court_filing",
+        "government_advisory",
+        "vendor_research",
+        "reputable_media",
+        "blockchain_analysis",
+        "threat_actor_claim",
+        "social_media"
+      ]
+    },
+    "data_type": {
+      "type": "string",
+      "enum": [
+        "name", "email", "phone", "postal_address", "date_of_birth",
+        "national_id", "passport", "passport_partial", "drivers_license", "tax_id",
+        "bank_account", "payment_card_partial", "payment_card_full",
+        "password_hashed", "password_plaintext", "security_qna",
+        "account_number", "loyalty_number", "customer_number",
+        "health_records", "insurance_details", "employment_details",
+        "travel_booking", "financial_transactions", "kyc_documents",
+        "email_contents", "internal_credentials", "gift_voucher",
+        "purchase_history", "ip_or_device", "other",
+        "not_disclosed", "none_confirmed"
+      ]
+    }
+  }
+}

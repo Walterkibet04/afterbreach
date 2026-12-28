@@ -1,0 +1,323 @@
+{
+  "country": "FR",
+  "name": "France",
+  "aliases": [
+    "France",
+    "FR"
+  ],
+  "last_verified": "2026-12-28",
+  "notes": "France has a public service for exactly this: Cybermalveillance.gouv.fr walks victims through what to do, Info Escroqueries (0 805 805 817) answers the phone for free, 33700 takes scam texts, and the interbank line 0 892 705 705 blocks a card when you can't reach your bank. Card fraud is reported online on Perceval and online scams on THESEE, both run by the Interior Ministry. CNIL takes complaints about how an organisation handled your data.",
+  "actions": [
+    {
+      "id": "fr-verify-notice",
+      "title": "Check the notice is real before you do anything it asks",
+      "kind": "verify_notice",
+      "when": "today",
+      "priority": 3,
+      "triggers": [
+        "*"
+      ],
+      "why": "Breach notices are copied by scammers within days. A genuine notice tells you what happened; it does not ask for a code, a password or card details, and it does not need you to log in from a link in the message.",
+      "steps": [
+        "Do not call numbers or click links in the message. Reach the organisation through its own app or website.",
+        "Your bank, Ameli, impots.gouv.fr and La Poste never ask you to confirm card details or a code by message.",
+        "Forward scam texts to 33700, free on every network; it gets the fraudulent site cut off for everyone. Report fraudulent calls at 33700.fr.",
+        "If you are unsure what to do next, Info Escroqueries (0 805 805 817, free) and Cybermalveillance.gouv.fr exist for this."
+      ],
+      "channel": {
+        "name": "33700 (scam texts and calls)",
+        "sms": "33700",
+        "url": "https://www.33700.fr",
+        "cost": "Free"
+      },
+      "sources": [
+        "https://www.33700.fr",
+        "https://www.cybermalveillance.gouv.fr"
+      ]
+    },
+    {
+      "id": "fr-cards-and-accounts",
+      "title": "Cards: block (opposition) and report on Perceval. IBAN: tell your bank and watch direct debits",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "payment_card_partial",
+        "payment_card_full",
+        "bank_account",
+        "financial_transactions",
+        "kyc_documents"
+      ],
+      "why": "A card number is used online within hours; blocking it (faire opposition) is the only fix. An IBAN alone cannot empty your account, but it can be used to set up direct debits (prélèvements) and it makes a fraud call about your account sound real.",
+      "steps": [
+        "Card details exposed: block the card in your banking app or on your bank's opposition number. If you can't reach the bank, the interbank line 0 892 705 705 works 24/7 (premium rate, about €0.35 a minute). Note the registration number you are given.",
+        "If charges appear and you still have the card, report them on Perceval (masecurite.interieur.gouv.fr, via FranceConnect) after the opposition; your bank will ask for the receipt.",
+        "IBAN exposed: tell your bank, ask for extra verification on phone requests, and check for new direct debit mandates you didn't sign. An unauthorised debit can be disputed with the bank.",
+        "Turn on notifications for every transaction."
+      ],
+      "channel": {
+        "name": "Interbank card opposition line",
+        "phone": "0 892 705 705 (24/7, premium rate)",
+        "url": "https://www.masecurite.interieur.gouv.fr/fr/demarches-en-ligne/fraude-carte-bancaire-perceval"
+      },
+      "script": "Je m'appelle [nom]. Mes données ont été exposées dans la fuite de données de [organisme] du [date]. Je souhaite faire opposition sur ma carte et demander une vérification renforcée pour toute demande par téléphone, ainsi que des alertes pour chaque opération.",
+      "sources": [
+        "https://www.masecurite.interieur.gouv.fr/fr/demarches-en-ligne/fraude-carte-bancaire-perceval"
+      ]
+    },
+    {
+      "id": "fr-identity-documents",
+      "title": "Identity details out: watch your credit file and know where to report misuse",
+      "when": "this_week",
+      "priority": 2,
+      "triggers": [
+        "national_id",
+        "passport",
+        "passport_partial",
+        "drivers_license",
+        "tax_id",
+        "kyc_documents",
+        "date_of_birth"
+      ],
+      "why": "A scan of an ID card or passport with your date of birth is what fraudsters use to open phone contracts and consumer credit in your name. France has no credit bureau you can freeze, so the protections are vigilance, the Banque de France's files, and a fast complaint if something appears.",
+      "steps": [
+        "If the physical document was stolen or you see it being used, declare the loss or theft (service-public.fr or your police station) and request a replacement; a declaration invalidates the old number.",
+        "If you suspect credit was taken in your name, you can ask the Banque de France whether you are listed in the FICP (the register of repayment incidents), free of charge, by appointment or through its website.",
+        "Keep the breach notice. Any complaint about identity misuse is stronger with it attached.",
+        "If a contract or loan appears in your name: file a complaint (plainte) and contact the lender with the complaint receipt."
+      ],
+      "channel": {
+        "name": "Banque de France (FICP consultation)",
+        "url": "https://www.banque-france.fr/fr/a-votre-service/particuliers"
+      },
+      "sources": [
+        "https://www.banque-france.fr"
+      ]
+    },
+    {
+      "id": "fr-sim-rio",
+      "title": "Protect your mobile number: never give out your RIO code",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "phone",
+        "national_id",
+        "date_of_birth",
+        "postal_address"
+      ],
+      "why": "In France a number can only be moved to another operator with the RIO code, which you get by calling 3179 from your own line. Fraudsters who have your number and identity details will try to talk you into giving it, or into a SIM replacement at your operator.",
+      "steps": [
+        "Never give your RIO code to anyone who calls you. No operator or bank needs it from you over the phone.",
+        "Ask your operator (Orange, SFR, Bouygues Telecom, Free or another) for extra verification before any SIM replacement or eSIM transfer, and turn on login alerts in your customer area.",
+        "If your phone loses network for no reason, call the operator from another phone immediately and tell your bank."
+      ],
+      "sources": []
+    },
+    {
+      "id": "fr-passwords",
+      "title": "Change that password everywhere you reused it",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "password_hashed",
+        "password_plaintext",
+        "security_qna",
+        "internal_credentials"
+      ],
+      "why": "A leaked email-and-password pair is tried against every major site within hours.",
+      "steps": [
+        "Change it on the breached account, then everywhere you used the same or a similar password. Email first, then banking, Ameli and impots.gouv.fr, then shopping.",
+        "Use a different password per account; a password manager does the remembering.",
+        "Turn on two-step verification, preferably an authenticator app rather than SMS."
+      ],
+      "sources": []
+    },
+    {
+      "id": "fr-email-lockdown",
+      "title": "Lock down the email account itself",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "email",
+        "password_hashed",
+        "password_plaintext"
+      ],
+      "why": "Your email resets every other password. If it goes, everything else follows.",
+      "steps": [
+        "Turn on two-step verification for the email account.",
+        "Check recovery phone and email are yours; look for forwarding rules or filters you did not create.",
+        "Sign out all other sessions."
+      ],
+      "sources": []
+    },
+    {
+      "id": "fr-health-insurance",
+      "title": "Health or insurance data: ask what was exposed, then the CNIL if needed",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": [
+        "health_records",
+        "insurance_details"
+      ],
+      "why": "Health and mutuelle details can't be reset, and a caller who quotes your treatment or policy sounds real. The protection is knowing exactly what is out and holding the organisation to account.",
+      "steps": [
+        "Write to the organisation's data protection officer (DPO) asking which categories of your data were involved and whether the CNIL was notified.",
+        "Treat calls about reimbursements, appointments or your carte Vitale that quote your details with suspicion; call back on an official number.",
+        "If the answer is inadequate, lodge a complaint with the CNIL online."
+      ],
+      "channel": {
+        "name": "CNIL",
+        "url": "https://www.cnil.fr/fr/plaintes"
+      },
+      "sources": [
+        "https://www.cnil.fr/fr/plaintes"
+      ]
+    },
+    {
+      "id": "fr-not-disclosed",
+      "title": "Nothing disclosed yet: protect the account and watch the official channel",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "not_disclosed"
+      ],
+      "why": "Until the organisation says what was taken, assume your contact details are out, because that is what the phishing wave uses.",
+      "steps": [
+        "Change the password on your account with the organisation and turn on two-step verification if offered.",
+        "Only trust updates on the organisation's official website or verified accounts listed on this page.",
+        "Expect calls and messages that mention the incident by name. That alone does not make them genuine."
+      ],
+      "sources": []
+    },
+    {
+      "id": "fr-report",
+      "title": "If money is taken or your identity is used, report it the same day",
+      "when": "ongoing",
+      "priority": 4,
+      "triggers": [
+        "*"
+      ],
+      "why": "Reversals work in the first hours, and a complaint receipt is what your bank and insurer will ask for. The Interior Ministry's online services save you the trip to the station for the common cases.",
+      "steps": [
+        "Money gone: call your bank first.",
+        "Card fraud with the card still in your possession: Perceval. Online scam (fake shop, fake adviser, fake rental): THESEE, the online complaint service on masecurite.interieur.gouv.fr. Anything else: your police station or gendarmerie.",
+        "Call Info Escroqueries on 0 805 805 817 (free) if you are not sure which route applies, and use Cybermalveillance.gouv.fr for a step-by-step diagnosis.",
+        "Keep every receipt and reference number with the breach notice."
+      ],
+      "channel": {
+        "name": "Info Escroqueries",
+        "phone": "0 805 805 817",
+        "url": "https://www.cybermalveillance.gouv.fr",
+        "cost": "Free"
+      },
+      "sources": [
+        "https://www.cybermalveillance.gouv.fr",
+        "https://www.masecurite.interieur.gouv.fr"
+      ]
+    },
+    {
+      "id": "fr-cnil-complaint",
+      "title": "If the organisation goes quiet, complain to the CNIL",
+      "when": "ongoing",
+      "priority": 5,
+      "triggers": [
+        "*"
+      ],
+      "why": "Under the GDPR an organisation must tell you about a breach likely to put you at high risk, without undue delay, and notify the CNIL within 72 hours. The CNIL takes complaints from individuals online.",
+      "steps": [
+        "Write to the organisation (its DPO) asking what happened to your data and what they are doing about it. Keep the reply, or note the silence.",
+        "Lodge a complaint at cnil.fr/fr/plaintes with your correspondence attached."
+      ],
+      "channel": {
+        "name": "CNIL",
+        "url": "https://www.cnil.fr/fr/plaintes"
+      },
+      "sources": [
+        "https://www.cnil.fr/fr/plaintes"
+      ]
+    },
+    {
+      "id": "fr-watch-90-days",
+      "title": "Watch for the second wave for 90 days",
+      "when": "ongoing",
+      "priority": 6,
+      "triggers": [
+        "*"
+      ],
+      "why": "Leaked data is sold and resold. Scams peak in the first weeks and come back around paydays and holidays.",
+      "steps": [
+        "Read every transaction alert and query anything you don't recognise the same day.",
+        "Keep the breach notice, reference numbers and the dates you called people.",
+        "Warn anyone who shares the account or the phone line, especially older relatives; the calls will reach them too."
+      ],
+      "sources": []
+    }
+  ],
+  "scam_watch": {
+    "*": [
+      "A message naming the breach and asking you to 'secure your account' through a link, or to call a new number.",
+      "The 'fake bank adviser' call: someone from 'the fraud department' says payments are being made right now and you must validate or cancel them in your app, or move money to a safe account. Banks never do this."
+    ],
+    "phone": [
+      "Your phone losing network for no reason, or a caller asking for your RIO code.",
+      "Calls that already know your name and number asking you to 'confirm' your date of birth or a code."
+    ],
+    "bank_account": [
+      "New direct debits (prélèvements) you didn't authorise, or small test payments.",
+      "A spoofed bank number on your screen; the number can be faked, the request cannot be genuine."
+    ],
+    "national_id": [
+      "Phone contracts, consumer credit or online accounts opened in your name.",
+      "Fake 'impots.gouv.fr' refunds or 'Ameli' carte Vitale renewals with a link."
+    ],
+    "postal_address": [
+      "Parcel texts from 'La Poste' or 'Chronopost' asking for a small fee by card."
+    ],
+    "email": [
+      "Password reset emails you didn't request.",
+      "Emails using the organisation's branding from a different domain."
+    ],
+    "insurance_details": [
+      "Calls about a reimbursement or a claim that quote real details and ask for card or bank details."
+    ]
+  },
+  "report_to": [
+    {
+      "name": "Info Escroqueries",
+      "use_for": "Advice on what to do after any scam or fraud",
+      "phone": "0 805 805 817",
+      "notes": "Free, run by the police."
+    },
+    {
+      "name": "Cybermalveillance.gouv.fr",
+      "use_for": "Step-by-step diagnosis and help after a cyber incident",
+      "url": "https://www.cybermalveillance.gouv.fr"
+    },
+    {
+      "name": "33700",
+      "use_for": "Scam texts (forward them) and fraudulent calls",
+      "sms": "33700",
+      "url": "https://www.33700.fr"
+    },
+    {
+      "name": "Interbank card opposition line",
+      "use_for": "Blocking a card when you can't reach your bank",
+      "phone": "0 892 705 705",
+      "notes": "24/7, premium rate."
+    },
+    {
+      "name": "Perceval (Interior Ministry)",
+      "use_for": "Reporting card fraud when you still hold the card",
+      "url": "https://www.masecurite.interieur.gouv.fr/fr/demarches-en-ligne/fraude-carte-bancaire-perceval"
+    },
+    {
+      "name": "THESEE (Interior Ministry)",
+      "use_for": "Online complaint for internet scams",
+      "url": "https://www.masecurite.interieur.gouv.fr"
+    },
+    {
+      "name": "CNIL",
+      "use_for": "Complaints about how an organisation handled your data",
+      "url": "https://www.cnil.fr/fr/plaintes"
+    }
+  ]
+}

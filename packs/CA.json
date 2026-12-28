@@ -1,0 +1,244 @@
+{
+  "country": "CA",
+  "name": "Canada",
+  "aliases": ["Canada", "CA"],
+  "last_verified": "2026-12-28",
+  "notes": "Canada's credit protections depend on the province. A real credit freeze (credit lock) is only available in Quebec, and in Ontario since 1 July 2026 (Equifax now; TransUnion has until 1 July 2027). Everywhere else the tools are a free fraud alert at both bureaus, the Canadian Anti-Fraud Centre, 7726 for scam texts, and your carrier's port-out confirmation. A new SIN is only issued with proof the old one was used for fraud.",
+  "actions": [
+    {
+      "id": "ca-verify-notice",
+      "title": "Check the notice is real before you do anything it asks",
+      "kind": "verify_notice",
+      "when": "today",
+      "priority": 3,
+      "triggers": ["*"],
+      "why": "Breach notices are copied by scammers within days, and spoofed caller ID can make a call look like it comes from the CRA or even the Anti-Fraud Centre. A genuine notice tells you what happened; it does not ask for a code, a password or card details.",
+      "steps": [
+        "Do not call numbers or click links in the message. Reach the organisation through its own app or website.",
+        "The CRA, Service Canada, your bank and Canada Post never ask you to confirm a code, pay a fee or 'verify' card details by text.",
+        "Forward scam texts to 7726 (SPAM). It is free and helps your carrier block the sender.",
+        "If you shared anything or lost money, report it to the Canadian Anti-Fraud Centre and your local police."
+      ],
+      "channel": { "name": "7726 (SPAM) and the Canadian Anti-Fraud Centre", "sms": "7726", "phone": "1-888-495-8501", "url": "https://antifraudcentre-centreantifraude.ca", "cost": "Free" },
+      "sources": [
+        "https://www.getcybersafe.gc.ca/en/blogs/reporting-spam-text-messages-7726",
+        "https://cyber.gc.ca/en/news-events/cyber-centre-warns-sophisticated-smishing-activity-targeting-canadians",
+        "https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm"
+      ]
+    },
+    {
+      "id": "ca-cards-and-accounts",
+      "title": "Cards: cancel and reissue. Bank details: tell the bank and turn on alerts",
+      "when": "today",
+      "priority": 1,
+      "triggers": ["payment_card_partial", "payment_card_full", "bank_account", "financial_transactions", "kyc_documents"],
+      "why": "A card number is used online within hours; a new card is the only fix. Account and transit numbers can't empty your account on their own, but they are used for fake pre-authorised debits and to make a fraud call about your account sound real.",
+      "steps": [
+        "Card details exposed: lock the card in your banking app and ask for a replacement. Check the last 90 days of transactions.",
+        "Bank account details exposed: tell your bank, ask for a verbal password on the account, and turn on alerts for every transaction and e-Transfer.",
+        "Query any pre-authorised debit you didn't set up; your bank can reverse an unauthorised one.",
+        "If money is gone, call the bank first, then report to the Canadian Anti-Fraud Centre and the police."
+      ],
+      "script": "My name is [name]. My details were exposed in the [organisation] data breach on [date]. Please add a verbal password to my account, require extra verification on phone requests, and turn on alerts for every transaction.",
+      "sources": ["https://cba.ca/-how-to-report-scams-in-canada"]
+    },
+    {
+      "id": "ca-credit-freeze-or-alert",
+      "title": "Freeze your credit if your province allows it; otherwise place a fraud alert at both bureaus",
+      "when": "today",
+      "priority": 1,
+      "triggers": ["national_id", "drivers_license", "passport", "passport_partial", "date_of_birth", "tax_id", "kyc_documents", "employment_details"],
+      "why": "Your SIN, driver's licence number and date of birth are what lenders use to open credit in your name. A freeze blocks that. A fraud alert only asks lenders to check harder, but it is free and works in every province.",
+      "steps": [
+        "Quebec, or Ontario: place a free credit freeze (credit lock) online with Equifax (myEquifax, or 1-866-828-5961) and TransUnion (its consumer portal, or 1-800-663-9980). In Ontario TransUnion may not offer it yet; freeze Equifax regardless and ask TransUnion.",
+        "Any other province or territory: place a free fraud alert on both files. Equifax 1-800-465-7166 (say 'lost ID'); TransUnion 1-800-663-9980 or its online form. Both will ask for your SIN and date of birth.",
+        "Pull your free credit report from both bureaus now and again in three months. Dispute any account you don't recognise.",
+        "If the breach offers free credit monitoring, take it; it does not replace the freeze or alert."
+      ],
+      "channel": { "name": "Equifax Canada and TransUnion Canada", "phone": "Equifax 1-800-465-7166 / TransUnion 1-800-663-9980", "url": "https://transunion.ca/assistance/fraud-victims-resources", "cost": "Free" },
+      "caveat": "Credit freezes are provincially regulated. Quebec has had them since 2023; Ontario since 1 July 2026 (Equifax; TransUnion by 1 July 2027). Other provinces had none as of December 2026.",
+      "sources": [
+        "https://loanscanada.ca/credit/can-you-get-a-credit-freeze-in-canada/",
+        "https://frugalflyer.ca/blog/credit-freezes-in-canada/",
+        "https://stepstojustice.ca/steps/debt-and-consumer-rights/3-ask-consumer-reporting-agency-issue-fraud-alert/",
+        "https://transunion.ca/assistance/fraud-victims-resources"
+      ]
+    },
+    {
+      "id": "ca-sin-and-tax",
+      "title": "SIN exposed: watch your CRA account; a new SIN needs proof of fraud",
+      "when": "this_week",
+      "priority": 2,
+      "triggers": ["national_id", "tax_id", "employment_details", "kyc_documents"],
+      "why": "Service Canada will not issue a new SIN just because yours was in a breach; it needs evidence the number was used for fraud. What you can do is make the SIN useless to a fraudster: freeze or alert your credit, and lock down your CRA account so nobody files or redirects a refund in your name.",
+      "steps": [
+        "Sign in to CRA My Account. Turn on multi-factor authentication and email notifications, and check that your address and direct-deposit details are still yours.",
+        "Check My Service Canada Account for employment and benefit records you don't recognise.",
+        "If you find a T4, a loan or a benefit claim in your name you never made: report it to the Canadian Anti-Fraud Centre and the police, then visit a Service Canada Centre with the police file number to ask about a new SIN.",
+        "Call the CRA (1-800-959-8281) to flag your account if you see tax-side fraud."
+      ],
+      "channel": { "name": "Service Canada (SIN program)", "url": "https://www.canada.ca/en/employment-social-development/services/sin/fraud-data-breaches.html", "phone": "1-800-206-7218" },
+      "sources": [
+        "https://www.canada.ca/en/employment-social-development/services/sin/fraud-data-breaches.html",
+        "https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm",
+        "https://www.alberta.ca/identity-theft.aspx"
+      ]
+    },
+    {
+      "id": "ca-sim-swap",
+      "title": "Protect your mobile number from port-out and SIM-swap fraud",
+      "when": "today",
+      "priority": 2,
+      "triggers": ["phone", "date_of_birth", "national_id", "account_number", "customer_number"],
+      "why": "With your number, name and a few account details a fraudster can ask another carrier to port your number, then receive your bank's text codes. Canadian carriers now text you before a port-out; the protection only works if you answer that text.",
+      "steps": [
+        "If you get a text saying your number is being transferred and you didn't ask for it, reply NO (Rogers, Fido, chatr give you 90 minutes) or call your carrier immediately from any phone.",
+        "Ask your carrier to add a PIN or verbal password to the account and to require ID in store for SIM changes. Telus handles SIM swaps only through My TELUS or in store; others vary, so ask.",
+        "If your phone suddenly loses service, call your carrier from another phone and tell your bank straight away.",
+        "Move your bank and email two-step codes to an authenticator app rather than SMS where you can."
+      ],
+      "sources": [
+        "https://www.rogers.com/support/cyber-security/fraud-scams/port-fraud-and-sim-swaps",
+        "https://www.telus.com/en/wise/resources/content/article/sim-swap-scam-what-you-should-know",
+        "https://www.priv.gc.ca/en/blog/20200312/"
+      ]
+    },
+    {
+      "id": "ca-passwords",
+      "title": "Change that password everywhere you reused it",
+      "when": "today",
+      "priority": 1,
+      "triggers": ["password_hashed", "password_plaintext", "security_qna", "internal_credentials"],
+      "why": "A leaked email-and-password pair is tried against every major site within hours.",
+      "steps": [
+        "Change it on the breached account, then everywhere you used the same or a similar password. Email first, then banking and CRA, then shopping.",
+        "Use a different password per account; a password manager does the remembering.",
+        "Turn on two-step verification, preferably an authenticator app rather than SMS."
+      ],
+      "sources": []
+    },
+    {
+      "id": "ca-email-lockdown",
+      "title": "Lock down the email account itself",
+      "when": "today",
+      "priority": 2,
+      "triggers": ["email", "password_hashed", "password_plaintext"],
+      "why": "Your email resets every other password. If it goes, everything else follows.",
+      "steps": [
+        "Turn on two-step verification for the email account.",
+        "Check recovery phone and email are yours; look for forwarding rules or filters you did not create.",
+        "Sign out all other sessions."
+      ],
+      "sources": []
+    },
+    {
+      "id": "ca-government-documents",
+      "title": "Passport, licence or health card exposed: decide whether to replace it",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": ["passport", "drivers_license", "health_records", "insurance_details"],
+      "why": "A document number alone is rarely enough to impersonate you, but a scan of the document is. Replacing a document changes its number and makes the leaked copy useless.",
+      "steps": [
+        "If a scan or photo of the document leaked (not just the number), replace it: passports through Passport Canada (1-800-567-6868), licences and health cards through your province.",
+        "If only the number leaked, note it with the breach notice and watch for its misuse; replacement is optional.",
+        "Health information: ask the organisation's privacy officer which categories were involved, and treat calls about claims or appointments that quote your details with suspicion."
+      ],
+      "sources": ["https://www.alberta.ca/identity-theft.aspx", "https://www.cleo.on.ca/en/publications/idtheft/what-can-i-do-if-i-am-victim-identity-theft"]
+    },
+    {
+      "id": "ca-not-disclosed",
+      "title": "Nothing disclosed yet: protect the account and watch the official channel",
+      "when": "today",
+      "priority": 2,
+      "triggers": ["not_disclosed"],
+      "why": "Until the organisation says what was taken, assume your contact details are out, because that is what the phishing wave uses.",
+      "steps": [
+        "Change the password on your account with the organisation and turn on two-step verification if offered.",
+        "Only trust updates on the organisation's official website or verified accounts listed on this page.",
+        "Expect calls and messages that mention the incident by name. That alone does not make them genuine."
+      ],
+      "sources": []
+    },
+    {
+      "id": "ca-report",
+      "title": "If money is taken or your identity is used, report it the same day",
+      "when": "ongoing",
+      "priority": 4,
+      "triggers": ["*"],
+      "why": "Reversals work in the first hours, and a police file number is what the bank, the bureaus and Service Canada will ask for. Only 5 to 10 percent of fraud is reported, which is why the same scams keep working.",
+      "steps": [
+        "Money gone: call your bank first.",
+        "Report to the Canadian Anti-Fraud Centre online (you can report anonymously) or by phone, 1-888-495-8501, Monday to Friday 9:00 to 4:45 Eastern.",
+        "File a report with your local police and keep the file number.",
+        "Keep every receipt and reference number with the breach notice."
+      ],
+      "channel": { "name": "Canadian Anti-Fraud Centre", "phone": "1-888-495-8501", "url": "https://antifraudcentre-centreantifraude.ca/report-signalez-eng.htm", "cost": "Free" },
+      "sources": ["https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm", "https://sk.211.ca/services/report-a-scam-fraud-or-cybercrime"]
+    },
+    {
+      "id": "ca-privacy-complaint",
+      "title": "If the organisation goes quiet, complain to the Privacy Commissioner",
+      "when": "ongoing",
+      "priority": 5,
+      "triggers": ["*"],
+      "why": "Under PIPEDA an organisation must report a breach that poses a real risk of significant harm to the Privacy Commissioner and notify the people affected. Alberta, BC and Quebec have their own commissioners for provincially regulated organisations.",
+      "steps": [
+        "Write to the organisation's privacy officer asking what happened to your data and what they are doing about it. Keep the reply, or note the silence.",
+        "File a complaint with the Office of the Privacy Commissioner of Canada (1-800-282-1376) or your provincial commissioner."
+      ],
+      "channel": { "name": "Office of the Privacy Commissioner of Canada", "url": "https://www.priv.gc.ca", "phone": "1-800-282-1376" },
+      "sources": ["https://www.alberta.ca/identity-theft.aspx"]
+    },
+    {
+      "id": "ca-watch-90-days",
+      "title": "Watch for the second wave for 90 days",
+      "when": "ongoing",
+      "priority": 6,
+      "triggers": ["*"],
+      "why": "Leaked data is sold and resold. Scams peak in the first weeks and come back around tax season and holidays.",
+      "steps": [
+        "Read every transaction alert and query anything you don't recognise the same day.",
+        "Keep the breach notice, reference numbers and the dates you called people.",
+        "Warn anyone who shares the account or the phone line, especially older relatives; the calls will reach them too."
+      ],
+      "sources": []
+    }
+  ],
+  "scam_watch": {
+    "*": [
+      "A message naming the breach and asking you to 'secure your account' through a link, or to call a new number.",
+      "A call from 'the fraud department' or 'the CRA' with your real details, pressing you to move money to a 'safe account' or pay with gift cards. Caller ID can be faked."
+    ],
+    "phone": [
+      "A text saying your number is being transferred to another carrier that you didn't request.",
+      "Your phone losing service for no reason."
+    ],
+    "bank_account": [
+      "Pre-authorised debits you didn't set up, or small test payments.",
+      "Interac e-Transfer 'deposit' texts with a link."
+    ],
+    "national_id": [
+      "Credit applications, phone contracts or benefit claims in your name.",
+      "A 'CRA refund' or 'CRA debt' message with a link or a demand for immediate payment."
+    ],
+    "postal_address": [
+      "Canada Post or courier texts asking for a small fee by card to release a parcel."
+    ],
+    "email": [
+      "Password reset emails you didn't request.",
+      "Emails using the organisation's branding from a different domain."
+    ],
+    "health_records": [
+      "Calls about a claim, prescription or appointment that quote real details and then ask for card or banking information."
+    ]
+  },
+  "report_to": [
+    { "name": "Canadian Anti-Fraud Centre", "use_for": "Any fraud or scam, whether or not you lost money", "phone": "1-888-495-8501", "url": "https://antifraudcentre-centreantifraude.ca/report-signalez-eng.htm", "notes": "Online reporting any time; phone Monday to Friday 9:00 to 4:45 Eastern." },
+    { "name": "7726 (SPAM)", "use_for": "Scam texts (forward them)", "sms": "7726", "notes": "Free on Canadian carriers." },
+    { "name": "Equifax Canada", "use_for": "Fraud alert, credit freeze (QC, ON) and your credit report", "phone": "1-800-465-7166", "url": "https://www.consumer.equifax.ca" },
+    { "name": "TransUnion Canada", "use_for": "Fraud alert, credit freeze (QC) and your credit report", "phone": "1-800-663-9980", "url": "https://transunion.ca/assistance/fraud-victims-resources" },
+    { "name": "Service Canada (SIN program)", "use_for": "SIN misuse; a new SIN needs proof of fraud", "phone": "1-800-206-7218", "url": "https://www.canada.ca/en/employment-social-development/services/sin/fraud-data-breaches.html" },
+    { "name": "Canada Revenue Agency", "use_for": "Flagging your tax account after identity theft", "phone": "1-800-959-8281" },
+    { "name": "Office of the Privacy Commissioner of Canada", "use_for": "Complaints about how an organisation handled your data", "phone": "1-800-282-1376", "url": "https://www.priv.gc.ca" }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "country": "KE",
+  "name": "Kenya",
+  "aliases": [
+    "Kenya",
+    "KE"
+  ],
+  "last_verified": "2026-12-27",
+  "notes": "Mobile money is the main target after a Kenyan data leak. Most fraud here runs through a SIM swap or a phone call, so the phone-number actions come first. Channels below were checked against Safaricom, ODPC, DCI and CRB pages on the date above; re-check numbers every quarter.",
+  "actions": [
+    {
+      "id": "ke-verify-notice",
+      "title": "Check the notice is real before you do anything it asks",
+      "when": "today",
+      "priority": 3,
+      "triggers": [
+        "*"
+      ],
+      "why": "The weeks after a breach are when criminals send messages pretending to be the company that lost your data. The real company will not ask for your PIN, password, OTP or full card number.",
+      "steps": [
+        "Do not use any phone number or link inside the message. Go to the company's website or the back of your card for the real number.",
+        "If the message asks for a PIN, OTP, password, or asks you to move money to a 'safe' account, it is a scam. Safaricom says it only calls from 0722 000 000.",
+        "Forward suspicious SMS to 333 (free, Safaricom). Keep the original message as evidence."
+      ],
+      "channel": {
+        "name": "Safaricom scam reporting",
+        "sms": "333",
+        "ussd": "*333#"
+      },
+      "sources": [
+        "https://www.safaricom.co.ke/personal/impersonation/sim-swap-fraud",
+        "https://safaricom.co.ke/fraud-awareness"
+      ],
+      "kind": "verify_notice"
+    },
+    {
+      "id": "ke-simlock",
+      "title": "Lock your SIM so nobody can swap it without you",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "phone",
+        "name",
+        "national_id",
+        "date_of_birth"
+      ],
+      "why": "With your name and number, and all the more if your ID details leaked too, the next move is a SIM swap: your line goes dead and the fraudster receives your M-PESA and bank codes. Safaricom lets you block agent SIM swaps from your own handset.",
+      "steps": [
+        "From the affected Safaricom line, dial *100*100# and follow the prompt to lock SIM replacement. It only works from your own line; nobody can do it for you.",
+        "After this, your SIM can only be replaced at a Safaricom Shop or Care desk with your original ID, or through customer care. That is the point.",
+        "On Airtel or Telkom, call customer care and ask them to flag your line so any SIM replacement or number transfer needs you in person with your original ID.",
+        "If your phone suddenly loses network for no reason, treat it as a SIM swap in progress: call 100 from another phone (or 0722 002 100) and tell them to block the swap."
+      ],
+      "channel": {
+        "name": "Safaricom",
+        "ussd": "*100*100#",
+        "phone": "100 (free from a Safaricom line) or 0722 002 100",
+        "url": "https://www.safaricom.co.ke/personal/impersonation/sim-swap-fraud"
+      },
+      "sources": [
+        "https://standardmedia.co.ke/business/amp/sci-tech/article/2001446801/how-to-protect-yourself-from-sim-swap-fraud",
+        "https://tech-ish.com/2022/05/31/safaricom-sim-swap/",
+        "https://www.safaricom.co.ke/personal/impersonation/sim-swap-fraud"
+      ]
+    },
+    {
+      "id": "ke-mpesa-pin",
+      "title": "Change your M-PESA PIN if it is guessable, and never read out a code",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "phone",
+        "date_of_birth",
+        "national_id"
+      ],
+      "why": "Leaked dates of birth and ID numbers are exactly what people use as PINs. A caller who already knows your name and ID number sounds convincing when they ask you to 'confirm' a code.",
+      "steps": [
+        "If your M-PESA, bank app or SIM PIN is your year of birth, part of your ID number or your phone number, change it now.",
+        "Nobody legitimate will ever ask you to read an OTP, dial a code, or send money to 'reverse' a transaction. Hang up.",
+        "Turn on the app lock and biometric login in M-PESA and your banking apps."
+      ],
+      "sources": [
+        "https://citizen.digital/article/what-you-need-to-know-about-protecting-yourself-from-sim-swap-attacks-n299177"
+      ]
+    },
+    {
+      "id": "ke-bank-call",
+      "title": "Tell your bank your details were in a breach",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "bank_account",
+        "payment_card_partial",
+        "payment_card_full",
+        "financial_transactions",
+        "kyc_documents"
+      ],
+      "why": "Banks can add a fraud note to your account, tighten verification on phone requests, reissue a card, and watch for unusual transfers. They do it far faster when you call before anything goes wrong.",
+      "steps": [
+        "Call the number on the back of your card or in the official banking app. Not a number from the breach email.",
+        "Say your details were exposed in the named breach and ask for a fraud marker and enhanced verification on phone and branch requests.",
+        "If card numbers were involved, ask for a replacement card. If account numbers were involved, ask what extra checks they will put on transfers.",
+        "Turn on SMS or app alerts for every transaction, however small. Small test transactions come first."
+      ],
+      "script": "My name is [name]. My details were exposed in the [company] data breach that was reported on [date]. I want a fraud marker on my account, enhanced verification on any phone or branch request, and transaction alerts turned on. [If cards:] Please reissue my card.",
+      "sources": []
+    },
+    {
+      "id": "ke-crb-check",
+      "title": "Pull your free credit reports to catch loans taken in your name",
+      "when": "this_week",
+      "priority": 2,
+      "triggers": [
+        "national_id",
+        "passport",
+        "date_of_birth",
+        "kyc_documents",
+        "drivers_license"
+      ],
+      "why": "An ID number plus a name and date of birth is enough to open mobile loans in your name. Kenya's three licensed credit reference bureaus each owe you one free report a year (CRB Regulations 2020, reg. 37). A loan you never took will show up there.",
+      "steps": [
+        "Metropol: dial *433# or use the Crystobol app.",
+        "TransUnion Kenya: SMS your full name to 21272 to register (a small registration fee applies), then request your report.",
+        "Creditinfo: request on creditinfo.co.ke (an online verification fee may apply).",
+        "Dispute anything you don't recognise in writing with the bureau that holds it, and keep a copy of the breach notice as evidence. Check again in three months."
+      ],
+      "channel": {
+        "name": "Licensed CRBs",
+        "ussd": "*433# (Metropol)",
+        "sms": "Full name to 21272 (TransUnion)",
+        "url": "https://creditinfo.co.ke"
+      },
+      "sources": [
+        "https://paybillke.com/guides/how-to-check-crb-status-kenya",
+        "https://www.businessradar.co.ke/blog/2025/01/13/how-to-check-your-crb-status-in-minutes-everything-you-need-to-know/",
+        "https://www.centralbank.go.ke/uploads/press_releases/1307549356_Press%20Release%20-%20Update%20on%20the%20Credit%20Information%20Sharing%20Framework.pdf"
+      ]
+    },
+    {
+      "id": "ke-passwords",
+      "title": "Change that password everywhere you reused it",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "password_hashed",
+        "password_plaintext",
+        "security_qna",
+        "internal_credentials"
+      ],
+      "why": "Criminals try a leaked email-and-password pair on every bank, email and shopping site within hours. A reused password is the breach spreading to accounts that were never hacked.",
+      "steps": [
+        "Change the password on the breached account first, then on every other account where you used the same or a similar one. Start with email, then M-PESA and banking apps, then shopping.",
+        "Use a different password for each account. A password manager or the one built into your phone makes this easy.",
+        "Turn on two-step verification, preferably an authenticator app rather than SMS, since SMS codes are what a SIM swap steals."
+      ],
+      "sources": []
+    },
+    {
+      "id": "ke-email-lockdown",
+      "title": "Lock down the email account itself",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "email",
+        "password_hashed",
+        "password_plaintext"
+      ],
+      "why": "Your email resets every other password. If it is taken over, everything else follows.",
+      "steps": [
+        "Turn on two-step verification for the email account.",
+        "Check the recovery phone and email are yours, and look for forwarding rules or filters you did not create.",
+        "Sign out all other sessions from the account's security page."
+      ],
+      "sources": []
+    },
+    {
+      "id": "ke-health-records",
+      "title": "Ask the facility exactly what was exposed, and be ready for callers who know your history",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": [
+        "health_records",
+        "insurance_details"
+      ],
+      "why": "A caller who knows your diagnosis or your NHIF/SHA details is believable. Health data also cannot be 'changed' like a password, so the protection is knowing what is out and who to complain to.",
+      "steps": [
+        "Ask the hospital or clinic, in writing, what categories of your data were involved and when they notified the Office of the Data Protection Commissioner (they must do so within 72 hours of becoming aware).",
+        "Treat any call about your treatment, insurance or a 'refund' with suspicion. Call the facility back on its official number.",
+        "If the facility does not answer properly, file a complaint with the ODPC."
+      ],
+      "channel": {
+        "name": "Office of the Data Protection Commissioner",
+        "url": "https://www.odpc.go.ke/file-a-complaint",
+        "email": "info@odpc.go.ke"
+      },
+      "sources": [
+        "https://www.odpc.go.ke/file-a-complaint",
+        "https://www.kenyans.co.ke/news/129730-odpc-outlines-steps-companies-must-take-when-kenyans-personal-data-exposed"
+      ]
+    },
+    {
+      "id": "ke-not-disclosed",
+      "title": "Nothing disclosed yet: protect the account and watch the official channel",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "not_disclosed"
+      ],
+      "why": "Until the company says what was taken, assume your contact details are out, because that is what the phishing wave uses. You do not need to panic, you need to be hard to fool for the next few weeks.",
+      "steps": [
+        "Change the password on your account with the company and turn on two-step verification if it offers it.",
+        "Only trust updates on the company's official website or verified social accounts listed on this page. Check back; the list of exposed data usually arrives days later.",
+        "Expect calls and messages that mention the incident by name. That alone does not make them genuine."
+      ],
+      "sources": []
+    },
+    {
+      "id": "ke-odpc-complaint",
+      "title": "If the company goes quiet, complain to the ODPC",
+      "when": "ongoing",
+      "priority": 5,
+      "triggers": [
+        "*"
+      ],
+      "why": "Under the Data Protection Act 2019 a company that loses your data has to notify the regulator within 72 hours and tell you when there is a real risk to you. The ODPC takes complaints from data subjects directly.",
+      "steps": [
+        "First ask the company in writing what happened to your data and what they are doing about it. Keep their reply or note the silence.",
+        "File a complaint at odpc.go.ke/file-a-complaint or by email to info@odpc.go.ke with the breach notice and your correspondence attached."
+      ],
+      "channel": {
+        "name": "ODPC",
+        "url": "https://www.odpc.go.ke/file-a-complaint",
+        "email": "info@odpc.go.ke"
+      },
+      "sources": [
+        "https://www.odpc.go.ke/file-a-complaint",
+        "https://gaa.go.ke/node/954"
+      ]
+    },
+    {
+      "id": "ke-report-fraud",
+      "title": "If money is taken or someone impersonates you, report it the same day",
+      "when": "ongoing",
+      "priority": 4,
+      "triggers": [
+        "*"
+      ],
+      "why": "Reversals and account freezes only work in the first hours. A report also gives you the reference number banks and lenders will ask for later.",
+      "steps": [
+        "M-PESA fraud: call 100 or 0722 002 100 immediately, then forward the fraudster's number or message to 333.",
+        "Bank fraud: call the bank's fraud line on the back of your card, then get a written reference.",
+        "Report to the DCI anonymously on 0800 722 203 or WhatsApp 0709 570 000, and to the National KE-CIRT/CC at ke-cirt.go.ke for the cyber side. Get an OB number at a police station if you will need it for a bank or insurer."
+      ],
+      "channel": {
+        "name": "DCI",
+        "phone": "0800 722 203",
+        "url": "https://ke-cirt.go.ke"
+      },
+      "sources": [
+        "https://tech-ish.com/2026/08/05/the-new-tricks-fraudsters-use-and-how-to-stay-ahead-of-them/"
+      ]
+    },
+    {
+      "id": "ke-watch-90-days",
+      "title": "Watch for the second wave for 90 days",
+      "when": "ongoing",
+      "priority": 6,
+      "triggers": [
+        "*"
+      ],
+      "why": "Leaked data is sold and resold. The scams peak in the first weeks and come back around salary days and holidays.",
+      "steps": [
+        "Read every transaction alert. Query anything you don't recognise the same day.",
+        "Keep the breach notice, your reference numbers and the dates you called people. If you lose money, this is what gets it back.",
+        "Tell older relatives on the same accounts or lines what to expect: the calls will go to them too."
+      ],
+      "sources": []
+    }
+  ],
+  "scam_watch": {
+    "*": [
+      "A message that names the breach: 'Following the recent security incident, verify your account here.' The real company does not ask you to log in from a link in an SMS.",
+      "Calls from 'the company', 'Safaricom', 'your bank' or 'DCI' with a spoofed number asking you to dial a code, read an OTP or move money to a safe account."
+    ],
+    "phone": [
+      "Your phone drops to 'no service' with no reason: a SIM swap may be in progress. Call 100 from another phone.",
+      "An SMS saying a SIM replacement was requested that you did not ask for.",
+      "Calls that already know your name and number and want you to 'confirm' your ID number or M-PESA PIN."
+    ],
+    "bank_account": [
+      "A 'fraud desk' call telling you money is being stolen right now and you must move it to a safe account. Banks never do this.",
+      "Small unexplained debits used to test whether the account is live."
+    ],
+    "national_id": [
+      "Mobile loan or Fuliza registrations you never made, or calls demanding repayment of a loan you did not take.",
+      "Someone attempting a SIM replacement or a new line in your name."
+    ],
+    "email": [
+      "Password reset emails you did not request, from your bank, M-PESA app or email provider.",
+      "Convincing emails from the breached company's name but a different domain."
+    ],
+    "health_records": [
+      "Calls about a refund, a test result or an insurance claim that quote real details of your treatment."
+    ]
+  },
+  "report_to": [
+    {
+      "name": "Safaricom fraud reporting",
+      "use_for": "Scam SMS and calls, M-PESA fraud",
+      "sms": "333",
+      "phone": "100 (free from Safaricom) or 0722 002 100",
+      "notes": "Safaricom says it only calls from 0722 000 000."
+    },
+    {
+      "name": "Directorate of Criminal Investigations (DCI)",
+      "use_for": "Fraud, impersonation, theft",
+      "phone": "0800 722 203",
+      "whatsapp": "0709 570 000",
+      "notes": "Anonymous reporting line. For bank or insurance claims you may also need an OB number from a police station."
+    },
+    {
+      "name": "National KE-CIRT/CC",
+      "use_for": "Cyber incidents",
+      "url": "https://ke-cirt.go.ke"
+    },
+    {
+      "name": "Office of the Data Protection Commissioner (ODPC)",
+      "use_for": "Complaints about how a company handled your data",
+      "url": "https://www.odpc.go.ke/file-a-complaint",
+      "email": "info@odpc.go.ke"
+    },
+    {
+      "name": "Your bank's fraud line",
+      "use_for": "Unauthorised transactions, card reissue, fraud markers",
+      "notes": "Use the number on the back of your card or in the official app."
+    }
+  ]
+}

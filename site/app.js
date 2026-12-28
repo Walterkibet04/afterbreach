@@ -1,0 +1,150 @@
+// Client-side renderer shared by the incident pages and the any-breach page.
+// Inlined by scripts/build-site.js after lib/plan.js and lib/verify-notice.js,
+// so buildPlan, verifyNotice, topActions, renderPlainText and formatDate are in scope.
+
+function storage(get, key, value) {
+  try {
+    if (get) return JSON.parse(localStorage.getItem(key) || "null");
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (e) { return null; }
+}
+
+function h(tag, attrs, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (v !== null && v !== undefined && v !== false) el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of children.flat()) if (c !== null && c !== undefined && c !== false) el.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return el;
+}
+
+function stripUrl(u) { return u.replace(/^https?:\/\//, "").replace(/\/$/, ""); }
+
+function channelLine(ch) {
+  if (!ch) return null;
+  const bits = [ch.name, ch.phone && "phone " + ch.phone, ch.ussd && "dial " + ch.ussd, ch.sms && "SMS " + ch.sms, ch.email, ch.cost].filter(Boolean);
+  const line = h("p", { class: "channel" }, bits.join(" · "));
+  if (ch.url) line.append(" · ", h("a", { href: ch.url, rel: "noopener", target: "_blank" }, stripUrl(ch.url)));
+  return line;
+}
+
+function copyButton(getText, label) {
+  const btn = h("button", { class: "copy", type: "button" }, label || "Copy");
+  btn.addEventListener("click", () => {
+    const text = getText();
+    const done = () => { btn.textContent = "Copied"; setTimeout(() => (btn.textContent = label || "Copy"), 1600); };
+    const fail = () => { btn.textContent = "Select and copy by hand"; setTimeout(() => (btn.textContent = label || "Copy"), 2500); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+      else fail();
+    } catch (e) { fail(); }
+  });
+  return btn;
+}
+
+/**
+ * Render a plan into `mount`.
+ * @param {HTMLElement} mount
+ * @param {object} plan        from buildPlan
+ * @param {string} storageKey  per-page key for ticked steps
+ */
+function renderPlanInto(mount, plan, storageKey) {
+  const done = storage(true, storageKey + ":done") || {};
+  mount.replaceChildren();
+
+  if (!plan.applies) { mount.append(h("p", { class: "caveat" }, plan.reason)); return; }
+
+  for (const c of plan.caveats) mount.append(h("p", { class: "caveat" }, c));
+
+  const top = topActions(plan, 3);
+  if (top.length) {
+    mount.append(h("section", { class: "start-here" },
+      h("div", { class: "start-head" },
+        h("h3", null, "Start here"),
+        copyButton(() => renderPlainText(plan), "Copy the whole plan as text")),
+      h("ol", null, top.map((t) => h("li", null, h("a", { href: "#" + t.id }, t.title), h("span", { class: "meta" }, " · " + t.when)))),
+      h("p", { class: "small" }, "Everything below is the full plan. Tick steps off as you go; this page remembers them on this device.")
+    ));
+  }
+
+  for (const s of plan.sections) {
+    const sec = h("section", { class: "when" }, h("h3", { class: "when-label" }, s.label));
+    for (const a of s.actions) {
+      const key = a.id;
+      const card = h("article", { class: "action" + (done[key] ? " done" : ""), id: a.id },
+        h("label", { class: "action-head" },
+          h("input", { type: "checkbox", checked: Boolean(done[key]), onchange: (e) => { done[key] = e.target.checked; storage(false, storageKey + ":done", done); card.classList.toggle("done", e.target.checked); } }),
+          h("h4", null, a.title)),
+        a.matched_on && a.matched_on.length ? h("p", { class: "because" }, "Because this leaked: " + a.matched_on.join(", ")) : null,
+        h("p", { class: "why" }, a.why),
+        h("ol", { class: "steps" }, a.steps.map((st) => h("li", null, st))),
+        channelLine(a.channel),
+        a.script ? h("div", { class: "script" }, h("p", { class: "script-label" }, "What to say"), h("p", null, a.script), copyButton(() => a.script)) : null,
+        a.caveat ? h("p", { class: "small" }, a.caveat) : null
+      );
+      sec.append(card);
+    }
+    mount.append(sec);
+  }
+
+  if (plan.scam_watch.length) mount.append(h("section", { class: "scams" }, h("h3", null, "What the scams will look like"), h("ul", null, plan.scam_watch.map((t) => h("li", null, t)))));
+
+  if (plan.report_to.length) mount.append(h("section", { class: "report" }, h("h3", null, "Where to report (" + plan.country.name + ")"),
+    h("ul", null, plan.report_to.map((r) => h("li", null,
+      h("strong", null, r.name), ": " + r.use_for + [r.phone && " · " + r.phone, r.sms && " · SMS " + r.sms, r.email && " · " + r.email, r.whatsapp && " · WhatsApp " + r.whatsapp].filter(Boolean).join(""),
+      r.url ? [" · ", h("a", { href: r.url, rel: "noopener", target: "_blank" }, stripUrl(r.url))] : null,
+      r.notes ? h("span", { class: "meta" }, " " + r.notes) : null)))));
+
+  mount.append(h("p", { class: "small" }, "Country channels last verified " + formatDate(plan.country.last_verified) + "."));
+}
+
+/** Segmented control with arrow-key support. onChange(code) is called on selection. */
+function setupTabs(container, initial, onChange) {
+  const tabs = [...container.querySelectorAll("button[role=tab]")];
+  let current = tabs.some((t) => t.dataset.country === initial) ? initial : tabs[0].dataset.country;
+  function select(code, focus) {
+    current = code;
+    for (const t of tabs) {
+      const on = t.dataset.country === code;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    }
+    onChange(code);
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(t.dataset.country, false));
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        select(next.dataset.country, true);
+      }
+    });
+  });
+  select(current, false);
+  return { get current() { return current; }, select };
+}
+
+function setupNoticeCheck(getIncident) {
+  const btn = document.getElementById("check-btn");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const text = document.getElementById("notice").value.trim();
+    const box = document.getElementById("verdict");
+    box.hidden = false;
+    box.className = "verdict";
+    if (!text) { box.textContent = "Paste the message first."; return; }
+    const incident = getIncident();
+    const r = verifyNotice(text, incident);
+    box.classList.add("verdict-" + r.verdict);
+    box.replaceChildren(
+      h("p", { class: "verdict-head" }, r.headline),
+      h("ul", null, r.reasons.map((x) => h("li", { class: "r-" + x.level }, x.text))),
+      h("p", { class: "small" }, r.caveat)
+    );
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+}

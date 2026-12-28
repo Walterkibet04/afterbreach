@@ -1,0 +1,237 @@
+{
+  "country": "BE",
+  "name": "Belgium",
+  "aliases": ["Belgium", "Belgique", "België", "BE"],
+  "last_verified": "2026-12-28",
+  "notes": "Belgium has two numbers everyone should know: Card Stop (078 170 170) for payment cards and Doc Stop (00800 2123 2123) for identity documents. Phishing goes to suspicious@safeonweb.be. Loans taken in your name show up in the National Bank's Individual Credit Register, which you can read for free with your eID or itsme. Official breach notices from the state arrive in your eBox.",
+  "actions": [
+    {
+      "id": "be-verify-notice",
+      "title": "Check the notice is real before you do anything it asks",
+      "kind": "verify_notice",
+      "when": "today",
+      "priority": 3,
+      "triggers": ["*"],
+      "why": "Breach notices are copied by scammers within days. A genuine notice tells you what happened; it does not ask for a PIN, a code, your itsme confirmation or card details, and it does not need you to log in from a link.",
+      "steps": [
+        "Do not call numbers or click links in the message. Use the organisation's website, your card, or your banking app.",
+        "Government notices (FPS Finance, your municipality) arrive in your eBox or by post, not by SMS with a link.",
+        "A caller claiming to be Card Stop, your bank or the police will never ask for your PIN or ask you to confirm something in itsme. Hang up.",
+        "Forward suspicious emails and texts to suspicious@safeonweb.be (also verdacht@ or suspect@). The Centre for Cybersecurity blocks the links for everyone else."
+      ],
+      "channel": { "name": "Safeonweb (Centre for Cybersecurity Belgium)", "email": "suspicious@safeonweb.be", "url": "https://safeonweb.be" },
+      "sources": [
+        "https://www.fsma.be/en/suspicious-email-or-message",
+        "https://ccb.belgium.be/news/phishing-messages-surge-safeonweb-receives-nearly-10-million-suspicious-alerts-2025",
+        "https://www.vlaanderen.be/gezin/nationaliteit-en-identiteit/identiteitsbewijzen/betaalkaart-of-identiteitsbewijs-verloren-of-gestolen"
+      ]
+    },
+    {
+      "id": "be-cards-and-accounts",
+      "title": "Cards: block and replace. Account numbers: tell your bank and watch direct debits",
+      "when": "today",
+      "priority": 1,
+      "triggers": ["payment_card_partial", "payment_card_full", "bank_account", "financial_transactions", "kyc_documents"],
+      "why": "A card number can be used online within hours. An IBAN alone can't empty your account, but it can be used to set up direct debits or to make a fraud call about your account sound real.",
+      "steps": [
+        "Card details exposed: block the card in your banking app, or call Card Stop on 078 170 170 (+32 78 170 170 from abroad), 24/7, normal call rate. Note the case number; you need it to dispute transactions.",
+        "Account number (IBAN) exposed: call your bank on the number on your card or in the app. Ask for a note on the account and extra verification on phone requests.",
+        "Turn on notifications for every transaction and check for new direct debits (domiciliations) you didn't set up. Dispute them with the bank straight away.",
+        "Card Stop staff will never ask for your PIN or app code."
+      ],
+      "channel": { "name": "Card Stop", "phone": "078 170 170 (+32 78 170 170 from abroad)", "url": "https://cardstop.be", "cost": "Normal call rate" },
+      "script": "My name is [name]. My card and account details were exposed in the [company] breach reported on [date]. Please block and reissue my card, add a fraud note to my account, and apply extra verification to phone requests.",
+      "sources": [
+        "https://ccb.belgium.be/en/node/1367",
+        "https://cardstop.be/en-be/home/faq"
+      ]
+    },
+    {
+      "id": "be-docstop",
+      "title": "Identity document stolen or being used? Block it with Doc Stop. Number only leaked? Don't",
+      "when": "today",
+      "priority": 1,
+      "triggers": ["national_id", "passport", "passport_partial", "drivers_license", "kyc_documents"],
+      "why": "Doc Stop blocks a Belgian identity card, passport or residence permit so it can't be used to open a phone contract or buy on credit in your name. But blocking cancels the document, and your eID is also your key to itsme and government services. Use it when the document itself is gone or being misused, not for a leaked number alone.",
+      "steps": [
+        "If the physical card or passport was stolen, or a scan of it is being used to impersonate you: call Doc Stop on 00800 2123 2123 (free, 24/7; +32 2 518 2123 if the freephone number doesn't work). Then report to your local police and apply for a new document at your municipality.",
+        "If only your national register number or a copy of your ID leaked: keep your card. Do the credit-register check below, and keep the breach notice so you can prove the leak if someone opens something in your name.",
+        "Anyone can check whether a Belgian document has been reported stolen at checkdoc.be; that is what shops and lenders should do before accepting it."
+      ],
+      "channel": { "name": "Doc Stop", "phone": "00800 2123 2123 (+32 2 518 2123)", "url": "https://www.docstop.be", "cost": "Free" },
+      "sources": [
+        "https://ibz.be/en/node/2283",
+        "https://www.police.be/5300/contact/numeros-durgence/doc-stop"
+      ]
+    },
+    {
+      "id": "be-icr-check",
+      "title": "Read your file in the National Bank's credit register",
+      "when": "this_week",
+      "priority": 2,
+      "triggers": ["national_id", "passport", "passport_partial", "date_of_birth", "drivers_license", "kyc_documents", "bank_account"],
+      "why": "Every consumer loan and credit line in Belgium is recorded in the Individual Credit Register, and lenders must check it before granting credit. A loan taken in your name shows up there first. You can read your own file for free.",
+      "steps": [
+        "Log in at nbb.be (Individual Credit Register, online consultation) with your eID card reader or itsme. You can also ask by post or email with a copy of your ID.",
+        "Anything you don't recognise: file a complaint with the police and contact the lender that reported it, with the breach notice attached.",
+        "Check again in three months. Fraudulent credit is often opened weeks after a leak."
+      ],
+      "channel": { "name": "National Bank of Belgium, Individual Credit Register", "url": "https://www.nbb.be/en/consultation-cicr", "cost": "Free" },
+      "sources": [
+        "https://nbb.be/en/node/407664",
+        "https://nbb.be/en/node/407505"
+      ]
+    },
+    {
+      "id": "be-sim-and-itsme",
+      "title": "Protect your mobile number: it is also your itsme and bank code channel",
+      "when": "today",
+      "priority": 2,
+      "triggers": ["phone", "national_id", "date_of_birth", "postal_address"],
+      "why": "Your SIM carries bank codes and your itsme app is tied to it. A fraudster with your number and identity details can try to get a replacement SIM and take both.",
+      "steps": [
+        "Call your operator (Proximus, Orange, Telenet/BASE or another) on its official number and ask for extra verification before any SIM replacement, eSIM transfer or number port.",
+        "If your phone drops to no service for no reason, call the operator from another phone at once and tell your bank.",
+        "Never confirm an itsme request you did not start yourself, whatever the caller says. Open the itsme app and reject it."
+      ],
+      "sources": []
+    },
+    {
+      "id": "be-passwords",
+      "title": "Change that password everywhere you reused it",
+      "when": "today",
+      "priority": 1,
+      "triggers": ["password_hashed", "password_plaintext", "security_qna", "internal_credentials"],
+      "why": "A leaked email-and-password pair is tried against every major site within hours.",
+      "steps": [
+        "Change it on the breached account, then everywhere you used the same or a similar password. Email first, then banking, then shopping.",
+        "Use a different password per account; a password manager does the remembering.",
+        "Turn on two-step verification, preferably itsme or an authenticator app rather than SMS."
+      ],
+      "sources": []
+    },
+    {
+      "id": "be-email-lockdown",
+      "title": "Lock down the email account itself",
+      "when": "today",
+      "priority": 2,
+      "triggers": ["email", "password_hashed", "password_plaintext"],
+      "why": "Your email resets every other password. If it goes, everything else follows.",
+      "steps": [
+        "Turn on two-step verification for the email account.",
+        "Check recovery phone and email are yours; look for forwarding rules or filters you did not create.",
+        "Sign out all other sessions."
+      ],
+      "sources": []
+    },
+    {
+      "id": "be-health-insurance",
+      "title": "Health or insurance data: ask what was exposed, then the Data Protection Authority if needed",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": ["health_records", "insurance_details"],
+      "why": "Health and insurance details can't be reset, and a caller who quotes your policy or treatment sounds real. The protection is knowing exactly what is out and holding the organisation to account.",
+      "steps": [
+        "Write to the organisation's data protection officer asking which categories of your data were involved and whether the Data Protection Authority was notified.",
+        "Treat calls about claims, refunds or appointments that quote your details with suspicion; call back on an official number.",
+        "If the answer is inadequate, lodge a complaint with the Data Protection Authority."
+      ],
+      "channel": { "name": "Data Protection Authority (APD/GBA)", "url": "https://www.dataprotectionauthority.be/citizen/actions/lodge-a-complaint", "email": "contact@apd-gba.be", "phone": "+32 2 274 48 00" },
+      "sources": ["https://datarequests.org/supervisory-authority/beapd"]
+    },
+    {
+      "id": "be-not-disclosed",
+      "title": "Nothing disclosed yet: protect the account and watch the official channel",
+      "when": "today",
+      "priority": 2,
+      "triggers": ["not_disclosed"],
+      "why": "Until the organisation says what was taken, assume your contact details are out, because that is what the phishing wave uses.",
+      "steps": [
+        "Change the password on your account with the organisation and turn on two-step verification if offered.",
+        "Only trust updates on the organisation's official website, your eBox or verified accounts listed on this page.",
+        "Expect calls and messages that mention the incident by name. That alone does not make them genuine."
+      ],
+      "sources": []
+    },
+    {
+      "id": "be-report",
+      "title": "If money is taken or your identity is used, report it the same day",
+      "when": "ongoing",
+      "priority": 4,
+      "triggers": ["*"],
+      "why": "Reversals and blocks work in the first hours, and a police report number is what your bank, Doc Stop and the credit register will ask for.",
+      "steps": [
+        "Money gone: call your bank's fraud line first, then Card Stop if cards are involved.",
+        "File a complaint (plainte/klacht) at your local police station. Take the breach notice and your bank's reference.",
+        "Scams and fake shops, with or without loss: report at meldpunt.belgie.be so the Economic Inspection can act. Phishing messages: suspicious@safeonweb.be."
+      ],
+      "channel": { "name": "Meldpunt / Point de contact (FPS Economy)", "url": "https://meldpunt.belgie.be/report/" },
+      "sources": ["https://economie.fgov.be/en/about-fps-economy/where-and-how-report-problem"]
+    },
+    {
+      "id": "be-dpa-complaint",
+      "title": "If the organisation goes quiet, complain to the Data Protection Authority",
+      "when": "ongoing",
+      "priority": 5,
+      "triggers": ["*"],
+      "why": "Under the GDPR an organisation must tell you about a breach likely to put you at high risk, without undue delay, and must notify the authority within 72 hours. The authority takes complaints from individuals online.",
+      "steps": [
+        "Write to the organisation asking what happened to your data and what they are doing about it. Keep the reply, or note the silence.",
+        "Lodge a complaint at dataprotectionauthority.be with your correspondence attached."
+      ],
+      "channel": { "name": "Data Protection Authority (APD/GBA)", "url": "https://www.dataprotectionauthority.be/citizen/actions/lodge-a-complaint", "email": "contact@apd-gba.be" },
+      "sources": ["https://datarequests.org/supervisory-authority/beapd"]
+    },
+    {
+      "id": "be-watch-90-days",
+      "title": "Watch for the second wave for 90 days",
+      "when": "ongoing",
+      "priority": 6,
+      "triggers": ["*"],
+      "why": "Leaked data is sold and resold. Scams peak in the first weeks and come back around paydays and holidays.",
+      "steps": [
+        "Read every transaction alert and query anything you don't recognise the same day.",
+        "Keep the breach notice, reference numbers and the dates you called people.",
+        "Warn anyone who shares the account or the phone line, especially older relatives; the calls will reach them too."
+      ],
+      "sources": []
+    }
+  ],
+  "scam_watch": {
+    "*": [
+      "A message naming the breach and asking you to 'secure your account' through a link, or a fake eBox notification with a link.",
+      "A call from 'Card Stop', 'your bank' or 'the police' asking for your PIN, a code, or for you to confirm something in itsme. None of them ever do."
+    ],
+    "phone": [
+      "Your phone dropping to no service for no reason: a SIM swap may be in progress. Call your operator from another phone.",
+      "An itsme confirmation request you did not start."
+    ],
+    "bank_account": [
+      "A 'safe account' call, often with a spoofed bank number on your screen.",
+      "New direct debits (domiciliations) or small test payments you don't recognise."
+    ],
+    "national_id": [
+      "A phone contract, online purchase on credit or loan in your name. Check the credit register.",
+      "Messages from 'FPS Finance' about a tax refund with a link; the real one writes to your eBox or MyMinfin."
+    ],
+    "postal_address": [
+      "'bpost' parcel texts asking for a small customs or delivery fee by card."
+    ],
+    "email": [
+      "Password reset emails you didn't request.",
+      "Emails using the organisation's branding from a different domain."
+    ],
+    "insurance_details": [
+      "Calls about a claim, a refund or a policy change that quote real details and ask for a card number or an itsme confirmation."
+    ]
+  },
+  "report_to": [
+    { "name": "Card Stop", "use_for": "Blocking payment cards and payment apps", "phone": "078 170 170 (+32 78 170 170)", "url": "https://cardstop.be", "notes": "24/7. Normal call rate. Staff never ask for your PIN." },
+    { "name": "Doc Stop", "use_for": "Blocking a stolen or misused Belgian identity card, passport or residence permit", "phone": "00800 2123 2123 (+32 2 518 2123)", "url": "https://www.docstop.be", "notes": "Free, 24/7. Blocking cancels the document." },
+    { "name": "Safeonweb (CCB)", "use_for": "Phishing emails and texts", "email": "suspicious@safeonweb.be", "url": "https://safeonweb.be" },
+    { "name": "Local police", "use_for": "Fraud, theft, identity misuse (you need the complaint number for your bank and the credit register)" },
+    { "name": "Meldpunt / Point de contact (FPS Economy)", "use_for": "Scams, fake shops, unfair practices", "url": "https://meldpunt.belgie.be/report/" },
+    { "name": "Data Protection Authority (APD/GBA)", "use_for": "Complaints about how an organisation handled your data", "url": "https://www.dataprotectionauthority.be/citizen/actions/lodge-a-complaint", "email": "contact@apd-gba.be", "phone": "+32 2 274 48 00" },
+    { "name": "National Bank, Individual Credit Register", "use_for": "Checking for loans opened in your name", "url": "https://www.nbb.be/en/consultation-cicr" }
+  ]
+}

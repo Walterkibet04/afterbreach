@@ -1,0 +1,365 @@
+{
+  "country": "GB",
+  "name": "United Kingdom",
+  "aliases": [
+    "UK",
+    "United Kingdom",
+    "Britain",
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+  ],
+  "last_verified": "2026-12-27",
+  "notes": "Action Fraud was replaced by Report Fraud (City of London Police) on 4 December 2025 for England, Wales and Northern Ireland; the phone number stayed the same. Scotland still reports through Police Scotland on 101. 159 reaches your bank directly. Cifas Protective Registration is £30 for two years.",
+  "actions": [
+    {
+      "id": "gb-verify-notice",
+      "title": "Check the notice is real before you do anything it asks",
+      "when": "today",
+      "priority": 3,
+      "triggers": [
+        "*"
+      ],
+      "why": "Breach notices are copied by scammers within days. A genuine notice tells you what happened; it does not ask you to log in from a link, confirm card details or call a new number.",
+      "steps": [
+        "Do not call numbers or click links in the message. Use the company's website, your card, or your app.",
+        "If a call claims to be your bank and you feel pressured: stop, hang up, and call 159 from a different phone if you can. It connects you to your own bank.",
+        "Forward suspicious emails to report@phishing.gov.uk and texts to 7726. Both are free."
+      ],
+      "channel": {
+        "name": "NCSC Suspicious Email Reporting Service",
+        "email": "report@phishing.gov.uk",
+        "sms": "7726"
+      },
+      "sources": [
+        "https://www.stopscamsuk.org.uk/159",
+        "https://www.moneysavingexpert.com/credit-cards/identity-fraud"
+      ],
+      "kind": "verify_notice"
+    },
+    {
+      "id": "gb-call-159",
+      "title": "Use 159 for anything involving your bank",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "bank_account",
+        "payment_card_partial",
+        "payment_card_full",
+        "financial_transactions",
+        "kyc_documents"
+      ],
+      "why": "Impersonation of your bank is the main follow-on scam after a breach of bank or card details. 159 is a short number run by Stop Scams UK that puts you through to your own bank, so you never have to trust a number someone gives you.",
+      "steps": [
+        "Call 159 (standard rate, usually included in your minutes) and ask for your bank. It covers the large majority of UK current accounts.",
+        "Tell them your details were in the named breach. Ask for a fraud marker on the account, extra verification on phone and branch requests, and transaction alerts.",
+        "If card numbers were exposed, ask for a replacement card. If sort code and account number were exposed, ask what checks they will apply to new direct debits and payees.",
+        "Call from a different phone than the one that received a suspicious call, so the line is clear."
+      ],
+      "channel": {
+        "name": "159 (Stop Scams UK)",
+        "phone": "159",
+        "url": "https://www.stopscamsuk.org.uk/159",
+        "cost": "National rate call"
+      },
+      "script": "My name is [name]. My details were exposed in the [company] data breach reported on [date]. Please add a fraud marker to my account, apply extra verification to phone and branch requests, and turn on transaction alerts. [If cards:] Please reissue my card.",
+      "sources": [
+        "https://www.stopscamsuk.org.uk/159",
+        "https://moneyweek.com/personal-finance/159-phone-number-stop-banking-scams"
+      ]
+    },
+    {
+      "id": "gb-cifas-pr",
+      "title": "Consider Cifas Protective Registration (£30, two years)",
+      "when": "this_week",
+      "priority": 2,
+      "triggers": [
+        "national_id",
+        "passport",
+        "passport_partial",
+        "drivers_license",
+        "date_of_birth",
+        "postal_address",
+        "bank_account",
+        "kyc_documents"
+      ],
+      "why": "When your name and date of birth are out, and especially if your address is too, the risk is someone applying for credit as you. Protective Registration puts a flag on your name in the National Fraud Database so lenders and other Cifas members must run extra identity checks before approving an application.",
+      "steps": [
+        "Apply online only, at cifas.org.uk/pr. Cifas does not take applications by phone.",
+        "It costs £30 and lasts two years. It does not affect your credit score, but genuine applications you make may take a little longer while they verify it is you.",
+        "It is a brake on new credit, not insurance. Pair it with the credit report check below."
+      ],
+      "channel": {
+        "name": "Cifas Protective Registration",
+        "url": "https://www.cifas.org.uk/pr",
+        "cost": "£30 for two years"
+      },
+      "sources": [
+        "https://www.cifas.org.uk/pr"
+      ]
+    },
+    {
+      "id": "gb-credit-reports",
+      "title": "Check all three credit reports for accounts you didn't open",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": [
+        "national_id",
+        "passport",
+        "passport_partial",
+        "drivers_license",
+        "date_of_birth",
+        "postal_address",
+        "bank_account",
+        "kyc_documents"
+      ],
+      "why": "Fraudulent credit shows up on your credit file before it shows up anywhere else. You have a right to a free statutory report from each agency, and the free apps give ongoing alerts.",
+      "steps": [
+        "Check Experian, Equifax and TransUnion. Lenders don't all report to all three.",
+        "Look for searches, accounts or addresses you don't recognise. Dispute them with the agency and the lender, and mention the breach.",
+        "Set up free alerts (Experian, ClearScore for Equifax, Credit Karma for TransUnion) and look again in three months."
+      ],
+      "sources": [
+        "https://www.moneysavingexpert.com/credit-cards/identity-fraud"
+      ]
+    },
+    {
+      "id": "gb-sim-swap",
+      "title": "Protect your mobile number from SIM swaps and port-outs",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "phone",
+        "national_id",
+        "date_of_birth",
+        "postal_address"
+      ],
+      "why": "A fraudster with your number and name, plus whatever else leaked, can try to move your number to their SIM and receive your bank's security codes. Providers can add a password or PIN that must be given before any SIM replacement or transfer.",
+      "steps": [
+        "Call your mobile provider on its official number and ask for an account password or PIN that must be quoted before any SIM swap, eSIM change or PAC/STAC request.",
+        "A text with a PAC or STAC code you did not request means someone is trying to move your number. Call your provider immediately.",
+        "Where your bank offers it, move two-factor codes from SMS to an authenticator app or the bank's own app."
+      ],
+      "sources": []
+    },
+    {
+      "id": "gb-passwords",
+      "title": "Change that password everywhere you reused it",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "password_hashed",
+        "password_plaintext",
+        "security_qna",
+        "internal_credentials"
+      ],
+      "why": "A leaked email-and-password pair is tried against every major site within hours. Hashed passwords buy time, not safety.",
+      "steps": [
+        "Change it on the breached account, then on every account with the same or a similar password. Email first, then banking, then shopping.",
+        "Use a different password per account; a password manager or your phone's built-in one does the remembering.",
+        "Turn on two-step verification, preferably an authenticator app rather than SMS."
+      ],
+      "sources": []
+    },
+    {
+      "id": "gb-email-lockdown",
+      "title": "Lock down the email account itself",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "email",
+        "password_hashed",
+        "password_plaintext"
+      ],
+      "why": "Your email resets every other password. If it goes, everything else follows.",
+      "steps": [
+        "Turn on two-step verification for the email account.",
+        "Check recovery phone and email are yours; look for forwarding rules or filters you did not create.",
+        "Sign out all other sessions from the security page."
+      ],
+      "sources": []
+    },
+    {
+      "id": "gb-passport-licence",
+      "title": "Passport or driving licence details: watch, don't panic",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": [
+        "passport",
+        "passport_partial",
+        "drivers_license"
+      ],
+      "why": "A document number on its own is rarely enough to impersonate you, but combined with name, date of birth and address it strengthens a fake identity. The protections are the credit-file brakes above plus knowing where to report misuse.",
+      "steps": [
+        "Do Protective Registration and the credit report checks above; those are the controls that matter for document data.",
+        "If you see evidence the document is being used (accounts opened, letters about applications you never made), report it to Report Fraud and tell HM Passport Office or the DVLA that the number is compromised.",
+        "You do not normally need to replace a passport over a leaked number alone."
+      ],
+      "sources": []
+    },
+    {
+      "id": "gb-health-records",
+      "title": "Health or insurance data: ask the organisation what was exposed, then the ICO if needed",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": [
+        "health_records",
+        "insurance_details"
+      ],
+      "why": "Health details can't be reset, so the protection is knowing exactly what is out and holding the organisation to account. Callers who quote real treatment details are believable.",
+      "steps": [
+        "Write to the organisation's Data Protection Officer asking what categories of your data were involved and whether the ICO was notified.",
+        "Treat calls about appointments, refunds or claims that quote your details with suspicion. Call back on an official number.",
+        "If the organisation's answer is inadequate, complain to the ICO after giving them a chance to respond."
+      ],
+      "channel": {
+        "name": "Information Commissioner's Office",
+        "url": "https://ico.org.uk/make-a-complaint/"
+      },
+      "sources": []
+    },
+    {
+      "id": "gb-not-disclosed",
+      "title": "Nothing disclosed yet: protect the account and watch the official channel",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "not_disclosed"
+      ],
+      "why": "Until the company says what was taken, assume your contact details are out, because that is what the phishing wave uses.",
+      "steps": [
+        "Change the password on your account with the company and turn on two-step verification if offered.",
+        "Only trust updates on the company's official website or verified accounts listed on this page. The list of exposed data usually arrives days later.",
+        "Expect calls and messages that mention the incident by name. That alone does not make them genuine."
+      ],
+      "sources": []
+    },
+    {
+      "id": "gb-report-fraud",
+      "title": "If money is taken or your identity is used, report it to Report Fraud (or 101 in Scotland)",
+      "when": "ongoing",
+      "priority": 4,
+      "triggers": [
+        "*"
+      ],
+      "why": "Report Fraud replaced Action Fraud in December 2025 as the national reporting service for England, Wales and Northern Ireland. The reference number is what your bank and the credit agencies will ask for.",
+      "steps": [
+        "Report at reportfraud.police.uk or call 0300 123 2040. In Scotland, call Police Scotland on 101.",
+        "Tell your bank first if money has moved; reversals depend on speed.",
+        "Keep the crime reference number with your copy of the breach notice."
+      ],
+      "channel": {
+        "name": "Report Fraud (City of London Police)",
+        "url": "https://www.reportfraud.police.uk",
+        "phone": "0300 123 2040"
+      },
+      "sources": [
+        "https://www.gov.uk/government/news/report-fraud-new-service-from-city-of-london-police",
+        "https://www.techuk.org/insights/news/report-fraud-service-replaces-action-fraud-as-uk-s-official-fraud-reporting-portal"
+      ]
+    },
+    {
+      "id": "gb-ico-complaint",
+      "title": "If the company goes quiet, complain to the ICO",
+      "when": "ongoing",
+      "priority": 5,
+      "triggers": [
+        "*"
+      ],
+      "why": "Organisations must tell you about a breach likely to put you at high risk, without undue delay. The ICO expects you to raise it with the organisation first, then takes complaints.",
+      "steps": [
+        "Write to the company asking what happened to your data and what they are doing about it. Keep the reply, or note the silence.",
+        "Complain at ico.org.uk/make-a-complaint with your correspondence attached."
+      ],
+      "channel": {
+        "name": "ICO",
+        "url": "https://ico.org.uk/make-a-complaint/"
+      },
+      "sources": []
+    },
+    {
+      "id": "gb-watch-90-days",
+      "title": "Watch for the second wave for 90 days",
+      "when": "ongoing",
+      "priority": 6,
+      "triggers": [
+        "*"
+      ],
+      "why": "Leaked data is sold and resold. Scams peak in the first weeks and come back around paydays and holidays.",
+      "steps": [
+        "Read every transaction alert and query anything you don't recognise the same day.",
+        "Keep the breach notice, reference numbers and the dates you called people.",
+        "Warn anyone who shares the account or the phone line, especially older relatives; the calls will reach them too."
+      ],
+      "sources": []
+    }
+  ],
+  "scam_watch": {
+    "*": [
+      "A message naming the breach and asking you to 'secure your account' through a link, or to call a new number.",
+      "Calls from 'your bank's fraud team' saying your money must be moved to a safe account. Hang up, call 159."
+    ],
+    "phone": [
+      "A PAC or STAC text you didn't request, or your phone losing signal for no reason: someone is trying to move your number.",
+      "Calls already knowing your name and number, asking you to 'confirm' your date of birth, address or a code."
+    ],
+    "bank_account": [
+      "A 'safe account' call, often with a spoofed bank number on your screen.",
+      "New direct debits or small test payments you don't recognise."
+    ],
+    "date_of_birth": [
+      "Letters about credit applications, phone contracts or catalogue accounts you never made."
+    ],
+    "email": [
+      "Password reset emails you didn't request.",
+      "Emails using the breached company's branding from a different domain."
+    ],
+    "travel_booking": [
+      "Messages about 'your upcoming journey' that quote real booking details and ask you to pay a fee or re-enter card details."
+    ],
+    "health_records": [
+      "Calls about appointments, refunds or claims that quote real treatment details."
+    ]
+  },
+  "report_to": [
+    {
+      "name": "159",
+      "use_for": "Reaching your own bank when a call or message about your money looks wrong",
+      "phone": "159",
+      "url": "https://www.stopscamsuk.org.uk/159"
+    },
+    {
+      "name": "Report Fraud (City of London Police)",
+      "use_for": "Fraud and cyber crime in England, Wales and Northern Ireland",
+      "url": "https://www.reportfraud.police.uk",
+      "phone": "0300 123 2040",
+      "notes": "Replaced Action Fraud on 4 December 2025."
+    },
+    {
+      "name": "Police Scotland",
+      "use_for": "Fraud and cyber crime in Scotland",
+      "phone": "101"
+    },
+    {
+      "name": "NCSC Suspicious Email Reporting Service",
+      "use_for": "Phishing emails",
+      "email": "report@phishing.gov.uk"
+    },
+    {
+      "name": "7726",
+      "use_for": "Scam texts",
+      "sms": "7726"
+    },
+    {
+      "name": "Information Commissioner's Office",
+      "use_for": "Complaints about how an organisation handled your data",
+      "url": "https://ico.org.uk/make-a-complaint/"
+    },
+    {
+      "name": "Cifas",
+      "use_for": "Protective Registration against identity fraud",
+      "url": "https://www.cifas.org.uk/pr"
+    }
+  ]
+}

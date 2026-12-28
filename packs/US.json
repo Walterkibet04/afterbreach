@@ -1,0 +1,330 @@
+{
+  "country": "US",
+  "name": "United States",
+  "aliases": [
+    "USA",
+    "United States",
+    "US",
+    "America"
+  ],
+  "last_verified": "2026-12-27",
+  "notes": "Credit freezes are free at all three bureaus by federal law and are the single most useful step when a Social Security number or date of birth is out. All three big carriers now offer free SIM-swap and port-out locks, off by default. IdentityTheft.gov (FTC) produces a recovery plan and the affidavit businesses ask for.",
+  "actions": [
+    {
+      "id": "us-verify-notice",
+      "title": "Check the notice is real before you do anything it asks",
+      "when": "today",
+      "priority": 3,
+      "triggers": [
+        "*"
+      ],
+      "why": "Breach notices are copied by scammers within days. A genuine notice tells you what happened and may offer credit monitoring; it does not ask you to log in from a link, confirm card details or call a new number.",
+      "steps": [
+        "Do not call numbers or click links in the message. Use the company's website, your card, or your app.",
+        "A genuine offer of free credit monitoring comes with an enrollment code and a deadline; it never asks for a payment card to 'verify' you.",
+        "Forward scam texts to 7726 and phishing emails to reportphishing@apwg.org. Report scams at ReportFraud.ftc.gov."
+      ],
+      "channel": {
+        "name": "FTC",
+        "url": "https://reportfraud.ftc.gov",
+        "sms": "7726",
+        "email": "reportphishing@apwg.org"
+      },
+      "sources": [
+        "https://consumer.ftc.gov/node/297825"
+      ],
+      "kind": "verify_notice"
+    },
+    {
+      "id": "us-credit-freeze",
+      "title": "Freeze your credit at all three bureaus (free)",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "national_id",
+        "date_of_birth",
+        "drivers_license",
+        "passport",
+        "passport_partial",
+        "kyc_documents",
+        "tax_id",
+        "bank_account"
+      ],
+      "why": "A Social Security number with your name and date of birth is enough to open credit in your name. A freeze blocks new credit checks until you lift it, costs nothing, and does not affect your score. You have to do it at each bureau; they do not tell each other.",
+      "steps": [
+        "Equifax: equifax.com/personal/credit-report-services or 888-298-0045.",
+        "Experian: experian.com/freeze/center.html or 888-397-3742.",
+        "TransUnion: transunion.com/credit-freeze or 888-909-8872.",
+        "Keep the login details; you lift the freeze temporarily when you apply for credit yourself. If a freeze feels like too much, a free one-year fraud alert at any one bureau (they share it) is the lighter option."
+      ],
+      "channel": {
+        "name": "Credit bureaus",
+        "url": "https://www.identitytheft.gov",
+        "cost": "Free"
+      },
+      "sources": [
+        "https://www.thepennyhoarder.com/smart-money/freezing-your-credit/",
+        "https://www.washoecounty.gov/CABS/SV_CAB/2026/Files/Credit-Freezes-and-Fraud-Alerts.pdf",
+        "https://consumer.ftc.gov/node/297825"
+      ]
+    },
+    {
+      "id": "us-ssn-extra",
+      "title": "If your Social Security number was exposed: IRS IP PIN and a my Social Security account",
+      "when": "this_week",
+      "priority": 2,
+      "triggers": [
+        "national_id",
+        "tax_id",
+        "kyc_documents"
+      ],
+      "why": "Two frauds a credit freeze does not stop: a tax refund filed in your name, and a Social Security account opened in your name. Both have a free lock.",
+      "steps": [
+        "Get an Identity Protection PIN from the IRS at irs.gov/ippin. Returns filed without it are rejected.",
+        "Create your own account at ssa.gov/myaccount so nobody else can create one as you, and check your earnings record.",
+        "If you see misuse, report at IdentityTheft.gov; it generates the FTC Identity Theft Report and letters that creditors accept."
+      ],
+      "channel": {
+        "name": "IRS Identity Protection PIN",
+        "url": "https://www.irs.gov/ippin"
+      },
+      "sources": []
+    },
+    {
+      "id": "us-carrier-lock",
+      "title": "Turn on your carrier's SIM-swap and port-out locks",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "phone",
+        "national_id",
+        "date_of_birth",
+        "postal_address"
+      ],
+      "why": "With your number and name, plus whatever else leaked, the next step is moving your number to the fraudster's SIM to receive your bank codes. All three major carriers offer free locks; they are off by default.",
+      "steps": [
+        "AT&T: Wireless Account Lock in the myAT&T app (Services > Mobile Security). One toggle blocks SIM/eSIM changes, number transfers, upgrades and billing changes. AT&T says it will never call or text you to turn it off.",
+        "Verizon: in the My Verizon app under Security, turn on BOTH SIM Protection (blocks SIM/device changes) and Number Lock (blocks transfers). One without the other leaves a gap.",
+        "T-Mobile: in the T-Life app or T-Mobile.com, turn on BOTH SIM Protection and Port Out Protection.",
+        "Other carriers: ask for an account PIN and a port freeze. Move bank two-factor codes to an authenticator app where you can."
+      ],
+      "sources": [
+        "https://www.whistleout.com/CellPhones/News/fcc-stop-sim-swap-scams",
+        "https://www.verizon.com/support/knowledge-base-309293",
+        "https://www.macrumors.com/2025/07/01/account-lock-sim-swapping/"
+      ]
+    },
+    {
+      "id": "us-bank-call",
+      "title": "Tell your bank or card issuer your details were in a breach",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "bank_account",
+        "payment_card_partial",
+        "payment_card_full",
+        "financial_transactions",
+        "kyc_documents"
+      ],
+      "why": "Issuers can reissue cards, flag the account, and tighten verification. Card networks limit your liability for unauthorized charges, but only if you report promptly. Routing and account numbers can be used for unauthorized ACH debits, which are harder to notice.",
+      "steps": [
+        "Call the number on the back of your card or in the official app, not one from the notice.",
+        "Ask for a fraud flag, extra verification on phone requests, and alerts on every transaction. If card numbers were exposed, ask for a new card.",
+        "If routing and account numbers were exposed, ask about ACH blocks or a new account number, and consider a ChexSystems security freeze so new bank accounts can't be opened in your name.",
+        "Review the last 90 days of statements for small test charges."
+      ],
+      "script": "My name is [name]. My details were exposed in the [company] data breach reported on [date]. Please put a fraud flag on my account, add verification to phone requests, and turn on transaction alerts. [If cards:] Please reissue my card.",
+      "sources": []
+    },
+    {
+      "id": "us-passwords",
+      "title": "Change that password everywhere you reused it",
+      "when": "today",
+      "priority": 1,
+      "triggers": [
+        "password_hashed",
+        "password_plaintext",
+        "security_qna",
+        "internal_credentials"
+      ],
+      "why": "A leaked email-and-password pair is tried against every major site within hours. Hashed passwords buy time, not safety.",
+      "steps": [
+        "Change it on the breached account, then on every account with the same or a similar password. Email first, then banking, then shopping.",
+        "Use a different password per account; a password manager or your phone's built-in one does the remembering.",
+        "Turn on two-step verification, preferably an authenticator app or passkeys rather than SMS."
+      ],
+      "sources": []
+    },
+    {
+      "id": "us-email-lockdown",
+      "title": "Lock down the email account itself",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "email",
+        "password_hashed",
+        "password_plaintext"
+      ],
+      "why": "Your email resets every other password. If it goes, everything else follows.",
+      "steps": [
+        "Turn on two-step verification for the email account.",
+        "Check recovery phone and email are yours; look for forwarding rules or filters you did not create.",
+        "Sign out all other sessions from the security page."
+      ],
+      "sources": []
+    },
+    {
+      "id": "us-health-records",
+      "title": "Medical data: watch your Explanation of Benefits and know your HIPAA rights",
+      "when": "this_week",
+      "priority": 2,
+      "triggers": [
+        "health_records",
+        "insurance_details"
+      ],
+      "why": "Medical identity theft shows up as claims for care you never received, which can also corrupt your medical record. Health data can't be reset, so the protection is monitoring and the complaint route.",
+      "steps": [
+        "Read every Explanation of Benefits from your insurer and query any provider, date or service you don't recognize.",
+        "Ask the provider in writing what was exposed and request an accounting of disclosures. Ask for a copy of your record if you suspect it has been altered.",
+        "If the provider mishandles it, file a complaint with HHS Office for Civil Rights at hhs.gov/ocr. Report identity misuse at IdentityTheft.gov."
+      ],
+      "channel": {
+        "name": "HHS Office for Civil Rights",
+        "url": "https://www.hhs.gov/ocr/complaints"
+      },
+      "sources": []
+    },
+    {
+      "id": "us-passport",
+      "title": "Passport details: watch, don't replace",
+      "when": "this_week",
+      "priority": 3,
+      "triggers": [
+        "passport",
+        "passport_partial"
+      ],
+      "why": "A passport number alone is rarely enough to impersonate you, and the State Department does not freeze numbers. The useful controls are the credit freeze and watching for new accounts.",
+      "steps": [
+        "Do the credit freeze above; that is the control that matters for identity documents.",
+        "You only need to report a passport at travel.state.gov if the physical book is lost or stolen.",
+        "If you see your identity misused, report at IdentityTheft.gov and keep the breach notice with the report."
+      ],
+      "sources": []
+    },
+    {
+      "id": "us-not-disclosed",
+      "title": "Nothing disclosed yet: protect the account and watch the official channel",
+      "when": "today",
+      "priority": 2,
+      "triggers": [
+        "not_disclosed"
+      ],
+      "why": "Until the company says what was taken, assume your contact details are out, because that is what the phishing wave uses. State breach laws and HIPAA set notification clocks, so the detail usually arrives in weeks.",
+      "steps": [
+        "Change the password on your account with the company and turn on two-step verification if offered.",
+        "Only trust updates on the company's official website or verified accounts listed on this page.",
+        "Expect calls and messages that mention the incident by name. That alone does not make them genuine."
+      ],
+      "sources": []
+    },
+    {
+      "id": "us-identitytheft-gov",
+      "title": "If your identity is misused, start at IdentityTheft.gov",
+      "when": "ongoing",
+      "priority": 4,
+      "triggers": [
+        "*"
+      ],
+      "why": "The FTC site builds a personal recovery plan, produces the Identity Theft Report and pre-filled letters that banks, bureaus and debt collectors accept, and tracks what you've done.",
+      "steps": [
+        "Report at IdentityTheft.gov and follow the plan it generates.",
+        "For losses from an online crime, also file at ic3.gov (FBI). Your state attorney general's office handles state breach-law complaints.",
+        "Keep the breach notice, reference numbers and dates of every call."
+      ],
+      "channel": {
+        "name": "IdentityTheft.gov",
+        "url": "https://www.identitytheft.gov"
+      },
+      "sources": [
+        "https://consumer.ftc.gov/node/297825"
+      ]
+    },
+    {
+      "id": "us-watch-90-days",
+      "title": "Watch for the second wave for 90 days",
+      "when": "ongoing",
+      "priority": 6,
+      "triggers": [
+        "*"
+      ],
+      "why": "Leaked data is sold and resold. Scams peak in the first weeks and come back around tax season and holidays.",
+      "steps": [
+        "Read every transaction alert and query anything you don't recognize the same day.",
+        "Pull your free credit reports at annualcreditreport.com now and again in three months.",
+        "Warn anyone who shares the account or the phone plan; the calls will reach them too."
+      ],
+      "sources": []
+    }
+  ],
+  "scam_watch": {
+    "*": [
+      "A message naming the breach and asking you to 'secure your account' through a link, or to enroll in 'free monitoring' by entering a card number.",
+      "Calls from 'the fraud department' saying your money must be moved or a 'refund' processed. Hang up and call the number on your card."
+    ],
+    "phone": [
+      "Your phone drops to 'SOS' or no service for no reason, or your carrier texts about a SIM change you didn't request. Call the carrier from another phone immediately.",
+      "Calls already knowing your name and number asking you to 'confirm' your SSN, date of birth or a code."
+    ],
+    "national_id": [
+      "Letters about credit cards, loans or benefits you never applied for; an IRS notice that a return was already filed in your name.",
+      "Collection calls for debts you don't recognize."
+    ],
+    "bank_account": [
+      "Small ACH debits or test charges, then larger ones.",
+      "A 'bank' call with a spoofed number on your screen asking you to move money to a safe account."
+    ],
+    "health_records": [
+      "Explanation of Benefits for care you didn't receive; calls about a 'refund' or 'test result' quoting real details."
+    ],
+    "email": [
+      "Password reset emails you didn't request.",
+      "Emails using the breached company's branding from a different domain."
+    ]
+  },
+  "report_to": [
+    {
+      "name": "IdentityTheft.gov (FTC)",
+      "use_for": "Identity theft recovery plan and Identity Theft Report",
+      "url": "https://www.identitytheft.gov"
+    },
+    {
+      "name": "ReportFraud.ftc.gov",
+      "use_for": "Scams and phishing",
+      "url": "https://reportfraud.ftc.gov"
+    },
+    {
+      "name": "FBI IC3",
+      "use_for": "Online crime with financial loss",
+      "url": "https://www.ic3.gov"
+    },
+    {
+      "name": "7726",
+      "use_for": "Scam texts (forward them)",
+      "sms": "7726"
+    },
+    {
+      "name": "HHS Office for Civil Rights",
+      "use_for": "Mishandled health data (HIPAA)",
+      "url": "https://www.hhs.gov/ocr/complaints"
+    },
+    {
+      "name": "FCC",
+      "use_for": "Carrier failures around SIM swaps and port-outs",
+      "url": "https://consumercomplaints.fcc.gov"
+    },
+    {
+      "name": "Your state attorney general",
+      "use_for": "State breach-notification law complaints"
+    }
+  ]
+}
