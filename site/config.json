@@ -1,8 +1,8 @@
 {
   "_about": "Site-level settings read by scripts/build-site.js. SITE_URL in the environment overrides site_url.",
   "site_name": "AfterBreach",
-  "site_url": "",
-  "repo_url": "",
+  "site_url": "https://walterkibet04.github.io/afterbreach",
+  "repo_url": "https://github.com/Walterkibet04/afterbreach",
   "contact_email": "",
   "data_license": "CC BY 4.0",
   "code_license": "MIT"
