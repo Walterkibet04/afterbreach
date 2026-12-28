@@ -1,0 +1,226 @@
+{
+  "title": "AfterBreach: breach notice check and response plan",
+  "description": "Name the breach (an incident id from the record, or the organisation), say where the reader lives, and optionally paste the notice they received. The result is a plan for today, this week and the next 90 days with that country's real phone numbers and regulators, plus a verdict on the notice.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "incident": {
+      "title": "Incident id",
+      "type": "string",
+      "description": "An id from the incident record, for example 2026-12-vodafone-uk. Leave empty to match by organisation name instead. Tick 'List incidents' to get the ids.",
+      "editor": "textfield",
+      "nullable": true
+    },
+    "organisation": {
+      "title": "Organisation",
+      "type": "string",
+      "description": "The organisation that was breached, for example 'Vodafone' or 'eCitizen'. Matched against the record first; if it is not on file, a plan is built from the fields below.",
+      "editor": "textfield",
+      "nullable": true
+    },
+    "country": {
+      "title": "Where the reader lives",
+      "type": "string",
+      "description": "The steps, phone numbers and regulators change with this. 'Same as the organisation' uses the breached organisation's country, or a generic plan for one not on file.",
+      "editor": "select",
+      "default": "AUTO",
+      "enum": [
+        "AUTO",
+        "AU",
+        "BD",
+        "BE",
+        "CA",
+        "FR",
+        "DE",
+        "IN",
+        "KE",
+        "NL",
+        "SG",
+        "KR",
+        "GB",
+        "US",
+        "GENERIC"
+      ],
+      "enumTitles": [
+        "Same as the organisation",
+        "Australia",
+        "Bangladesh",
+        "Belgium",
+        "Canada",
+        "France",
+        "Germany",
+        "India",
+        "Kenya",
+        "Netherlands",
+        "Singapore",
+        "South Korea",
+        "United Kingdom",
+        "United States",
+        "Another country (generic plan)"
+      ]
+    },
+    "lang": {
+      "title": "Language",
+      "type": "string",
+      "description": "Language of the plan, labels and verdict.",
+      "editor": "select",
+      "default": "en",
+      "enum": [
+        "en",
+        "sw"
+      ],
+      "enumTitles": [
+        "English",
+        "Kiswahili"
+      ]
+    },
+    "notice": {
+      "title": "Notice text",
+      "type": "string",
+      "description": "Paste the email, SMS or letter the reader received. It is compared with the organisation's real domains and checked for the marks of a scam. Nothing is stored.",
+      "editor": "textarea",
+      "nullable": true
+    },
+    "noticeUrl": {
+      "title": "Notice URL",
+      "type": "string",
+      "description": "Or the address of a page or message to fetch and check. The address itself is part of the check.",
+      "editor": "textfield",
+      "nullable": true
+    },
+    "domain": {
+      "title": "Organisation's real domain",
+      "type": "string",
+      "description": "Only for an organisation not on file: its real website, for example acmesacco.co.ke. Used to judge the links and sender in the notice.",
+      "editor": "textfield",
+      "nullable": true
+    },
+    "sector": {
+      "title": "Kind of organisation",
+      "type": "string",
+      "description": "Only for an organisation not on file.",
+      "editor": "select",
+      "default": "other",
+      "enum": [
+        "finance",
+        "crypto",
+        "telecom",
+        "healthcare",
+        "government",
+        "education",
+        "retail",
+        "transport",
+        "insurance",
+        "postal",
+        "technology",
+        "energy",
+        "media",
+        "other"
+      ],
+      "enumTitles": [
+        "Bank / financial services",
+        "Crypto exchange",
+        "Telecom",
+        "Healthcare",
+        "Government",
+        "University / school",
+        "Retailer",
+        "Transport",
+        "Insurer",
+        "Postal service",
+        "Technology company",
+        "Energy",
+        "Media",
+        "Organisation"
+      ]
+    },
+    "dataTypes": {
+      "title": "What was exposed",
+      "type": "array",
+      "description": "Only for an organisation not on file: the kinds of data the notice says were involved. Leave empty if it does not say.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "name",
+          "email",
+          "phone",
+          "postal_address",
+          "date_of_birth",
+          "national_id",
+          "passport",
+          "passport_partial",
+          "drivers_license",
+          "tax_id",
+          "bank_account",
+          "payment_card_partial",
+          "payment_card_full",
+          "password_hashed",
+          "password_plaintext",
+          "security_qna",
+          "account_number",
+          "loyalty_number",
+          "customer_number",
+          "health_records",
+          "insurance_details",
+          "employment_details",
+          "travel_booking",
+          "financial_transactions",
+          "kyc_documents",
+          "email_contents",
+          "internal_credentials",
+          "gift_voucher",
+          "purchase_history",
+          "ip_or_device",
+          "other"
+        ],
+        "enumTitles": [
+          "Name",
+          "Email address",
+          "Phone number",
+          "Home or postal address",
+          "Date of birth",
+          "National ID or Social Security number",
+          "Passport number",
+          "Part of a passport number",
+          "Driving licence details",
+          "Tax number",
+          "Bank account details (account number, sort code, IBAN)",
+          "Part of a payment card number",
+          "Full payment card number",
+          "Password (scrambled/hashed)",
+          "Password (readable)",
+          "Security questions and answers",
+          "Customer account number",
+          "Loyalty card number",
+          "Customer number",
+          "Health or medical records",
+          "Insurance details",
+          "Employment details",
+          "Travel booking details",
+          "Transaction or statement data",
+          "Identity documents uploaded for verification (KYC)",
+          "Contents of emails",
+          "Staff logins",
+          "Gift voucher details",
+          "Purchase history",
+          "IP address or device details",
+          "Other data (see notes)"
+        ]
+      },
+      "nullable": true
+    },
+    "includeRenderings": {
+      "title": "Include text renderings",
+      "type": "boolean",
+      "description": "Add the plan as Markdown, plain text and a short shareable message to the JSON result.",
+      "default": true
+    },
+    "listIncidents": {
+      "title": "List incidents instead",
+      "type": "boolean",
+      "description": "Ignore the fields above and output every incident on file with its id, status, what was exposed and page link.",
+      "default": false
+    }
+  }
+}

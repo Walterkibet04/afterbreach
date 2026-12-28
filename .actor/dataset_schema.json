@@ -1,0 +1,59 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Plans",
+      "transformation": {
+        "fields": [
+          "incident.name",
+          "incident.status_label",
+          "country.name",
+          "query.matched_by",
+          "notice_check.verdict",
+          "notice_check.headline",
+          "incident.page_url"
+        ],
+        "flatten": [
+          "incident",
+          "country",
+          "query",
+          "notice_check"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "incident.name": {
+            "label": "Organisation",
+            "format": "text"
+          },
+          "incident.status_label": {
+            "label": "Status",
+            "format": "text"
+          },
+          "country.name": {
+            "label": "Country",
+            "format": "text"
+          },
+          "query.matched_by": {
+            "label": "Matched by",
+            "format": "text"
+          },
+          "notice_check.verdict": {
+            "label": "Notice verdict",
+            "format": "text"
+          },
+          "notice_check.headline": {
+            "label": "Verdict in words",
+            "format": "text"
+          },
+          "incident.page_url": {
+            "label": "Plan page",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

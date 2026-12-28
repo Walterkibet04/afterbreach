@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "afterbreach",
+  "title": "AfterBreach: breach notice check and response plan",
+  "description": "Was your data in a breach? Is the notice real? What should you do, in your country? Pass an incident or an organisation, a country and optionally the notice; get a plan with real phone numbers and regulators, and a verdict on the notice.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "usesStandbyMode": true,
+  "webServerSchema": "./web_server_openapi.json",
+  "defaultRunOptions": {
+    "memoryMbytes": 256,
+    "timeoutSecs": 120
+  }
+}

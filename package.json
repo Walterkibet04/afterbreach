@@ -15,10 +15,16 @@
     "check": "npm run validate && npm test && npm run build",
     "ingest": "node scripts/ingest.js",
     "ingest:dry": "node scripts/ingest.js --dry",
-    "review": "node scripts/review.js"
+    "review": "node scripts/review.js",
+    "start": "node actor/main.js",
+    "actor:schema": "node scripts/actor-schema.js",
+    "actor:serve": "APIFY_META_ORIGIN=STANDBY ACTOR_WEB_SERVER_PORT=4321 node actor/main.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.15"
+  },
+  "dependencies": {
+    "apify": "^4.0.0"
   },
   "devDependencies": {
     "ajv": "^8.17.1",

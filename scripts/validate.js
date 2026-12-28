@@ -92,6 +92,13 @@ for (const [f, pack] of Object.entries(packsByFile)) {
   if (pack.last_verified !== base.last_verified) fail(`${f}: last_verified should match ${pack.country}.json (${base.last_verified})`);
 }
 
+// --- Actor input schema must match the data (regenerate with: npm run actor:schema)
+{
+  const { buildInputSchema } = await import("./actor-schema.js");
+  const onDisk = readFileSync(join(root, ".actor/input_schema.json"), "utf8");
+  if (onDisk.trim() !== JSON.stringify(buildInputSchema(), null, 2)) fail(".actor/input_schema.json is out of date with the packs, data types or languages: run npm run actor:schema");
+}
+
 // --- report ----------------------------------------------------------------
 const byStatus = incidents.reduce((m, i) => ((m[i.status] = (m[i.status] ?? 0) + 1), m), {});
 console.log(`incidents: ${incidents.length} (${Object.entries(byStatus).map(([k, v]) => `${k} ${v}`).join(", ")})`);

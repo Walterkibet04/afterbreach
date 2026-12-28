@@ -1,0 +1,854 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AfterBreach",
+    "version": "0.1",
+    "description": "Was your data in a breach? Is the notice real? What should you do, in your country? Every endpoint answers from the same incident record and country packs as the site."
+  },
+  "paths": {
+    "/plan": {
+      "get": {
+        "summary": "Plan for an incident or organisation and a country, with an optional notice check",
+        "operationId": "getPlan",
+        "parameters": [
+          {
+            "name": "incident",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Incident id from the record, e.g. 2026-12-vodafone-uk. Either this or org."
+          },
+          {
+            "name": "org",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Organisation name, matched against the record; unknown names get a plan built from domain, sector and types."
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AUTO",
+                "AU",
+                "BD",
+                "BE",
+                "CA",
+                "FR",
+                "DE",
+                "IN",
+                "KE",
+                "NL",
+                "SG",
+                "KR",
+                "GB",
+                "US",
+                "GENERIC"
+              ]
+            },
+            "description": "Where the reader lives. AUTO (default) = the organisation's country, or GENERIC."
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "sw"
+              ],
+              "default": "en"
+            },
+            "description": "Language of the plan and verdict."
+          },
+          {
+            "name": "notice",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Short notice text to check (use POST for long text)."
+          },
+          {
+            "name": "noticeUrl",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "A page or message to fetch and check."
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "For an organisation not on file: its real domain."
+          },
+          {
+            "name": "sector",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "For an organisation not on file: finance, telecom, government, retail, ..."
+          },
+          {
+            "name": "types",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "For an organisation not on file: comma-separated data types, e.g. national_id,phone."
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "markdown",
+                "text",
+                "share"
+              ],
+              "default": "json"
+            },
+            "description": "json (full result), markdown or text (the plan), share (a short message with the link)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The plan (JSON by default; text/markdown or text/plain with format=)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "incident": {
+                      "type": "object",
+                      "description": "Name, status, what was exposed and its basis, sources, page link"
+                    },
+                    "country": {
+                      "type": "object",
+                      "description": "Pack used, whether it fell back to the generic pack, last verification date"
+                    },
+                    "caveats": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "notice_check": {
+                      "type": "object",
+                      "nullable": true,
+                      "description": "verdict (likely_scam | unclear | nothing_wrong_found), headline, reasons, domains"
+                    },
+                    "verify": {
+                      "type": "object",
+                      "description": "The organisation's real domains and how to tell a genuine notice"
+                    },
+                    "plan": {
+                      "type": "object",
+                      "description": "sections (today, this week, next 90 days) with actions, channels and scripts; scam_watch; report_to"
+                    },
+                    "markdown": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "share_text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "The same, with the fields in a JSON body (for long notice text)",
+        "operationId": "postPlan",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "incident": {
+                    "type": "string"
+                  },
+                  "organisation": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string",
+                    "enum": [
+                      "AUTO",
+                      "AU",
+                      "BD",
+                      "BE",
+                      "CA",
+                      "FR",
+                      "DE",
+                      "IN",
+                      "KE",
+                      "NL",
+                      "SG",
+                      "KR",
+                      "GB",
+                      "US",
+                      "GENERIC"
+                    ]
+                  },
+                  "lang": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "sw"
+                    ]
+                  },
+                  "notice": {
+                    "type": "string"
+                  },
+                  "noticeUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "domain": {
+                    "type": "string"
+                  },
+                  "sector": {
+                    "type": "string"
+                  },
+                  "dataTypes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "name",
+                        "email",
+                        "phone",
+                        "postal_address",
+                        "date_of_birth",
+                        "national_id",
+                        "passport",
+                        "passport_partial",
+                        "drivers_license",
+                        "tax_id",
+                        "bank_account",
+                        "payment_card_partial",
+                        "payment_card_full",
+                        "password_hashed",
+                        "password_plaintext",
+                        "security_qna",
+                        "account_number",
+                        "loyalty_number",
+                        "customer_number",
+                        "health_records",
+                        "insurance_details",
+                        "employment_details",
+                        "travel_booking",
+                        "financial_transactions",
+                        "kyc_documents",
+                        "email_contents",
+                        "internal_credentials",
+                        "gift_voucher",
+                        "purchase_history",
+                        "ip_or_device",
+                        "other"
+                      ]
+                    }
+                  },
+                  "includeRenderings": {
+                    "type": "boolean"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "markdown",
+                      "text",
+                      "share"
+                    ]
+                  }
+                },
+                "example": {
+                  "organisation": "Vodafone",
+                  "country": "KE",
+                  "lang": "en",
+                  "notice": "Dear customer, confirm your details at http://vodafone-uk-secure.com within 24 hours or your line will be suspended."
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The plan (JSON by default; text/markdown or text/plain with format=)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "incident": {
+                      "type": "object",
+                      "description": "Name, status, what was exposed and its basis, sources, page link"
+                    },
+                    "country": {
+                      "type": "object",
+                      "description": "Pack used, whether it fell back to the generic pack, last verification date"
+                    },
+                    "caveats": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "notice_check": {
+                      "type": "object",
+                      "nullable": true,
+                      "description": "verdict (likely_scam | unclear | nothing_wrong_found), headline, reasons, domains"
+                    },
+                    "verify": {
+                      "type": "object",
+                      "description": "The organisation's real domains and how to tell a genuine notice"
+                    },
+                    "plan": {
+                      "type": "object",
+                      "description": "sections (today, this week, next 90 days) with actions, channels and scripts; scam_watch; report_to"
+                    },
+                    "markdown": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "share_text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/check": {
+      "get": {
+        "summary": "Check a notice: is it genuine? The plan comes with it",
+        "operationId": "checkNotice",
+        "parameters": [
+          {
+            "name": "incident",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Incident id from the record, e.g. 2026-12-vodafone-uk. Either this or org."
+          },
+          {
+            "name": "org",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Organisation name, matched against the record; unknown names get a plan built from domain, sector and types."
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AUTO",
+                "AU",
+                "BD",
+                "BE",
+                "CA",
+                "FR",
+                "DE",
+                "IN",
+                "KE",
+                "NL",
+                "SG",
+                "KR",
+                "GB",
+                "US",
+                "GENERIC"
+              ]
+            },
+            "description": "Where the reader lives. AUTO (default) = the organisation's country, or GENERIC."
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "sw"
+              ],
+              "default": "en"
+            },
+            "description": "Language of the plan and verdict."
+          },
+          {
+            "name": "notice",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Short notice text to check (use POST for long text)."
+          },
+          {
+            "name": "noticeUrl",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "A page or message to fetch and check."
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "For an organisation not on file: its real domain."
+          },
+          {
+            "name": "sector",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "For an organisation not on file: finance, telecom, government, retail, ..."
+          },
+          {
+            "name": "types",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "For an organisation not on file: comma-separated data types, e.g. national_id,phone."
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "markdown",
+                "text",
+                "share"
+              ],
+              "default": "json"
+            },
+            "description": "json (full result), markdown or text (the plan), share (a short message with the link)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The plan (JSON by default; text/markdown or text/plain with format=)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "incident": {
+                      "type": "object",
+                      "description": "Name, status, what was exposed and its basis, sources, page link"
+                    },
+                    "country": {
+                      "type": "object",
+                      "description": "Pack used, whether it fell back to the generic pack, last verification date"
+                    },
+                    "caveats": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "notice_check": {
+                      "type": "object",
+                      "nullable": true,
+                      "description": "verdict (likely_scam | unclear | nothing_wrong_found), headline, reasons, domains"
+                    },
+                    "verify": {
+                      "type": "object",
+                      "description": "The organisation's real domains and how to tell a genuine notice"
+                    },
+                    "plan": {
+                      "type": "object",
+                      "description": "sections (today, this week, next 90 days) with actions, channels and scripts; scam_watch; report_to"
+                    },
+                    "markdown": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "share_text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Check a notice sent in the body",
+        "operationId": "checkNoticePost",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "incident": {
+                    "type": "string"
+                  },
+                  "organisation": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string",
+                    "enum": [
+                      "AUTO",
+                      "AU",
+                      "BD",
+                      "BE",
+                      "CA",
+                      "FR",
+                      "DE",
+                      "IN",
+                      "KE",
+                      "NL",
+                      "SG",
+                      "KR",
+                      "GB",
+                      "US",
+                      "GENERIC"
+                    ]
+                  },
+                  "lang": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "sw"
+                    ]
+                  },
+                  "notice": {
+                    "type": "string"
+                  },
+                  "noticeUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "domain": {
+                    "type": "string"
+                  },
+                  "sector": {
+                    "type": "string"
+                  },
+                  "dataTypes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "name",
+                        "email",
+                        "phone",
+                        "postal_address",
+                        "date_of_birth",
+                        "national_id",
+                        "passport",
+                        "passport_partial",
+                        "drivers_license",
+                        "tax_id",
+                        "bank_account",
+                        "payment_card_partial",
+                        "payment_card_full",
+                        "password_hashed",
+                        "password_plaintext",
+                        "security_qna",
+                        "account_number",
+                        "loyalty_number",
+                        "customer_number",
+                        "health_records",
+                        "insurance_details",
+                        "employment_details",
+                        "travel_booking",
+                        "financial_transactions",
+                        "kyc_documents",
+                        "email_contents",
+                        "internal_credentials",
+                        "gift_voucher",
+                        "purchase_history",
+                        "ip_or_device",
+                        "other"
+                      ]
+                    }
+                  },
+                  "includeRenderings": {
+                    "type": "boolean"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "markdown",
+                      "text",
+                      "share"
+                    ]
+                  }
+                },
+                "example": {
+                  "organisation": "Vodafone",
+                  "country": "KE",
+                  "lang": "en",
+                  "notice": "Dear customer, confirm your details at http://vodafone-uk-secure.com within 24 hours or your line will be suspended."
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The plan (JSON by default; text/markdown or text/plain with format=)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "incident": {
+                      "type": "object",
+                      "description": "Name, status, what was exposed and its basis, sources, page link"
+                    },
+                    "country": {
+                      "type": "object",
+                      "description": "Pack used, whether it fell back to the generic pack, last verification date"
+                    },
+                    "caveats": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "notice_check": {
+                      "type": "object",
+                      "nullable": true,
+                      "description": "verdict (likely_scam | unclear | nothing_wrong_found), headline, reasons, domains"
+                    },
+                    "verify": {
+                      "type": "object",
+                      "description": "The organisation's real domains and how to tell a genuine notice"
+                    },
+                    "plan": {
+                      "type": "object",
+                      "description": "sections (today, this week, next 90 days) with actions, channels and scripts; scam_watch; report_to"
+                    },
+                    "markdown": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "share_text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/incidents": {
+      "get": {
+        "summary": "Every incident on file: id, name, status, what was exposed, page link",
+        "operationId": "listIncidents",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "sw"
+              ],
+              "default": "en"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The catalogue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "incidents": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
