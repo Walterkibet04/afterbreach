@@ -75,10 +75,11 @@ function applyPageStrings(lang, vars) {
     const tpl = S.page[el.dataset.i18nPlaceholder];
     if (tpl) el.placeholder = tpl;
   }
-  for (const t of document.querySelectorAll(".seg button[role=tab][data-country]")) {
+  for (const t of document.querySelectorAll(".seg button[role=tab][data-country], select.country-select option[data-country]")) {
     const code = t.dataset.country;
     t.textContent = code === "GENERIC" ? S.page.another_country : (S.COUNTRY_NAME[code] ?? t.textContent);
   }
+  for (const el of document.querySelectorAll(".seg[role=tablist], select.country-select")) el.setAttribute("aria-label", S.page.country_select);
 }
 
 /** Send button plus a WhatsApp link. The button uses the share sheet where there is one, otherwise copies the message. */
@@ -192,6 +193,8 @@ function renderPlanInto(mount, plan, storageKey) {
 /** Segmented control with arrow-key support. onChange(code) is called on selection. */
 function setupTabs(container, initial, onChange) {
   const tabs = [...container.querySelectorAll("button[role=tab]")];
+  // the same choice as a <select> for narrow screens, where fourteen tabs would fill the viewport
+  const picker = container.nextElementSibling && container.nextElementSibling.matches("select.country-select") ? container.nextElementSibling : null;
   let current = tabs.some((t) => t.dataset.country === initial) ? initial : tabs[0].dataset.country;
   function select(code, focus) {
     current = code;
@@ -201,8 +204,10 @@ function setupTabs(container, initial, onChange) {
       t.tabIndex = on ? 0 : -1;
       if (on && focus) t.focus();
     }
+    if (picker && picker.value !== code) picker.value = code;
     onChange(code);
   }
+  if (picker) picker.addEventListener("change", () => select(picker.value, false));
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => select(t.dataset.country, false));
     t.addEventListener("keydown", (e) => {

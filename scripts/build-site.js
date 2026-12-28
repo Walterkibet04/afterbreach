@@ -11,8 +11,8 @@ import { readFileSync, readdirSync, mkdirSync, writeFileSync, rmSync } from "nod
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { summarizeIncident, DATA_TYPE_LABEL, NOT_EXPOSED_LABEL, STATUS_LABEL, EXPOSURE_BASIS_WORDING, SECTOR_LABEL, noticeSentence, formatDate, exposedTypes, countryName } from "../lib/plan.js";
-import { incidentHeadHtml, incidentTitle } from "../lib/page-html.js";
-import { strings, LANGS } from "../lib/i18n.js";
+import { incidentHeadHtml, incidentTitle, slimRow, indexRowHtml, claimRowHtml, packListText } from "../lib/page-html.js";
+import { strings, LANGS, fill } from "../lib/i18n.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
@@ -34,6 +34,7 @@ const clientCode = ["lib/i18n.js", "lib/plan.js", "lib/verify-notice.js", "lib/p
   .join("\n\n");
 const P = strings("en").page;
 
+const js = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const publishable = (i) => i.victim.named && i.status !== "claimed" && i.status !== "disputed";
 const COUNTRY_TABS = [["KE", "Kenya"], ["GB", "United Kingdom"], ["US", "United States"], ["CA", "Canada"], ["AU", "Australia"], ["IN", "India"], ["SG", "Singapore"], ["BD", "Bangladesh"], ["FR", "France"], ["DE", "Germany"], ["NL", "Netherlands"], ["BE", "Belgium"], ["KR", "South Korea"], ["GENERIC", "Another country"]];
@@ -96,72 +97,88 @@ function chips(types, muted = false) {
   return `<ul class="chips${muted ? " muted" : ""}">${types.map((t) => `<li>${esc(label(t))}</li>`).join("")}</ul>`;
 }
 
+
+/** Country tabs for wide screens plus a select for phones; app.js keeps the two in step. */
+function countryPicker(selected) {
+  return `<div class="seg" role="tablist" aria-label="${esc(P.country_select)}">
+      ${COUNTRY_TABS.map(([c, n]) => `<button type="button" role="tab" data-country="${c}" aria-selected="${c === selected}">${esc(n)}</button>`).join("")}
+    </div>
+    <select class="country-select" aria-label="${esc(P.country_select)}">${COUNTRY_TABS.map(([c, n]) => `<option value="${c}" data-country="${c}"${c === selected ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>`;
+}
+
 // ---------------------------------------------------------------- index page
 function indexPage() {
-  const live = incidents.filter(publishable).sort((a, b) => b.timeline.first_public.localeCompare(a.timeline.first_public));
-  const claims = incidents.filter((i) => !publishable(i));
-  const rows = live.map((i) => {
-    const s = summarizeIncident(i);
-    const ex = exposedTypes(i);
-    const hay = [i.victim.name, ...(i.victim.aliases ?? []), s.sector, s.country, ...s.countries_affected, ...ex.map((t) => DATA_TYPE_LABEL[t] ?? t)].join(" ").toLowerCase();
-    return `<li class="row" data-hay="${esc(hay)}">
-      <a class="row-link" href="incidents/${i.id}.html">
-        <div class="row-head"><h3>${esc(i.victim.name)}</h3>${statusBadge(i.status)}</div>
-        <p class="meta">${esc(s.sector)} · ${esc(s.country)} · first reported ${formatDate(i.timeline.first_public)}${s.people_affected ? ` · ${esc(s.people_affected)}` : ""}${s.tool ? ` · tool: ${esc(s.tool)}` : ""}</p>
-        ${chips(ex)}
-      </a></li>`;
-  }).join("\n");
-  const claimRows = claims.map((i) => `<li class="row quiet">
-      <div class="row-head"><h3>${esc(i.victim.name)}</h3>${statusBadge(i.status)}</div>
-      <p class="meta">${esc(i.exposure.notes ?? "")}</p>
-    </li>`).join("\n");
+  const live = incidents.filter(publishable).sort((a, b) => b.timeline.first_public.localeCompare(a.timeline.first_public)).map(slimRow);
+  const claims = incidents.filter((i) => !publishable(i)).map(slimRow);
+  const rows = live.map((r) => indexRowHtml(r, "en")).join("\n");
+  const claimRows = claims.map((r) => claimRowHtml(r, "en")).join("\n");
+  const t = (key, tag = "span", extra = "") => `<${tag} data-i18n="${key}"${extra}>${esc(P[key])}</${tag}>`;
   const body = `
 <section class="hero">
-  <p class="eyebrow">For the people whose data it was</p>
-  <h1>Your data was in a breach. Here is exactly what to do.</h1>
-  <p class="lede">Find the incident, pick your country, and you get a plan built from what was actually exposed, with the real phone numbers, and a check of whether the notice you received is genuine. Every incident shows its sources and whether it is confirmed, reported or just a claim.</p>
+  ${t("idx_eyebrow", "p", ' class="eyebrow"')}
+  ${t("idx_h1", "h1")}
+  ${t("idx_lede", "p", ' class="lede"')}
   <div class="search">
-    <label for="q" class="visually-hidden">Search incidents</label>
-    <input id="q" type="search" placeholder="Search by company, country or what leaked (e.g. Eurostar, Kenya, passport)" autocomplete="off">
+    <label for="q" class="visually-hidden" data-i18n="idx_search_label">${esc(P.idx_search_label)}</label>
+    <input id="q" type="search" placeholder="${esc(P.idx_search_ph)}" data-i18n-placeholder="idx_search_ph" autocomplete="off">
   </div>
-  <p class="small">Not listed? <a href="any.html">Build a plan for any breach</a> from what you know was exposed.</p>
+  <p class="small">${t("idx_not_listed")} <a href="any.html" data-i18n="idx_build_any">${esc(P.idx_build_any)}</a> ${t("idx_from_what")}</p>
 </section>
 <section id="incidents">
-  <h2>Incidents with a plan <span class="count meta"></span></h2>
+  <h2>${t("idx_h2_incidents")} <span class="count meta"></span></h2>
   <ul class="rows" id="rows">${rows}</ul>
-  <p id="no-results" class="small" hidden>Nothing matches. Try the company's name, or <a href="any.html">build a plan for any breach</a>.</p>
+  <p id="no-results" class="small" hidden>${t("idx_no_results")} <a href="any.html" data-i18n="idx_build_any_lc">${esc(P.idx_build_any_lc)}</a>.</p>
 </section>
 <section id="claims">
-  <h2>Claims we're tracking but have not verified</h2>
-  <p>These come from criminal groups or social-media posts only. No plan page until the organisation, a regulator or a court confirms them.</p>
-  <ul class="rows">${claimRows}</ul>
+  ${t("idx_h2_claims", "h2")}
+  ${t("idx_claims_p", "p")}
+  <ul class="rows" id="claim-rows">${claimRows}</ul>
 </section>
 <section id="how" class="how">
-  <h2>How we rate incidents</h2>
+  ${t("idx_h2_how", "h2")}
   <dl>
-    <dt>${statusBadge("confirmed")}</dt><dd>The organisation itself, a regulator, a court filing or a government advisory is on file.</dd>
-    <dt>${statusBadge("reported")}</dt><dd>Reputable outlets citing named officials; no primary document yet.</dd>
-    <dt>${statusBadge("claimed")}</dt><dd>Criminal-group claim or social media only. Shown so you know we have seen it, never treated as fact.</dd>
-    <dt>${statusBadge("disputed")}</dt><dd>The organisation denies it.</dd>
+    <dt data-badge="confirmed">${statusBadge("confirmed")}</dt>${t("rate_confirmed", "dd")}
+    <dt data-badge="reported">${statusBadge("reported")}</dt>${t("rate_reported", "dd")}
+    <dt data-badge="claimed">${statusBadge("claimed")}</dt>${t("rate_claimed", "dd")}
+    <dt data-badge="disputed">${statusBadge("disputed")}</dt>${t("rate_disputed", "dd")}
   </dl>
-  <p>What was exposed is only listed when the organisation or a regulator said it, or reputable media quoted them saying it. A tool name (ARTEX, CyberStrikeAI) appears only when a named source attributed it.</p>
+  ${t("idx_how_p", "p")}
 </section>`;
   const script = `
-const q = document.getElementById("q"), rows = [...document.querySelectorAll("#rows .row")], none = document.getElementById("no-results"), count = document.querySelector("#incidents .count");
+const ROWS = ${js(live)};
+const CLAIMS = ${js(claims)};
+const q = document.getElementById("q"), none = document.getElementById("no-results"), count = document.querySelector("#incidents .count");
+const urlQ = urlParams();
+let lang = normalizeLang(urlQ.lang || storage(true, "breach-response:lang") || "en");
+let rows = [];
 function filter() {
   const terms = q.value.toLowerCase().split(/\\s+/).filter(Boolean);
   let shown = 0;
   for (const r of rows) { const ok = terms.every((t) => r.dataset.hay.includes(t)); r.hidden = !ok; if (ok) shown++; }
   none.hidden = shown > 0;
-  count.textContent = terms.length ? "(" + shown + " of " + rows.length + ")" : "(" + rows.length + ")";
+  count.textContent = terms.length ? fill(strings(lang).page.idx_count_of, { shown, total: rows.length }) : "(" + rows.length + ")";
 }
-q.addEventListener("input", filter);
-filter();`;
+function renderRows() {
+  document.getElementById("rows").innerHTML = ROWS.map((r) => indexRowHtml(r, lang)).join("");
+  document.getElementById("claim-rows").innerHTML = CLAIMS.map((r) => claimRowHtml(r, lang)).join("");
+  for (const dt of document.querySelectorAll("[data-badge]")) dt.innerHTML = statusBadgeHtml(dt.dataset.badge, lang);
+  rows = [...document.querySelectorAll("#rows .row")];
+}
+setupLanguage(lang, (code, first) => {
+  lang = code;
+  if (!first) storage(false, "breach-response:lang", code);
+  setUrlParams({ lang: lang === "en" ? "" : lang });
+  applyPageStrings(lang, {});
+  renderRows();
+  filter();
+});
+q.addEventListener("input", filter);`;
   return layout({
     title: `${siteName}: what to do after a data breach`,
     path: "index.html",
     body,
     script,
+    languages: true,
     description: "Plain-language steps for people affected by a data breach, by what was exposed and where you live. Every incident carries its sources and a confirmed, reported or claimed status.",
     search: "A breach response guide for the public. It lists recent data breaches and cyberattacks with a confirmed, reported or claimed rating, a search box, and links to a page per incident. Each page builds a step-by-step plan from what was exposed and the reader's country, and checks whether a notice they received is genuine. Looks like a calm editorial reference site, similar to a consumer advice page."
   });
@@ -180,9 +197,7 @@ function incidentPage(inc) {
   <section class="plan-controls">
     <h2 data-i18n="your_plan">${esc(P.your_plan)}</h2>
     <p data-i18n="where_live_p">${esc(P.where_live_p)}</p>
-    <div class="seg" role="tablist" aria-label="Country">
-      ${COUNTRY_TABS.map(([c, n]) => `<button type="button" role="tab" data-country="${c}" aria-selected="${c === defaultCountry}">${esc(n)}</button>`).join("")}
-    </div>
+    ${countryPicker(defaultCountry)}
   </section>
   <section id="plan" class="plan" aria-live="polite"></section>
 
@@ -276,9 +291,7 @@ function anyPage() {
     </fieldset>
     <div class="field">
       <p class="tick-label" data-i18n="where_live">${esc(P.where_live)}</p>
-      <div class="seg" role="tablist" aria-label="Country">
-        ${COUNTRY_TABS.map(([c, n], k) => `<button type="button" role="tab" data-country="${c}" aria-selected="${k === 0}">${esc(n)}</button>`).join("")}
-      </div>
+      ${countryPicker(COUNTRY_TABS[0][0])}
     </div>
     <div class="check-actions"><button type="submit" class="primary" data-i18n="any_build">${esc(P.any_build)}</button></div>
   </form>
@@ -363,41 +376,59 @@ setupNoticeCheck(() => currentIncident(), () => lang);`;
 
 // ---------------------------------------------------------------- about page
 function aboutPage() {
-  const correction = REPO_URL ? `<a href="${esc(REPO_URL)}/issues/new?title=Correction:%20" rel="noopener" target="_blank">open a correction request</a>` : "open a correction request in the project's issue tracker";
-  const contact = CONTACT ? ` or email <a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>` : "";
-  const packList = packs.filter((p) => p.country !== "GENERIC").map((p) => `${esc(p.name)} (channels last verified ${formatDate(p.last_verified)})`).join(", ");
+  const t = (key, tag = "span", extra = "") => `<${tag} data-i18n="${key}"${extra}>${esc(P[key])}</${tag}>`;
+  const correction = REPO_URL
+    ? `<a href="${esc(REPO_URL)}/issues/new?title=Correction:%20" rel="noopener" target="_blank" data-i18n="about_corr_link">${esc(P.about_corr_link)}</a>`
+    : t("about_corr_fallback");
+  const contact = CONTACT ? ` ${t("about_corr_email")} <a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>` : "";
+  const countryPacks = packs.filter((p) => p.country !== "GENERIC" && (p.lang ?? "en") === "en");
+  const packList = countryPacks.map((p) => ({ country: p.country, name: p.name, last_verified: p.last_verified }));
   const body = `
 <article class="incident about">
-  <p class="eyebrow">About this site</p>
-  <h1>What this is, how it's made, and how to get something corrected</h1>
-  <p class="lede">When an organisation loses your data, you get a vague letter days later and then a wave of scams that use what leaked. This site turns a confirmed breach into a plan for the person on the receiving end: what was exposed, what to do today, this week and over the next 90 days in your country, and whether the message you received is genuine.</p>
+  ${t("about_eyebrow", "p", ' class="eyebrow"')}
+  ${t("about_h1", "h1")}
+  ${t("about_lede", "p", ' class="lede"')}
 
-  <h2>How incidents are rated</h2>
+  ${t("about_h2_rated", "h2")}
   <dl class="how-list">
-    <dt>${statusBadge("confirmed")}</dt><dd>The organisation itself, a regulator, a court filing or a government advisory is on file and linked under Sources.</dd>
-    <dt>${statusBadge("reported")}</dt><dd>Reputable outlets citing named officials; no primary document yet. Details may change.</dd>
-    <dt>${statusBadge("claimed")}</dt><dd>A criminal group's claim or social-media posts only. Listed so you know we have seen it; never given a plan page and never treated as fact.</dd>
-    <dt>${statusBadge("disputed")}</dt><dd>The organisation denies it.</dd>
+    <dt data-badge="confirmed">${statusBadge("confirmed")}</dt>${t("about_rate_confirmed", "dd")}
+    <dt data-badge="reported">${statusBadge("reported")}</dt>${t("about_rate_reported", "dd")}
+    <dt data-badge="claimed">${statusBadge("claimed")}</dt>${t("about_rate_claimed", "dd")}
+    <dt data-badge="disputed">${statusBadge("disputed")}</dt>${t("about_rate_disputed", "dd")}
   </dl>
-  <p>"What was exposed" is filled in only when the organisation or a regulator said it, or reputable media quoted them saying it. If nobody has said, the page says so and gives the baseline plan rather than guessing. A tool name such as ARTEX or CyberStrikeAI appears only when a named source attributed it. Numbers of people affected carry the qualifier the source used: about, up to, or records rather than people.</p>
+  ${t("about_exposed_p", "p")}
 
-  <h2>Where the advice comes from</h2>
-  <p>Each country pack is a list of concrete actions tied to kinds of data: a leaked phone number triggers the SIM-swap steps, a leaked identity number triggers the credit-file steps, and so on. Every phone number, short code and link in a pack was checked against the operator, regulator or official page on the date shown, and packs are re-checked quarterly. Current packs: ${packList}. Everyone else gets a generic plan that is correct but can't name local services.</p>
-  <p>This is general guidance, not legal or financial advice. If money has already moved, call your bank before you do anything else.</p>
+  ${t("about_h2_advice", "h2")}
+  <p>${t("about_advice_a")} <span id="pack-list">${esc(packListText(packList, "en"))}</span>. ${t("about_advice_b")}</p>
+  ${t("about_advice_c", "p")}
 
-  <h2>Corrections</h2>
-  <p>If you represent an organisation named here, or you were affected and know something on a page is wrong, ${correction}${contact}. Say which page and which line. Factual corrections with a source are made within a day and the page's "updated" date changes. We correct facts; we do not remove confirmed incidents on request. If an organisation publishes a fuller list of what was exposed, send it and the plan on that page updates for everyone.</p>
+  ${t("about_h2_corrections", "h2")}
+  <p>${t("about_corr_a")} ${correction}${contact}${t("about_corr_b")}</p>
 
-  <h2>Privacy</h2>
-  <p>There are no accounts and no tracking scripts. The message you paste into the notice check is analysed in your browser and never sent anywhere. Ticked steps and your country choice are stored in your browser only, so the page remembers them on that device. The site serves static files; the host may keep standard access logs.</p>
+  ${t("about_h2_privacy", "h2")}
+  ${t("about_privacy_p", "p")}
 
-  <h2>Reuse</h2>
-  <p>The incident record is published as an <a href="incidents.json">open dataset</a> (${esc(config.data_license)}) with an <a href="feed.xml">RSS feed</a>. Journalists, researchers and organisations handling their own breach are welcome to use it with attribution.${REPO_URL ? ` The code is ${esc(config.code_license)} at <a href="${esc(REPO_URL)}" rel="noopener" target="_blank">${esc(REPO_URL.replace(/^https?:\/\//, ""))}</a>.` : ""}</p>
+  ${t("about_h2_reuse", "h2")}
+  <p>${t("about_reuse_a")} <a href="incidents.json" data-i18n="about_reuse_dataset">${esc(P.about_reuse_dataset)}</a> (${esc(config.data_license)}) ${t("about_reuse_b")} <a href="feed.xml" data-i18n="about_reuse_feed">${esc(P.about_reuse_feed)}</a>${t("about_reuse_c")}${REPO_URL ? ` <span data-i18n="about_code">${esc(fill(P.about_code, { licence: config.code_license }))}</span> <a href="${esc(REPO_URL)}" rel="noopener" target="_blank">${esc(REPO_URL.replace(/^https?:\/\//, ""))}</a>.` : ""}</p>
 </article>`;
+  const script = `
+const PACKS = ${js(packList)};
+const urlQ = urlParams();
+let lang = normalizeLang(urlQ.lang || storage(true, "breach-response:lang") || "en");
+setupLanguage(lang, (code, first) => {
+  lang = code;
+  if (!first) storage(false, "breach-response:lang", code);
+  setUrlParams({ lang: lang === "en" ? "" : lang });
+  applyPageStrings(lang, { licence: ${JSON.stringify(config.code_license)} });
+  document.getElementById("pack-list").textContent = packListText(PACKS, lang);
+  for (const dt of document.querySelectorAll("[data-badge]")) dt.innerHTML = statusBadgeHtml(dt.dataset.badge, lang);
+});`;
   return layout({
     title: `About, corrections and privacy | ${siteName}`,
     path: "about.html",
     body,
+    script,
+    languages: true,
     description: "How incidents are rated, where the advice comes from, how to request a correction, and what the site does with your data (nothing).",
     search: "About page for a breach response site: explains the confirmed, reported, claimed and disputed ratings, how the per-country advice is verified, how an organisation or reader requests a correction, the privacy practice (no accounts, no tracking, notice check runs in the browser), and reuse of the open dataset and RSS feed."
   });

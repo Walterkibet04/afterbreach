@@ -382,3 +382,28 @@ test("Bangladesh wave + BD: baseline, MFS hotlines and the *16001# step only whe
   const id = buildPlan(byId("2026-11-ecitizen-kenya"), packs, "BD");
   assert.ok(actionIds(id).includes("bd-sim-check"));
 });
+
+test("index rows and the about page re-render in Kiswahili from the slim row data", async () => {
+  const { slimRow, indexRowHtml, claimRowHtml, packListText } = await import("../lib/page-html.js");
+  const { strings } = await import("../lib/i18n.js");
+  const row = slimRow(byId("2026-11-ecitizen-kenya"));
+  assert.ok(row.hay.includes("passport") && row.hay.includes("pasipoti"), "search haystack carries both languages");
+  const en = indexRowHtml(row, "en");
+  const sw = indexRowHtml(row, "sw");
+  assert.match(en, /first reported/);
+  assert.match(sw, /iliripotiwa kwanza/);
+  assert.match(sw, /Imeripotiwa/);
+  assert.match(sw, /Namba ya pasipoti/);
+  assert.match(sw, /href="incidents\/2026-11-ecitizen-kenya\.html"/);
+  const claim = incidents.find((i) => i.status === "claimed");
+  assert.match(claimRowHtml(slimRow(claim), "sw"), /Madai tu/);
+  const countryPacks = packs.filter((p) => p.country !== "GENERIC" && (p.lang ?? "en") === "en");
+  const list = packListText(countryPacks, "sw");
+  assert.match(list, /Uingereza/);
+  assert.match(list, /njia zilithibitishwa mwisho/);
+  assert.equal((list.match(/zilithibitishwa/g) || []).length, new Set(countryPacks.map((p) => p.last_verified)).size, "one group per verification date");
+  // every page string has a Swahili version
+  const enKeys = Object.keys(strings("en").page), swPage = strings("sw").page;
+  const same = enKeys.filter((k) => swPage[k] === strings("en").page[k] && !/^(any_org_ph|any_domain_ph)$/.test(k));
+  assert.deepEqual(same, [], "page strings left in English in the Swahili table");
+});
