@@ -9182,7 +9182,200 @@
    "related_incident": null,
    "first_seen": "2026-12-30",
    "status": "new"
+  },
+  {
+   "id": "984e0f749f6f",
+   "source": "SecurityWeek",
+   "title": "ezTaxReturn Data Breach Impacts 2.6 Million People",
+   "link": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/",
+   "published": "Wed, 30 Dec 2026 07:23:20 +0000",
+   "summary": "ezTaxReturn provides online services for preparing and filing federal and state tax returns. The post ezTaxReturn Data Breach Impacts 2.6 Million People appeared first on SecurityWeek .",
+   "score": 17,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(\\d{1,3}(,\\d{3})+|\\d+(\\.\\d+)"
+   ],
+   "related_incident": null,
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
+   "id": "dcb2e3b1a51e",
+   "source": "SecurityWeek",
+   "title": "Oscar Health Data Breaches Impact 8.1 Million People",
+   "link": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/",
+   "published": "Wed, 30 Dec 2026 09:06:43 +0000",
+   "summary": "Contact information, Social Security numbers, and health insurance details were stolen in three separate incidents. The post Oscar Health Data Breaches Impact 8.1 Million People appeared first on SecurityWeek .",
+   "score": 12,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\b(exposed|leaked|stolen|exfil",
+    "\\b(\\d{1,3}(,\\d{3})+|\\d+(\\.\\d+)"
+   ],
+   "related_incident": null,
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
+   "id": "11bc0e57f996",
+   "source": "The Record",
+   "title": "Singapore grapples with wave of cyberattacks as HIV treatment provider discloses ransom demand",
+   "link": "https://therecord.media/singapore-cyberattacks-hiv-ai",
+   "published": "Wed, 30 Dec 2026 18:30:00 GMT",
+   "summary": "A Singapore nonprofit providing HIV prevention and treatment said it received a ransom demand from a hacker claiming to have breached its testing registration system, the latest in a string of cyber incidents affecting the country.",
+   "score": 8,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\bhack(ed|ers?)\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
+   "id": "459b36c1aa6e",
+   "source": "SecurityWeek",
+   "title": "Wyoming Becomes Fourth State to Declare Cyber Emergency in December",
+   "link": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
+   "published": "Wed, 30 Dec 2026 09:03:21 +0000",
+   "summary": "Four December cyberattacks, two of them believed to be AI-assisted, disrupted state services and exposed personal information. The post Wyoming Becomes Fourth State to Declare Cyber Emergency in December appeared first on SecurityWeek .",
+   "score": 8,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(personal|sensitive) (data|i",
+    "\\b(exposed|leaked|stolen|exfil",
+    "\\b(suspend(ed|s)?|offline|outa"
+   ],
+   "related_incident": null,
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
+   "id": "f0f4c8b32f86",
+   "source": "DataBreaches.net",
+   "title": "SYNLAB hacked: medical, banking data and Social Security numbers stolen",
+   "link": "https://databreaches.net/2026/12/30/synlab-hacked-medical-banking-data-and-social-security-numbers-stolen/",
+   "published": "Wed, 30 Dec 2026 14:30:11 +0000",
+   "summary": "FrenchBreaches reports: Health data, home addresses, Social Security numbers and even banking information… SYNLAB France, which operates nearly 400 medical testing laboratories across the country, confirms it has been the victim of a cyberattack. In an official communication published on December 29",
+   "score": 8,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\bhack(ed|ers?)\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
+   "id": "74686739578c",
+   "source": "The Record",
+   "title": "AI agents breached dozens of systems in Uzbekistan hacking campaign",
+   "link": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan",
+   "published": "Wed, 30 Dec 2026 13:00:00 GMT",
+   "summary": "A hacker used autonomous artificial intelligence to scan Uzbekistan’s internet infrastructure and reportedly gained access to dozens of systems in approximately 16 hours, according to new research.",
+   "score": 6,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
+   "id": "27f49003ddfe",
+   "source": "BleepingComputer",
+   "title": "Apache Software Foundation discloses breach, resets credentials",
+   "link": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
+   "published": "Wed, 30 Dec 2026 08:58:29 -0500",
+   "summary": "The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to internal systems and backups in an early December incident. [...]",
+   "score": 5,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
+   "id": "2508678e311d",
+   "source": "The Record",
+   "title": "Slovakia confirms cyberattack on government systems",
+   "link": "https://therecord.media/slovakia-cyberattack-government-office",
+   "published": "Wed, 30 Dec 2026 13:15:00 GMT",
+   "summary": "Slovakia’s Government Office — a body supporting the prime minister and cabinet — has taken some services offline as a precaution following a cyberattack.",
+   "score": 5,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
+   "id": "4002a00eb67f",
+   "source": "BleepingComputer",
+   "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+   "link": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+   "published": "Wed, 30 Dec 2026 10:26:18 -0500",
+   "summary": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes. [...]",
+   "score": 4,
+   "matched_terms": [
+    "\\bhack(ed|ers?)\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
+   "id": "0120864db3de",
+   "source": "DataBreaches.net",
+   "title": "Navient Investigates Claim That Hackers Stole 1.1 Million Student Loan Records",
+   "link": "https://databreaches.net/2026/12/30/navient-investigates-claim-that-hackers-stole-1-1-million-student-loan-records/",
+   "published": "Wed, 30 Dec 2026 17:28:22 +0000",
+   "summary": "Robert Farrington reports: Student loan company Navient is investigating a claim that hackers stole about 1.1 million student loan records. A cyber extortion group calling itself Redwire made the claim on its website and gave Navient 48 hours to respond, Reuters reported on December 24. Navient says",
+   "score": 4,
+   "matched_terms": [
+    "\\bhack(ed|ers?)\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
+   "id": "78977cfc8bbd",
+   "source": "BleepingComputer",
+   "title": "Princess Cruises phishing emails use real customer booking data",
+   "link": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+   "published": "Wed, 30 Dec 2026 11:31:42 -0500",
+   "summary": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information. [...]",
+   "score": 3,
+   "matched_terms": [
+    "\\b(SIM swap|identity (theft|fr"
+   ],
+   "related_incident": null,
+   "first_seen": "2026-12-30",
+   "status": "new"
+  },
+  {
+   "id": "c054d645650f",
+   "source": "BleepingComputer",
+   "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
+   "link": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+   "published": "Wed, 30 Dec 2026 07:51:52 -0500",
+   "summary": "A 26-year-old local privilege escalation flaw in the GNU C Library (glibc) allows unprivileged local attackers to gain root on default installations of major Linux distributions. [...]",
+   "score": 3,
+   "matched_terms": [
+    "\\bhack(ed|ers?)\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2026-12-30",
+   "status": "new"
   }
  ],
- "updated": "2026-12-30T06:44:10.045Z"
+ "updated": "2026-12-30T19:41:16.425Z"
 }
