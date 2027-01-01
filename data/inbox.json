@@ -14473,7 +14473,1164 @@
    "related_incident": null,
    "first_seen": "2027-01-01",
    "status": "new"
+  },
+  {
+   "id": "af97286e0129",
+   "source": "Google News: cyberattack customers",
+   "title": "Italian utility company A2A says customer data stolen in AI-assisted cyberattack - The Straits Times",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNcjl4Vl8yMW50RWRCS2JQUzRmR3JlTXpLSmxkcmZyYTlSeHdmVlNlWml5WGZKY1h1bmdUOWR3X2ZYUFBlU2R4U2Fxb0tqTzFyWEFfcVZVQlNlR3RBaFRZQ0ZHVzlFcGhaNExmNkZKT1BITFZYVHd4bzNMWGRISHZBYTU5dFhDTVRXMmhpRnJ4bE5DUTNyZHJpa3VtaUZoWGZnNzdKWGFBRGpkVmpLUS01UmxXdDRKcFhsa0hOWlg3dw?oc=5",
+   "published": "Fri, 01 Jan 2027 15:09:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMivwFBVV95cUxNcjl4Vl8yMW50RWRCS2JQUzRmR3JlTXpLSmxkcmZyYTlSeHdmVlNlWml5WGZKY1h1bmdUOWR3X2ZYUFBlU2R4U2Fxb0tqTzFyWEFfcVZVQlNlR3RBaFRZQ0ZHVzlFcGhaNExmNkZKT1BITFZYVHd4bzNMWGRISHZBYTU5dFhDTVRXMmhpRnJ4bE5DUTNyZHJpa3VtaUZoWGZnNzdKWGFBRGpkVmpLUS01UmxXdDRKcFhsa0",
+   "score": 18,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(customer|patient|passenger|",
+    "\\b(exposed|leaked|stolen|exfil",
+    "\\bAI[- ](assisted|driven|power"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "e35ffd7c6919",
+   "source": "Google News: cyberattack customers",
+   "title": "Italian utility A2A says customer data stolen in AI-assisted cyberattack - CNA",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQTVhIcGJ5bWJMQ254aHhnd3gxMjBDUnhxdjQ0Vk8zOVJoUm5vLWJ1TUZtZUxqV1l6Rk92NmM5RzFKQXhRVWt4VXM0Q2VydUdZc3ZaalBqR1p5dmp3QXBMWm5ieHFkU2lGc2cxbHFNOXRZckZseWtsdmszaFd2QkJyQ0hVZ0ZDcHZzYS1Nc1UtS3FmZ2dnUWxvelZXU21ybWZySU9qR3l5NjZnWV9oZjhXc3ZPMVhMLWpjQlB3TXh3?oc=5",
+   "published": "Fri, 01 Jan 2027 14:55:36 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMivgFBVV95cUxQTVhIcGJ5bWJMQ254aHhnd3gxMjBDUnhxdjQ0Vk8zOVJoUm5vLWJ1TUZtZUxqV1l6Rk92NmM5RzFKQXhRVWt4VXM0Q2VydUdZc3ZaalBqR1p5dmp3QXBMWm5ieHFkU2lGc2cxbHFNOXRZckZseWtsdmszaFd2QkJyQ0hVZ0ZDcHZzYS1Nc1UtS3FmZ2dnUWxvelZXU21ybWZySU9qR3l5NjZnWV9oZjhXc3ZPMVhMLWpjQl",
+   "score": 18,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(customer|patient|passenger|",
+    "\\b(exposed|leaked|stolen|exfil",
+    "\\bAI[- ](assisted|driven|power"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "c2e722e259ba",
+   "source": "Google News: cyberattack customers",
+   "title": "Italian utility A2A says customer data stolen in AI-assisted cyberattack - www.marketscreener.com",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUGRzbUNReVhCNEFGMkpoY2tmWXNLT29xaU9reWhTRTZCT3ZHNHExcGRLdVZnTzVjQkppS0x4WWFyVnlrM1FacHFZOHZtSjF4aHlYb2NDYmUyWjY2T003dmtid0VHaVQ0bHlCRjc0N0VRck9WdlpmWE9pa1Y4NTBvblcyZXFZd1Z3RUlHR1RQR1RqM1FZVktqU1Q0aG1xRE5NekRyODUxS2pJS0pHTHB2LTJvYVk5TlpnLWRsdWdXRTBNUmM?oc=5",
+   "published": "Fri, 01 Jan 2027 14:52:16 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUGRzbUNReVhCNEFGMkpoY2tmWXNLT29xaU9reWhTRTZCT3ZHNHExcGRLdVZnTzVjQkppS0x4WWFyVnlrM1FacHFZOHZtSjF4aHlYb2NDYmUyWjY2T003dmtid0VHaVQ0bHlCRjc0N0VRck9WdlpmWE9pa1Y4NTBvblcyZXFZd1Z3RUlHR1RQR1RqM1FZVktqU1Q0aG1xRE5NekRyODUxS2pJS0pHTHB2LTJvYVk5TlpnLW",
+   "score": 18,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(customer|patient|passenger|",
+    "\\b(exposed|leaked|stolen|exfil",
+    "\\bAI[- ](assisted|driven|power"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "1539c1055f4c",
+   "source": "Google News: data breach",
+   "title": "TriHealth warns patients of data breach; unclear if personal information compromised - WLWT",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNOG5zSV9Pa0FfNmE3aDNKS0paSzRfUk45Ul9ZZlMtLTFxM2VlNG5XVVZ6UnFYZ3phNThvR1Y3NWJLdVhCN3FkZmJ3aGdTNVk5X3ZFS0pIRWt3azNGQnk4MVlBVXJBLWVaNWd4MHYxTjMwLTVZcnVKNWp1M2Z0bkZDLTZfZ3A1dVk?oc=5",
+   "published": "Fri, 01 Jan 2027 15:48:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxNOG5zSV9Pa0FfNmE3aDNKS0paSzRfUk45Ul9ZZlMtLTFxM2VlNG5XVVZ6UnFYZ3phNThvR1Y3NWJLdVhCN3FkZmJ3aGdTNVk5X3ZFS0pIRWt3azNGQnk4MVlBVXJBLWVaNWd4MHYxTjMwLTVZcnVKNWp1M2Z0bkZDLTZfZ3A1dVk?oc=5\" target=\"_blank\">TriHealth warns patients of data breach; unc",
+   "score": 16,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(personal|sensitive) (data|i",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "9bd43e9f227d",
+   "source": "Google News: data breach",
+   "title": "PowerSchool Must Overhaul Security and Pay $1.2 Million in Student Data Breach - The South Shore Press",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxORXJqb196OVdxemg3bHIyTUlRNXZ3THpaV0NqbV95RlAxeVFsQk95M01NSzBrQ3NuWEtFRVBoR0dfNkN5czVXb0xNNEt3VTBvVWFYZXA3d3J6LVFTQ3dhYXhUT2hMZzE4TTZ4M0tuczdqS2ExWm02dkc1ZlhTQmVXdndYX0EtNE9nakZRUXc3SzFmalpaN2lVYlo1TkNYemlMWWlZd05MX29acDkyWUtSeWFqQW1MTjlDVTc3U0ZmMjRUUQ?oc=5",
+   "published": "Fri, 01 Jan 2027 17:36:25 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiwgFBVV95cUxORXJqb196OVdxemg3bHIyTUlRNXZ3THpaV0NqbV95RlAxeVFsQk95M01NSzBrQ3NuWEtFRVBoR0dfNkN5czVXb0xNNEt3VTBvVWFYZXA3d3J6LVFTQ3dhYXhUT2hMZzE4TTZ4M0tuczdqS2ExWm02dkc1ZlhTQmVXdndYX0EtNE9nakZRUXc3SzFmalpaN2lVYlo1TkNYemlMWWlZd05MX29acDkyWUtSeWFqQW1MTjlDVT",
+   "score": 16,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(customer|patient|passenger|"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "f0df5145ebca",
+   "source": "Google News: data breach",
+   "title": "Tennessee Wildlife Resources Agency Reports Data Breach Involving Customer Information - The Tennessee Tribune",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOakQ2Z3NkLVlrOHREWjdDUlhkaXdCMl80eURiTlV2Tml2TWItWEVDcFN0VGNESmlMWkdnb1pYdDJ0MTU4TloyOEo5a1plZWNmSlVLV1VFc0lzdFZIUFJMOUExUnJyc1VndW9fdHEycFBDZmxEZkF4Z2ZFS1k5U1pwOURVZGkxbjBTci1VRVlTdG1uSXRHcENOM1pKVkYzdHJ5V0JtMEd3WEo4QktGSlE?oc=5",
+   "published": "Fri, 01 Jan 2027 18:19:27 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxOakQ2Z3NkLVlrOHREWjdDUlhkaXdCMl80eURiTlV2Tml2TWItWEVDcFN0VGNESmlMWkdnb1pYdDJ0MTU4TloyOEo5a1plZWNmSlVLV1VFc0lzdFZIUFJMOUExUnJyc1VndW9fdHEycFBDZmxEZkF4Z2ZFS1k5U1pwOURVZGkxbjBTci1VRVlTdG1uSXRHcENOM1pKVkYzdHJ5V0JtMEd3WEo4QktGSlE?oc=5\" target=\"",
+   "score": 16,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(customer|patient|passenger|"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "63498d3598eb",
+   "source": "Google News: data breach",
+   "title": "TriHealth warns patients of data breach; unclear if personal information compromised - Yahoo",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOYXVxUXkyTTEyQzR0SUlROUtaU1JrUWFmUnpNS3RCX0ZRalBvSHd2QkNGVkMxZGFXUDFrcHU5TWF4Wk9DdkJvTUNJTGJmSEctbzFseWtnVVduN1dzcFMyVVQyUFZpa0FsUlZLNEF2NzJWLU5GMHRVU3VFV0o5RVJ1NlozSnJqOElEc09qNTZB?oc=5",
+   "published": "Fri, 01 Jan 2027 15:47:01 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMijgFBVV95cUxOYXVxUXkyTTEyQzR0SUlROUtaU1JrUWFmUnpNS3RCX0ZRalBvSHd2QkNGVkMxZGFXUDFrcHU5TWF4Wk9DdkJvTUNJTGJmSEctbzFseWtnVVduN1dzcFMyVVQyUFZpa0FsUlZLNEF2NzJWLU5GMHRVU3VFV0o5RVJ1NlozSnJqOElEc09qNTZB?oc=5\" target=\"_blank\">TriHealth warns patients of data br",
+   "score": 16,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(personal|sensitive) (data|i",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "620a8687c562",
+   "source": "Google News: Kenya data breach",
+   "title": "Alberta cyberattack: Data breach notifications to begin in coming days - CTV News",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNdmpLd2RwTkIxRDJZdzlMbEl0Mk81b25oSVJSSUF6OHBtcmhCV0xSc0FrbHdBM2pwWDBOeE5uYXVaT0JxS2wzQ1FiQjNPbjRVZ2VPXzV2ajNCVW9YVW4zN3VtY1hEdFJiczFoS2I4cExFZkFMNGhwV01IZllHdm43TFExajJldDFETmR3ZzhnQ21SeVR0eXhTaTdOdEtNcmtJNUE?oc=5",
+   "published": "Thu, 31 Dec 2026 23:13:40 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiogFBVV95cUxNdmpLd2RwTkIxRDJZdzlMbEl0Mk81b25oSVJSSUF6OHBtcmhCV0xSc0FrbHdBM2pwWDBOeE5uYXVaT0JxS2wzQ1FiQjNPbjRVZ2VPXzV2ajNCVW9YVW4zN3VtY1hEdFJiczFoS2I4cExFZkFMNGhwV01IZllHdm43TFExajJldDFETmR3ZzhnQ21SeVR0eXhTaTdOdEtNcmtJNUE?oc=5\" target=\"_blank\">Alberta ",
+   "score": 15,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "acddc8581d4a",
+   "source": "Google News: data breach",
+   "title": "France confirms data breach at driving license agency amid wave of cyberattacks - Anadolu Ajansı",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaHl3a09iRk5XdGJHVkVNVVdTUGVXa2thTHVvUS1mMlNIMXpHNmVRZlU0RDg0ZXFQOEVMdlczLWFmM1RvdWo4T2JDZG44RmRTelltVjZpV004aHc3QUVOMzBPMkNfbWJVVjRXdFNiWGRnRTI0LUxkamIxTkNEUktMRUV0bW5nUkRDa1hfSnhIZ0MxUUEtMlp0YTNyZzFtODcxWW1xN3Z5aE1pN0dMY2RvUWc1Z0pNZw?oc=5",
+   "published": "Thu, 31 Dec 2026 17:20:17 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxPaHl3a09iRk5XdGJHVkVNVVdTUGVXa2thTHVvUS1mMlNIMXpHNmVRZlU0RDg0ZXFQOEVMdlczLWFmM1RvdWo4T2JDZG44RmRTelltVjZpV004aHc3QUVOMzBPMkNfbWJVVjRXdFNiWGRnRTI0LUxkamIxTkNEUktMRUV0bW5nUkRDa1hfSnhIZ0MxUUEtMlp0YTNyZzFtODcxWW1xN3Z5aE1pN0dMY2RvUWc1Z0pNZw?oc=",
+   "score": 14,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "caa6052be588",
+   "source": "Google News: cyberattack customers",
+   "title": "Italian utility A2A says AI-assisted hackers took customer data - MLQ.ai",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNVGhMRTdnZlFTaWpCQWpmU0FRaFlGNFJVZldjYW93TUJJb1ZuVURtZW1PRktNMnFJV0xMMUlWTWtMZjlVNmh3Z2xkM0Z0NEhsbmJWQ3d3QjNlU2RiXzUyeHVvRzVtUXN3WDJXWjdHS3BfWHNBazZMWmFwQTMtM1dQSUVSSndHdmo4NnJwYg?oc=5",
+   "published": "Fri, 01 Jan 2027 16:20:59 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMijAFBVV95cUxNVGhMRTdnZlFTaWpCQWpmU0FRaFlGNFJVZldjYW93TUJJb1ZuVURtZW1PRktNMnFJV0xMMUlWTWtMZjlVNmh3Z2xkM0Z0NEhsbmJWQ3d3QjNlU2RiXzUyeHVvRzVtUXN3WDJXWjdHS3BfWHNBazZMWmFwQTMtM1dQSUVSSndHdmo4NnJwYg?oc=5\" target=\"_blank\">Italian utility A2A says AI-assisted ",
+   "score": 14,
+   "matched_terms": [
+    "\\bhack(ed|ers?)\\b",
+    "\\b(customer|patient|passenger|",
+    "\\bAI[- ](assisted|driven|power"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "298a024aa724",
+   "source": "Google News: data breach",
+   "title": "PowerSchool to pay $1.2 million after data breach exposed 1.48 million New Yorkers - WGRZ",
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOY2YxQlA4U015M3FDWXFiNWw4WUkzaGltZl9yX2l5MzdJLVd5Y1hyRnBPQVdvWnJ2QzJfaXNjZXBveHRnQ29ITlEzN2p6ZGYtR014aThmTDVKQ3duVXdNVGFaMzVjNElvODNDZEdBYU9ZV2I3ekUwcDFhR0ctei1Fc0MxUHpZdkM0eXE1dDdmU1pLREdlZEx1WDExQTd1Uy1qRXlTaEotVHN2eG9aLXNRVjlZZXhhbVE3Yzh4ZDJIVTBYLV9sUU5WU2pEQWNnRnMtMjJ6UE5Gel92cHA2QnVhQ0Y1alBCRng2?oc=5",
+   "published": "Fri, 01 Jan 2027 14:05:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi6AFBVV95cUxOY2YxQlA4U015M3FDWXFiNWw4WUkzaGltZl9yX2l5MzdJLVd5Y1hyRnBPQVdvWnJ2QzJfaXNjZXBveHRnQ29ITlEzN2p6ZGYtR014aThmTDVKQ3duVXdNVGFaMzVjNElvODNDZEdBYU9ZV2I3ekUwcDFhR0ctei1Fc0MxUHpZdkM0eXE1dDdmU1pLREdlZEx1WDExQTd1Uy1qRXlTaEotVHN2eG9aLXNRVjlZZXhhbVE3Yz",
+   "score": 12,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "0384ac925e5c",
+   "source": "Google News: data breach",
+   "title": "Plaud says data breach compromised user recordings and AI transcripts - 9to5Google",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcFNVZHhtWmkwOE5CSDVPaEVtem8xdXYtaTItSlFtcHRDZktoMi0yT1BBWjE2SUI3YnBUU3R1c3NON0hHdW4wVFRQRGxHOFlxUWY5dk56NkFkeTVMdkVFeXFka0tteUlHaHhVZHA5akwtOWNCcGp0QVl1U19YVDZmWnltZ1VzZ0dVMEVTSGRlNGVTeEpVN29jbHVqY3NsNEYzelJ4dzVOcw?oc=5",
+   "published": "Fri, 01 Jan 2027 16:18:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxOcFNVZHhtWmkwOE5CSDVPaEVtem8xdXYtaTItSlFtcHRDZktoMi0yT1BBWjE2SUI3YnBUU3R1c3NON0hHdW4wVFRQRGxHOFlxUWY5dk56NkFkeTVMdkVFeXFka0tteUlHaHhVZHA5akwtOWNCcGp0QVl1U19YVDZmWnltZ1VzZ0dVMEVTSGRlNGVTeEpVN29jbHVqY3NsNEYzelJ4dzVOcw?oc=5\" target=\"_blank\">P",
+   "score": 12,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "d1f11edb5cd9",
+   "source": "Google News: data breach",
+   "title": "Plaud discloses data breach, says recordings, transcriptions, and AI summaries were accessed - 9to5Mac",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQTjU3Nk1DdUJJcGloMWMwXzFYMk5IbUJMZ3NVaEJ2ME5ScjV1U09kaGJCZGl4MGx3S2JqQjE1UWg1ZDdjWktmMlkxS0xYMy1odWhwVjhSQ041TThyNEdKWXI1UGc0eHZQdkd1NjlaNDNWanY4U0pBdld2WVlSd3NSR0dTYVpSSUtXc2RJdlNHcGEwYjJGYzNLM205Ny0tVVlvYTQ2THNvRUpYaU5aMU0tcmoyV2dGVVBiaWJjQ193?oc=5",
+   "published": "Fri, 01 Jan 2027 15:31:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMivgFBVV95cUxQTjU3Nk1DdUJJcGloMWMwXzFYMk5IbUJMZ3NVaEJ2ME5ScjV1U09kaGJCZGl4MGx3S2JqQjE1UWg1ZDdjWktmMlkxS0xYMy1odWhwVjhSQ041TThyNEdKWXI1UGc0eHZQdkd1NjlaNDNWanY4U0pBdld2WVlSd3NSR0dTYVpSSUtXc2RJdlNHcGEwYjJGYzNLM205Ny0tVVlvYTQ2THNvRUpYaU5aMU0tcmoyV2dGVVBiaW",
+   "score": 12,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "f51dafe33595",
+   "source": "Google News: data breach",
+   "title": "Plaud data breach on AWS – recordings, transcripts and AI summaries accessed - Meteora Web",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQSHFIUVpIX2FFc2xtbnRZQTZha0xHUERsVW8xbGk0VHhFMUNjaDRoSjlCcG5MWGZ1clk2ZEg4SWRTZ2pmUEJLT1JuT1hOUVV2b053ZG1QbHJveGRlWmdpT3JSbUtOZXNJa0IybFVrTGNJNFlpMElEM2NRVE1jdU8yeFBRTVoyVm1Yck9lMnlR?oc=5",
+   "published": "Fri, 01 Jan 2027 17:37:53 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMijgFBVV95cUxQSHFIUVpIX2FFc2xtbnRZQTZha0xHUERsVW8xbGk0VHhFMUNjaDRoSjlCcG5MWGZ1clk2ZEg4SWRTZ2pmUEJLT1JuT1hOUVV2b053ZG1QbHJveGRlWmdpT3JSbUtOZXNJa0IybFVrTGNJNFlpMElEM2NRVE1jdU8yeFBRTVoyVm1Yck9lMnlR?oc=5\" target=\"_blank\">Plaud data breach on AWS – recordin",
+   "score": 12,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "280dfaac57d4",
+   "source": "Google News: data breach",
+   "title": "Plaud data breach: Some users' recordings and AI summaries accessed - The Tech Buzz",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNUW8tV1BDeS1lQUl5UVpYSXVOSEczRVBjUkFOWHhsODlEalUzMGF3SUpoUEtZelVnczFwQWNUYlhDUjZmRHZ1ejNyU2ZJZ0RYS1poWWxMZjlqd0NjVEV0anJ6T1BwZ0lVVDdFWjRLRWxqVXFUR3gwRWhHNi1xSklrUmpxN1hPT2lFT2paRFY1SmdPSnJRbUZ6dGpwZWhpclE?oc=5",
+   "published": "Fri, 01 Jan 2027 18:35:52 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMinwFBVV95cUxNUW8tV1BDeS1lQUl5UVpYSXVOSEczRVBjUkFOWHhsODlEalUzMGF3SUpoUEtZelVnczFwQWNUYlhDUjZmRHZ1ejNyU2ZJZ0RYS1poWWxMZjlqd0NjVEV0anJ6T1BwZ0lVVDdFWjRLRWxqVXFUR3gwRWhHNi1xSklrUmpxN1hPT2lFT2paRFY1SmdPSnJRbUZ6dGpwZWhpclE?oc=5\" target=\"_blank\">Plaud data b",
+   "score": 12,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "94eb7e7546be",
+   "source": "Google News: data breach",
+   "title": "Were my card details stolen in the mycar data breach? Partial numbers and expiry dates, not full cards - Nacionale",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORndDazlEcnd3aXRqNmFSQUZ6cmNaWXRBOTJjVVZYUzk4TDh3M0lFRF9fdVZzZGdVX1dGVTVNMEpxa1owc3dIOGpUdGV2SGE3RmtZS3NMdVN3UnJzWmNIR3cwTFkzUDVOQThiaXh4QXZOZVJGR2JHa1FNWENKeVRvRnp4XzBndnBZWTRDMi1mWEkxUUNzMFExdmxrY2psYktmMmlZ?oc=5",
+   "published": "Fri, 01 Jan 2027 08:26:28 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxORndDazlEcnd3aXRqNmFSQUZ6cmNaWXRBOTJjVVZYUzk4TDh3M0lFRF9fdVZzZGdVX1dGVTVNMEpxa1owc3dIOGpUdGV2SGE3RmtZS3NMdVN3UnJzWmNIR3cwTFkzUDVOQThiaXh4QXZOZVJGR2JHa1FNWENKeVRvRnp4XzBndnBZWTRDMi1mWEkxUUNzMFExdmxrY2psYktmMmlZ?oc=5\" target=\"_blank\">Were my",
+   "score": 12,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "b5b646e2251c",
+   "source": "Google News: cyberattack customers",
+   "title": "Animax confirms cyberattack / Customer data accessed and extracted without authorization - Informat.ro",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOLWV2QmtYend4MURFV3NQaUJrZ1hTREF6a3A2ajNScldtWHV4SGdzQ0JjQ093SDBPZVRjaVI1czRaNnlIaWVDVVZ2aDZYYTAxeDBmYy13LVQ2Q2tTM1BkREx3OVhqTlNFMVZiSnVUd0lIVk9BaVhfTGUydDhSZEZyR21IcklYaXFFN05TQWt2SktPdXRKeWo1RlFGNy04VUtEZnc?oc=5",
+   "published": "Fri, 01 Jan 2027 17:10:34 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiogFBVV95cUxOLWV2QmtYend4MURFV3NQaUJrZ1hTREF6a3A2ajNScldtWHV4SGdzQ0JjQ093SDBPZVRjaVI1czRaNnlIaWVDVVZ2aDZYYTAxeDBmYy13LVQ2Q2tTM1BkREx3OVhqTlNFMVZiSnVUd0lIVk9BaVhfTGUydDhSZEZyR21IcklYaXFFN05TQWt2SktPdXRKeWo1RlFGNy04VUtEZnc?oc=5\" target=\"_blank\">Animax c",
+   "score": 12,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(customer|patient|passenger|",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "4a0a179828d3",
+   "source": "Google News: cyberattack customers",
+   "title": "Italian energy company A2A says data stolen in AI-assisted cyberattack — Channel NewsAsia - UA.NEWS",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOd2pYWDhuQnFNVmZPN0J5YVM0VEpabDk5RFpLMm1IMUVQODdlT1pCX083MVRRZnVNUkNnUklVWlFOTUNpYUp2SndITkNscWZacWNIbkJLMXdQV3VndmxwY0NXVXVkUzhMRG5mc1ZwTjc3bkFsT09tNVpkekJKN1lYQWh6clM5V2UzbTNzSVJxOV9DNl85eU9EQzM3TVNhT1BqdFJMZG11Q1M2aWtoVUZRM3g3eFVTVWVyT2o1X1VRUWkzckYxaVlKYWZKYw?oc=5",
+   "published": "Fri, 01 Jan 2027 15:15:24 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiywFBVV95cUxOd2pYWDhuQnFNVmZPN0J5YVM0VEpabDk5RFpLMm1IMUVQODdlT1pCX083MVRRZnVNUkNnUklVWlFOTUNpYUp2SndITkNscWZacWNIbkJLMXdQV3VndmxwY0NXVXVkUzhMRG5mc1ZwTjc3bkFsT09tNVpkekJKN1lYQWh6clM5V2UzbTNzSVJxOV9DNl85eU9EQzM3TVNhT1BqdFJMZG11Q1M2aWtoVUZRM3g3eFVTVWVyT2",
+   "score": 12,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(exposed|leaked|stolen|exfil",
+    "\\bAI[- ](assisted|driven|power"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "e4edce19cebc",
+   "source": "Google News: data breach",
+   "title": "Kela data breach compromises information of 8,000 employees - Helsinki Times",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOY0NfeFo4eFlVdHpFYVZLNlZxVGRwRW1IUmlnWS1GTWVlZHZjR2dQZ3k1TFRPbDE4eE5rR0IwZEFFUDVWQUJVWVRmQ2pucDhpaU5YeXdFOWJLU0lHWHF0eGQ0bF9VcHNBLTFKb0VVTTJLVE9Ma3dTSGFOc3hvaFd1V3pVTkQwUkt2WVV6TUVPbEtiTWtWT0xuSXNpTDNncjc2cDM4MWEwRkVVcnUwMmJzeEhqWkY5a05qMDU4QTI4bXlEWFZma1A0bzN3?oc=5",
+   "published": "Fri, 01 Jan 2027 16:23:42 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiygFBVV95cUxOY0NfeFo4eFlVdHpFYVZLNlZxVGRwRW1IUmlnWS1GTWVlZHZjR2dQZ3k1TFRPbDE4eE5rR0IwZEFFUDVWQUJVWVRmQ2pucDhpaU5YeXdFOWJLU0lHWHF0eGQ0bF9VcHNBLTFKb0VVTTJLVE9Ma3dTSGFOc3hvaFd1V3pVTkQwUkt2WVV6TUVPbEtiTWtWT0xuSXNpTDNncjc2cDM4MWEwRkVVcnUwMmJzeEhqWkY5a05qMD",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "662708803056",
+   "source": "Google News: data breach",
+   "title": "Texas megachurch 'not aware' of data breach affecting members after church software incident - Christian Post",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNNzNkb3ROSFJTQUt4WjJSUVVvbWF0N0JZLXZsTzhMTi1lU2Y1ODI0aHFobDRMSmk1dkhiZ0YwQldEWmltYTVVaml5bTZ2bURTM3BYdHNKZndoaTgzRDZaYlFhZVlzbDNaVDJtU1AtYlpITE1RREkzdWdhSlFIQjgwN3BMVFFUcllRQnJKdFRxY0xiaHVDNmVOeWNWUmFBWEo5MVE?oc=5",
+   "published": "Fri, 01 Jan 2027 10:04:10 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiogFBVV95cUxNNzNkb3ROSFJTQUt4WjJSUVVvbWF0N0JZLXZsTzhMTi1lU2Y1ODI0aHFobDRMSmk1dkhiZ0YwQldEWmltYTVVaml5bTZ2bURTM3BYdHNKZndoaTgzRDZaYlFhZVlzbDNaVDJtU1AtYlpITE1RREkzdWdhSlFIQjgwN3BMVFFUcllRQnJKdFRxY0xiaHVDNmVOeWNWUmFBWEo5MVE?oc=5\" target=\"_blank\">Texas me",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "45eaf2594c53",
+   "source": "Google News: data breach",
+   "title": "Did the Daedong-USA data breach affect your information? You may qualify for a class action settlement. - Claim Depot",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1sMkROUkpOYkdYTFZWdjJyM1hVRUZIU0l1QkJmdUl0T0dfdTBoMnJ6RVJ1TWZ2WmVPWUVXSmo3aVdFb1A0cmRjc0I2aThKMmlsbTVHNXRoTjQzQmlEbFZtYlk3SWRfUS1BYUc4WGtB?oc=5",
+   "published": "Fri, 01 Jan 2027 19:00:01 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTE1sMkROUkpOYkdYTFZWdjJyM1hVRUZIU0l1QkJmdUl0T0dfdTBoMnJ6RVJ1TWZ2WmVPWUVXSmo3aVdFb1A0cmRjc0I2aThKMmlsbTVHNXRoTjQzQmlEbFZtYlk3SWRfUS1BYUc4WGtB?oc=5\" target=\"_blank\">Did the Daedong-USA data breach affect your information? You may qualify for a ",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "aba5b0ace91e",
+   "source": "Google News: data breach",
+   "title": "Coupler.io expands breach alerts after Salesforce suspends app access - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9GOWV4YzJEeDdyNHFWYXRYVDVmZ2hlc1lPcWQ2ZU11LVl0YW44aGcycWxvNWpwZUJmQ1UtaEpCNmxsbTNQODJRTHYyZU5mRVI3aWNvZWpzUTk3ZmZCLVg2VFRLNVVlRUVvaUVMNVpUQTNlUQ?oc=5",
+   "published": "Fri, 01 Jan 2027 15:41:06 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMickFVX3lxTE9GOWV4YzJEeDdyNHFWYXRYVDVmZ2hlc1lPcWQ2ZU11LVl0YW44aGcycWxvNWpwZUJmQ1UtaEpCNmxsbTNQODJRTHYyZU5mRVI3aWNvZWpzUTk3ZmZCLVg2VFRLNVVlRUVvaUVMNVpUQTNlUQ?oc=5\" target=\"_blank\">Coupler.io expands breach alerts after Salesforce suspends app access</a>",
+   "score": 10,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b",
+    "\\b(suspend(ed|s)?|offline|outa"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "3e2fa5828a8b",
+   "source": "Google News: data breach",
+   "title": "Plaud Data Breach Exposes Some Recordings, Transcripts, and AI Summaries - The Mac Observer",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNU0xRYmhoN21VNTJmcUloYnBqUUdzVHpUUmZULWN2MWhYMTk2RlNyaEVhQXMtaTdjYWRIWEpaazBVUEJmS1ZrRlZQS1VSNXo0elZGQXVzeG5oN3RzTExfUUJiZndieHA4ajhJRHIySzFlYkpmNDNINThnb3NMWG9wR2xUWWUxYXd3MENJX0JZN21vX3JvbmlsT2tqWnZWSU9BTXB3eEtDTQ?oc=5",
+   "published": "Fri, 01 Jan 2027 17:48:45 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxNU0xRYmhoN21VNTJmcUloYnBqUUdzVHpUUmZULWN2MWhYMTk2RlNyaEVhQXMtaTdjYWRIWEpaazBVUEJmS1ZrRlZQS1VSNXo0elZGQXVzeG5oN3RzTExfUUJiZndieHA4ajhJRHIySzFlYkpmNDNINThnb3NMWG9wR2xUWWUxYXd3MENJX0JZN21vX3JvbmlsT2tqWnZWSU9BTXB3eEtDTQ?oc=5\" target=\"_blank\">P",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "074da6979403",
+   "source": "Google News: data breach",
+   "title": "Zapier Suffers Data Breach, Warns of Potential Exposure of Sensitive Credentials - GBHackers News",
+   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9QZmJIdG9PNlZ4Y3d0Z2o4b3hVUG0xOWF0S1NEZnFSa0VwQTNQZzc1aWFnU0R2TkxxRW5uSUJoZXZZNklEX1lMckJ0d0pRQ09KY0I00gFYQVVfeXFMTTlyMHFRa3NueDEtOGdtNFBUZTlZNXZBTjQ2eFlEWEZQaHN3VjFhbldaNmRIQ3lnZ2stNGJiclJCYWdFQzZxdldscHotUWlaeVZLMWxINUhRcg?oc=5",
+   "published": "Fri, 01 Jan 2027 13:02:21 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiU0FVX3lxTE9QZmJIdG9PNlZ4Y3d0Z2o4b3hVUG0xOWF0S1NEZnFSa0VwQTNQZzc1aWFnU0R2TkxxRW5uSUJoZXZZNklEX1lMckJ0d0pRQ09KY0I00gFYQVVfeXFMTTlyMHFRa3NueDEtOGdtNFBUZTlZNXZBTjQ2eFlEWEZQaHN3VjFhbldaNmRIQ3lnZ2stNGJiclJCYWdFQzZxdldscHotUWlaeVZLMWxINUhRcg?oc=5\" target=\"_",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "d5585f3bfcd7",
+   "source": "Google News: data breach",
+   "title": "PowerSchool Settles New York Data Breach Probe for $1.2 Million - Bloomberg Law News",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPeEZIVy1Od1pReklnLTJTVTh2cExkQUVZNTBTVEJSUE8zRGp6LWVrMkd2U3FKNVNQUkR5LUFxUmRQRzlkSGtENnRBN2NaZmFtVHRIRG8wVHpLR2dtajZYZjRSLUgtYk1zNTBLeDlsUFR2Z0hhY3lobFdpMUdGYzRzY052eEs1SnljaHJTOXVoWnR2bTNJR3MzSWo3UC1LcUhjd1FQaXF3?oc=5",
+   "published": "Thu, 31 Dec 2026 17:37:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMipgFBVV95cUxPeEZIVy1Od1pReklnLTJTVTh2cExkQUVZNTBTVEJSUE8zRGp6LWVrMkd2U3FKNVNQUkR5LUFxUmRQRzlkSGtENnRBN2NaZmFtVHRIRG8wVHpLR2dtajZYZjRSLUgtYk1zNTBLeDlsUFR2Z0hhY3lobFdpMUdGYzRzY052eEs1SnljaHJTOXVoWnR2bTNJR3MzSWo3UC1LcUhjd1FQaXF3?oc=5\" target=\"_blank\">Pow",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "e420e876e821",
+   "source": "Google News: data breach",
+   "title": "Singapore Counselling Centre reports data breach involving mental health platform Mindlistic, US$50,000 ransom demand - CNA",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdjVSTkFLWWNGSldIdGRGeENBOFgxZ2h2eklGeXlacDRwOXpJZzVUTE5jWjJGenEydGM5cjhIRjR4d0w5YXpSUEdtNjljX190Qjk2eEFScGxDcUNjYnFVRGpWeHUwcG1vN2RZZ255cmRTeWdtcVNZVjJlUHYtSXRPNU1Od1k0Q29XRXh3S2tGaHlVTDl3OXM3U0d5a3Y3elA5N0hZenV0Sm9iNVNBdC1oZFZkN0gxTlZS?oc=5",
+   "published": "Fri, 01 Jan 2027 09:30:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdjVSTkFLWWNGSldIdGRGeENBOFgxZ2h2eklGeXlacDRwOXpJZzVUTE5jWjJGenEydGM5cjhIRjR4d0w5YXpSUEdtNjljX190Qjk2eEFScGxDcUNjYnFVRGpWeHUwcG1vN2RZZ255cmRTeWdtcVNZVjJlUHYtSXRPNU1Od1k0Q29XRXh3S2tGaHlVTDl3OXM3U0d5a3Y3elA5N0hZenV0Sm9iNVNBdC1oZFZkN0gxTlZS?o",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "846ac3dfdc89",
+   "source": "Google News: data breach",
+   "title": "Singapore Counselling Centre Data Breach: 8,700 Clients Affected, Some Passwords Copied. What to Do - https://www.misslobang.com/",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOWG1mNkV0YXVzcW9IeW9wZk5TdVF1bWhjQ2VyZFpGdEZBLVdldnlFS012UjJ1Y1NWY0FMNUp4VEZXaEtKbzNqSUx5a2dueExMVHpUMldYeWE1RU9CNkppU3pBdjljZ0pKOHJZWjBrbnRYY3JRems5S3Y2cnRfSjlOR2h0MjU4UnRVbERua2RuSzk4WG1ycmV0bGY0RQ?oc=5",
+   "published": "Fri, 01 Jan 2027 14:30:29 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMimwFBVV95cUxOWG1mNkV0YXVzcW9IeW9wZk5TdVF1bWhjQ2VyZFpGdEZBLVdldnlFS012UjJ1Y1NWY0FMNUp4VEZXaEtKbzNqSUx5a2dueExMVHpUMldYeWE1RU9CNkppU3pBdjljZ0pKOHJZWjBrbnRYY3JRems5S3Y2cnRfSjlOR2h0MjU4UnRVbERua2RuSzk4WG1ycmV0bGY0RQ?oc=5\" target=\"_blank\">Singapore Counsel",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "3f636c3fd4b4",
+   "source": "Google News: data breach",
+   "title": "Plaud discloses data breach affecting user recordings and transcripts - Techloy",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQaThkYmpoeHduR245UXJpSmdLelFrcUd5eEZfQVNsVFBZd3dvRDFoeVNUVGdIbGVVcmQwdXotYUYyOTVUMjdHLTJac1puemJTVEpqbWVPQnFKNWl6VWFyb2x2TWd0d0Fpc3ZqdGJIdnpzNE5SOXZwNjg2UGdnTUQ4Q0NITE5hay0zZ3V6OHBHYkZKbXZ1XzljUlFLRlRlSXNKQ2hRbV9lblE5bUU?oc=5",
+   "published": "Fri, 01 Jan 2027 17:02:15 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxQaThkYmpoeHduR245UXJpSmdLelFrcUd5eEZfQVNsVFBZd3dvRDFoeVNUVGdIbGVVcmQwdXotYUYyOTVUMjdHLTJac1puemJTVEpqbWVPQnFKNWl6VWFyb2x2TWd0d0Fpc3ZqdGJIdnpzNE5SOXZwNjg2UGdnTUQ4Q0NITE5hay0zZ3V6OHBHYkZKbXZ1XzljUlFLRlRlSXNKQ2hRbV9lblE5bUU?oc=5\" target=\"_bla",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "139a4f767d18",
+   "source": "Google News: data breach",
+   "title": "Chemist Warehouse takes website offline after breach hits 4,300 customers - Startup Fortune",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOVl8zZUFic0dLOXRCV2RDMDdHTnN0N2xFVnotTGM4bWs0MnA0eUpwc3JGNi1sWXZTcW5NYWNiSGRPc2Nwa0xHaWxQdTZ1X3FXdEVNdy1ZQjdqcWRrX3g5RGh5VGNjUTFNR29qdERNb2VDNE1XUmtJLUJzTEhWVzlrcU1NVExPbmJyYXo1QWlnZnJMLTRLUzlWcDRPTG9kdEJxSHc?oc=5",
+   "published": "Fri, 01 Jan 2027 11:57:01 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiogFBVV95cUxOVl8zZUFic0dLOXRCV2RDMDdHTnN0N2xFVnotTGM4bWs0MnA0eUpwc3JGNi1sWXZTcW5NYWNiSGRPc2Nwa0xHaWxQdTZ1X3FXdEVNdy1ZQjdqcWRrX3g5RGh5VGNjUTFNR29qdERNb2VDNE1XUmtJLUJzTEhWVzlrcU1NVExPbmJyYXo1QWlnZnJMLTRLUzlWcDRPTG9kdEJxSHc?oc=5\" target=\"_blank\">Chemist ",
+   "score": 10,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\b(\\d{1,3}(,\\d{3})+|\\d+(\\.\\d+)"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "4109159f43a2",
+   "source": "Google News: data breach",
+   "title": "Australian share traders alerted over data breach - Australian Conveyancer",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOWHZBRlVOR3hDSXo0X2ZBQUI2X1R1Qmx1TzZvdFlXTlg4cURleWIteUp0MloyX2hVYWsxNmprNzM0MmlodXVZOFJSWkRtNXNxczNVQUxuT0hVOGdvdWV0Y3NrVHdoM05Qb1FpeWIxRUNDQzdnTTZXZlJoZlFpLW5WY2ZlWEhLdGhVSHhaWUNiUkNCMktfYWdFMVB2c2NScWxN?oc=5",
+   "published": "Fri, 01 Jan 2027 08:00:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMioAFBVV95cUxOWHZBRlVOR3hDSXo0X2ZBQUI2X1R1Qmx1TzZvdFlXTlg4cURleWIteUp0MloyX2hVYWsxNmprNzM0MmlodXVZOFJSWkRtNXNxczNVQUxuT0hVOGdvdWV0Y3NrVHdoM05Qb1FpeWIxRUNDQzdnTTZXZlJoZlFpLW5WY2ZlWEhLdGhVSHhaWUNiUkNCMktfYWdFMVB2c2NScWxN?oc=5\" target=\"_blank\">Australian ",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "9a2ca40ea9f0",
+   "source": "Google News: data breach",
+   "title": "Baylor Scott & White data breach exposes personal info of nearly 8 million Texans - Yahoo",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQeFpjTkpEa3ltNFNXODRLdlkyR2FiX2tFOHlwSjJKLW1LMGpKaU0wNldqbkNwQUhkZ0FxUlR2VncxOGVjTDI5YzNLQUZqcThSR1V4SE9GblpXanhLaEJYV1JPMXA0LWtYekZBWjV0c1hxNFdQQ3dBYm0taWh3SHhHNG5JcnFjdDhBdUh4NA?oc=5",
+   "published": "Thu, 31 Dec 2026 20:07:18 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMijAFBVV95cUxQeFpjTkpEa3ltNFNXODRLdlkyR2FiX2tFOHlwSjJKLW1LMGpKaU0wNldqbkNwQUhkZ0FxUlR2VncxOGVjTDI5YzNLQUZqcThSR1V4SE9GblpXanhLaEJYV1JPMXA0LWtYekZBWjV0c1hxNFdQQ3dBYm0taWh3SHhHNG5JcnFjdDhBdUh4NA?oc=5\" target=\"_blank\">Baylor Scott & White data breach expo",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "dd63051dda46",
+   "source": "Google News: cyberattack customers",
+   "title": "Volvo Car Korea says clients' personal data possibly leaked in cyberattack - The Korea Times",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNdnpHWlZVMUZCTFJFcXJOdUI5anVyeWNxVEJYbnJEYXBuV1hGWjN2QlJWSTNaV24ybXJoRmc5WHVrVUVqRlRaSlQzWmFBNVFiQ2NMbmJpYVk1eXJ3eUl4dFJGY1V4QkEtWldtMUQ2NGZKSjQyakkycGdZZDlIVmFZTlAxYmF2Z2FJeElUWTNuaDBpTWs0QThKWEhXZjNZNWhWQkpVUEV4WU1xdzh5M2d1cDJxak1WWTFxWDRoWkhXaEFQaGNra0ZWSEhHRVN2VVVJOW9z0gHTAUFVX3lxTE12ekdaVlUxRkJMUkVxck51QjlqdXJ5Y3FUQlhuckRhcG5XWEZaM3ZCUlZJM1pXbjJtcmhGZzlYdWtVRWpGVFpKVDNaYUE1UWJDY0xuYmlhWTV5cnd5SXh0UkZjVXhCQS1aV20xRDY0ZkpKNDJqSTJwZ1lkOUhWYVlOUDFiYXZnYUl4SVRZM25oMGlNazRBOEpYSFdmM1k1aFZCSlVQRXhZTXF3OHkzZ3VwMnFqTVZZMXFYNGhaSFdoQVBoY2trRlZISEdFU3ZVVUk5b3M?oc=5",
+   "published": "Fri, 01 Jan 2027 10:54:03 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi0wFBVV95cUxNdnpHWlZVMUZCTFJFcXJOdUI5anVyeWNxVEJYbnJEYXBuV1hGWjN2QlJWSTNaV24ybXJoRmc5WHVrVUVqRlRaSlQzWmFBNVFiQ2NMbmJpYVk1eXJ3eUl4dFJGY1V4QkEtWldtMUQ2NGZKSjQyakkycGdZZDlIVmFZTlAxYmF2Z2FJeElUWTNuaDBpTWs0QThKWEhXZjNZNWhWQkpVUEV4WU1xdzh5M2d1cDJxak1WWTFxWD",
+   "score": 10,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(personal|sensitive) (data|i",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "4c4067ff493c",
+   "source": "Google News: cyberattack customers",
+   "title": "Chemist Warehouse confirms data breach, goes offline; Peter Alexander hit by cyber attack - The Courier Mail",
+   "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNWjEzNmJBWlVBVk9vZ01nSXotUzVfYWtPTWlFT3NrSmx0ZV9RNDdOUk1qbHRjRXJTVXhYaXlWTXhaYlQ5ZnJqRlVpc1JKbk92S3BTa0ItUHJuWEZvRHV0NkJlekZJUGwxTW0yM1JxVEhKWFFUdTJ3Z0hORlg5OEFQMG13TEhsTnBfZGxTZXE3bnFTSzFYam5uZkxsYnI1MHIwS1NOZmlFT1otcENNM1BVTk5fZnc5cTJtM19pV3RjQXZRVVBNWFgyWThTanJwcTY2bm1HdlZIeHZRVUpTS2ptQ2RNejVQdW5aZ2VOaXJDcnRNY0x0?oc=5",
+   "published": "Fri, 01 Jan 2027 08:23:55 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi9AFBVV95cUxNWjEzNmJBWlVBVk9vZ01nSXotUzVfYWtPTWlFT3NrSmx0ZV9RNDdOUk1qbHRjRXJTVXhYaXlWTXhaYlQ5ZnJqRlVpc1JKbk92S3BTa0ItUHJuWEZvRHV0NkJlekZJUGwxTW0yM1JxVEhKWFFUdTJ3Z0hORlg5OEFQMG13TEhsTnBfZGxTZXE3bnFTSzFYam5uZkxsYnI1MHIwS1NOZmlFT1otcENNM1BVTk5fZnc5cTJtM1",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "263cb4a69c86",
+   "source": "Google News: data breach",
+   "title": "EveHR breach exposed employee benefits and voucher records - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBLNHdIcXpzTHRJaWYtMXZIYWZEYkZJc3JHVWJVQUVoQ203SkhEUHRQOEJXZUJnOGx0Q2JNUHpUdEpMV1h1T1N4RXI2THlINktCTzdOWXVNQTZBVzVlX2dyRXZFM3pEQ05nVmF3NA?oc=5",
+   "published": "Fri, 01 Jan 2027 15:41:05 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMibEFVX3lxTFBLNHdIcXpzTHRJaWYtMXZIYWZEYkZJc3JHVWJVQUVoQ203SkhEUHRQOEJXZUJnOGx0Q2JNUHpUdEpMV1h1T1N4RXI2THlINktCTzdOWXVNQTZBVzVlX2dyRXZFM3pEQ05nVmF3NA?oc=5\" target=\"_blank\">EveHR breach exposed employee benefits and voucher records</a>&nbsp;&nbsp;<font c",
+   "score": 8,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "87e598186aa9",
+   "source": "Google News: data breach",
+   "title": "Italian energy supplier A2A confirms customer data stolen, online platforms still down a week later - CEO Economy",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQMS1zYTNfS0U0N1M3V2dfUXZ1b2QzWlZncF9pSUg2MUVLZERlT3duQVhzRjhhZGlleVpXamx1ckNOaGJpQWszSkdNbVJaTWdNX045dXdnTkVKQUpROXFSU0I1VURIc1pPZC1vUXNzUDBEWUJtX01Qc3d0Vi1ScjJ3R1NiM0U4ZnhILUNVMmZwUWJFWjN5Z2sybG84bzkyem4tdWZF?oc=5",
+   "published": "Fri, 01 Jan 2027 15:52:45 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxQMS1zYTNfS0U0N1M3V2dfUXZ1b2QzWlZncF9pSUg2MUVLZERlT3duQVhzRjhhZGlleVpXamx1ckNOaGJpQWszSkdNbVJaTWdNX045dXdnTkVKQUpROXFSU0I1VURIc1pPZC1vUXNzUDBEWUJtX01Qc3d0Vi1ScjJ3R1NiM0U4ZnhILUNVMmZwUWJFWjN5Z2sybG84bzkyem4tdWZF?oc=5\" target=\"_blank\">Italian",
+   "score": 8,
+   "matched_terms": [
+    "\\b(customer|patient|passenger|",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "e41eefe42924",
+   "source": "Google News: cyberattack customers",
+   "title": "Chemist Warehouse says customer data stolen in cyber attack, shuts down website - SBS",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOdHA3OWVydGxJMG51M1RyOGpYVlB5MElFOGo2d3E1LTF3SDdfZVRKUlN5REtMWEFXeWkxTkJaTVVLLXVBdS12SlZSZUpXMFRZdjZqZUJyUU9BV2NMTUdQTzZjamhTWC0wQkZxcEdQZ0t1Nk5uTm04cWFoWmw4NEN1bg?oc=5",
+   "published": "Fri, 01 Jan 2027 07:39:43 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMigAFBVV95cUxOdHA3OWVydGxJMG51M1RyOGpYVlB5MElFOGo2d3E1LTF3SDdfZVRKUlN5REtMWEFXeWkxTkJaTVVLLXVBdS12SlZSZUpXMFRZdjZqZUJyUU9BV2NMTUdQTzZjamhTWC0wQkZxcEdQZ0t1Nk5uTm04cWFoWmw4NEN1bg?oc=5\" target=\"_blank\">Chemist Warehouse says customer data stolen in cyber ",
+   "score": 8,
+   "matched_terms": [
+    "\\b(customer|patient|passenger|",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "44d509793a5f",
+   "source": "Google News: ARTEX",
+   "title": "Cybersecurity News: Orlando Health cyberattack, Pentagon’s corporate offensive, government servers exposed - CISO Series",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcFhISGxZNGRLdTNCMUxHZ0lCMl9FS2JuQ0YwS1ZjeU94UXVSUzI0WTBvOUJIZ0VCRVVmTEk4dmJUMHNOSms1b0pFQ2FzR0RBQ2lDNFVPYzZzYXVXb1RDY2pQOUJDSTBPWVdzNEZ4RGR3NHdnT3BBZk1CbXdLZUhrLXFzY1BidmJNZEl0WlM5aFRRYmNwSkxETXh2UzFDMllia1h3ajZtb2xHVnVXNnJfWHBKNnJxaHhnR3RSS1VaV3dLVFdD?oc=5",
+   "published": "Mon, 28 Dec 2026 11:00:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMixAFBVV95cUxQcFhISGxZNGRLdTNCMUxHZ0lCMl9FS2JuQ0YwS1ZjeU94UXVSUzI0WTBvOUJIZ0VCRVVmTEk4dmJUMHNOSms1b0pFQ2FzR0RBQ2lDNFVPYzZzYXVXb1RDY2pQOUJDSTBPWVdzNEZ4RGR3NHdnT3BBZk1CbXdLZUhrLXFzY1BidmJNZEl0WlM5aFRRYmNwSkxETXh2UzFDMllia1h3ajZtb2xHVnVXNnJfWHBKNnJxaHhnR3",
+   "score": 7,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": "2026-12-orlando-health",
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "98fc5a9bd514",
+   "source": "Google News: data breach",
+   "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets - The Hacker News",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1adWo4SEp5bnBhYUlXcllBTTF6blF0WWZZdFhIV1N6cjIyWE03cW9sUENTdDNkeXVlM2VmYUJLQW5PSk5KR1oxWjV4R2xEYWYyZE5TS1R5UnBnU19MUGc3NC0xbzFCR0hmbF8wbTNLNU1QV1E2eGFZQlhzanFBX0E?oc=5",
+   "published": "Fri, 01 Jan 2027 07:02:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE1adWo4SEp5bnBhYUlXcllBTTF6blF0WWZZdFhIV1N6cjIyWE03cW9sUENTdDNkeXVlM2VmYUJLQW5PSk5KR1oxWjV4R2xEYWYyZE5TS1R5UnBnU19MUGc3NC0xbzFCR0hmbF8wbTNLNU1QV1E2eGFZQlhzanFBX0E?oc=5\" target=\"_blank\">Foxit Confirms Admin Console Breach, Urges Microsoft Ent",
+   "score": 6,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "7c8bc035e4b8",
+   "source": "Google News: data breach",
+   "title": "Turkish scholarship breach affects applicants and their references - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9tTjQ5NXN6eEpSV2VMMDlmWTh0dE82VG9sdFFlaTJuSHNzUmNIR2w1MnBOZEprbGZmdTNsYkp6NDBFeW1LcHg5VldsblhwMHNYNi1wMU1QeGtBenNiVnlUN3hISmRfeDZ4S1JZcEtVdGpqMUdFRmN5a3hR?oc=5",
+   "published": "Fri, 01 Jan 2027 15:41:04 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiekFVX3lxTE9tTjQ5NXN6eEpSV2VMMDlmWTh0dE82VG9sdFFlaTJuSHNzUmNIR2w1MnBOZEprbGZmdTNsYkp6NDBFeW1LcHg5VldsblhwMHNYNi1wMU1QeGtBenNiVnlUN3hISmRfeDZ4S1JZcEtVdGpqMUdFRmN5a3hR?oc=5\" target=\"_blank\">Turkish scholarship breach affects applicants and their referen",
+   "score": 6,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "64eab3669c40",
+   "source": "Google News: data breach",
+   "title": "Plaud Data Breach: How to Check if You Were Affected - iPhone in Canada",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPSjNFMVRhNFhhazQtT2JTSDd3c19hd3dDZ19JYUI0SkM2bElHY2YzbjlWb09HdXpMMDRwdzlGb1UxbkRPT196YmxaaE1TbFhZSkxVbDZZUXI3TjVQeXZfYURYVWMzUnBQbDZTVGNXazRaOFY4Tzl2NWdPdHg4VGg0cndQcEczbnNVSUE?oc=5",
+   "published": "Fri, 01 Jan 2027 18:15:26 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiigFBVV95cUxPSjNFMVRhNFhhazQtT2JTSDd3c19hd3dDZ19JYUI0SkM2bElHY2YzbjlWb09HdXpMMDRwdzlGb1UxbkRPT196YmxaaE1TbFhZSkxVbDZZUXI3TjVQeXZfYURYVWMzUnBQbDZTVGNXazRaOFY4Tzl2NWdPdHg4VGg0cndQcEczbnNVSUE?oc=5\" target=\"_blank\">Plaud Data Breach: How to Check if You W",
+   "score": 6,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(webinar|whitepaper|sponsore"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "48d721017fec",
+   "source": "Google News: data breach",
+   "title": "Was my hunting or fishing license data stolen? What the Go Outdoors breach means in 8 states - Nacionale",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNaUwyVXNCUkJCRDZ0Y0sxajY3U25leFU5dFNYM3lwQ0cyZ0p5VTlyejRBbHJCLUlFd0lDRzZqZDNIY3dnSGduQkp6Y19LMmpjSE51ZmVxTUF1SXJSbWpMcC1tOVNoMm9CSkEwVnN4T2xHTzREbXBVdjdhOGhSS0xHbTBvcTBGTG0waWUwNlgxOVJVMjNOMml5MGx3OUE5Y0xVVmw0N2ttSTNhejBtanlWLXhNMjZycUcwN1hn?oc=5",
+   "published": "Fri, 01 Jan 2027 07:36:29 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxNaUwyVXNCUkJCRDZ0Y0sxajY3U25leFU5dFNYM3lwQ0cyZ0p5VTlyejRBbHJCLUlFd0lDRzZqZDNIY3dnSGduQkp6Y19LMmpjSE51ZmVxTUF1SXJSbWpMcC1tOVNoMm9CSkEwVnN4T2xHTzREbXBVdjdhOGhSS0xHbTBvcTBGTG0waWUwNlgxOVJVMjNOMml5MGx3OUE5Y0xVVmw0N2ttSTNhejBtanlWLXhNMjZycUcwN1",
+   "score": 6,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "513bbc0904dc",
+   "source": "Google News: data breach",
+   "title": "Was my data stolen in the Accor breach? What the hotel group told guests, and what PTSB says - Nacionale",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZkpBLW93QUZGbHBVNDZjLUlhdWxKMTJJU0VQZnBvS0ZoSjFOVVFkd2tXNElPaEpaSFNoQk9SLTBiVGRIOFJEVTdWVE8wVUJBbjZJbUJ2SFZraHY4bHU3N1k2QTZ6c3NJeXEteVR0TDB6UEExNXhLdG12X0FLSzU3Q0hHYWFEbXRFeUw2R0tRZXF1Nkl0dDZheHlDYnZMck03MDhFYVgyaU9EMzluaWFRVXRwUQ?oc=5",
+   "published": "Fri, 01 Jan 2027 15:44:23 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxOZkpBLW93QUZGbHBVNDZjLUlhdWxKMTJJU0VQZnBvS0ZoSjFOVVFkd2tXNElPaEpaSFNoQk9SLTBiVGRIOFJEVTdWVE8wVUJBbjZJbUJ2SFZraHY4bHU3N1k2QTZ6c3NJeXEteVR0TDB6UEExNXhLdG12X0FLSzU3Q0hHYWFEbXRFeUw2R0tRZXF1Nkl0dDZheHlDYnZMck03MDhFYVgyaU9EMzluaWFRVXRwUQ?oc=5\" t",
+   "score": 6,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "98fc5a9bd514",
+   "source": "Google News: cyberattack customers",
+   "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets - The Hacker News",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1adWo4SEp5bnBhYUlXcllBTTF6blF0WWZZdFhIV1N6cjIyWE03cW9sUENTdDNkeXVlM2VmYUJLQW5PSk5KR1oxWjV4R2xEYWYyZE5TS1R5UnBnU19MUGc3NC0xbzFCR0hmbF8wbTNLNU1QV1E2eGFZQlhzanFBX0E?oc=5",
+   "published": "Fri, 01 Jan 2027 07:02:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE1adWo4SEp5bnBhYUlXcllBTTF6blF0WWZZdFhIV1N6cjIyWE03cW9sUENTdDNkeXVlM2VmYUJLQW5PSk5KR1oxWjV4R2xEYWYyZE5TS1R5UnBnU19MUGc3NC0xbzFCR0hmbF8wbTNLNU1QV1E2eGFZQlhzanFBX0E?oc=5\" target=\"_blank\">Foxit Confirms Admin Console Breach, Urges Microsoft Ent",
+   "score": 6,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "df69e01fa106",
+   "source": "Google News: cyberattack customers",
+   "title": "A2A: \"Data of Some Energy Customers Compromised in a Recent Cyberattack\" - jiji press",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPZmphdXYxcEdrQ1AyTTVHZ0NTdlZxczduQkFGQi04b21WOHdlM0hKQkxIcmpudkVCb2g3c3lnU1VObzFoVm9GWEhEellRQmhfZ3ZRUUlTVEZqb3BYSVoxSFVZemNrNWwwNDNBV0ZZNGxnaVNDNUNSekJpdlN6NHJYV2wzazY?oc=5",
+   "published": "Fri, 01 Jan 2027 12:48:36 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMihAFBVV95cUxPZmphdXYxcEdrQ1AyTTVHZ0NTdlZxczduQkFGQi04b21WOHdlM0hKQkxIcmpudkVCb2g3c3lnU1VObzFoVm9GWEhEellRQmhfZ3ZRUUlTVEZqb3BYSVoxSFVZemNrNWwwNDNBV0ZZNGxnaVNDNUNSekJpdlN6NHJYV2wzazY?oc=5\" target=\"_blank\">A2A: \"Data of Some Energy Customers Compromised ",
+   "score": 6,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "80c553ea4435",
+   "source": "Google News: cyberattack customers",
+   "title": "Brunello Cucinelli confirms corporate files stolen after cyberattack; online store remains operational - Gizmo Times",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVlplV09HYVprN09PZEUwWVVBWjVJQTVkck1POHU3NFl2VzRTMDN1QVp2RGRfLVhMWms1dW5IMlV0OEFqazRndlJuNzJzWUZlY0ZwczhJMzlQM09lX3l0RGJ0UGRUMEtpaG5xRXY3ZVVwSHc0cERLclZkUS1vTVB4b25JcDRJbXBDdzVMN2REX2RMQ3FDQUN4ek9oV196TGs?oc=5",
+   "published": "Fri, 01 Jan 2027 14:32:04 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMinwFBVV95cUxQVlplV09HYVprN09PZEUwWVVBWjVJQTVkck1POHU3NFl2VzRTMDN1QVp2RGRfLVhMWms1dW5IMlV0OEFqazRndlJuNzJzWUZlY0ZwczhJMzlQM09lX3l0RGJ0UGRUMEtpaG5xRXY3ZVVwSHc0cERLclZkUS1vTVB4b25JcDRJbXBDdzVMN2REX2RMQ3FDQUN4ek9oV196TGs?oc=5\" target=\"_blank\">Brunello Cuc",
+   "score": 6,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "bd5ee32b87ba",
+   "source": "Google News: cyberattack customers",
+   "title": "BOV cautions customers against SMS phishing links following cyberattack - The Malta Independent Online",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPa1BtNnJieGRsTmlHUTluWndSRGZ5U3VmaVFOVm1lbWtwajNwQzY0RGl5X0tnanFXNkZTajdvRVZObWpSMDFkb3NRTHlZTktkc2lhQUpvZVdkQnlzTW00NTdvc3J6N09lUmdXNWlhSldJeS1Hd3Nwa0k4WnBBOFZNQlhRdFhGMmFaTTFTbmY1TWFXSjB5VEtpdFFEaFVqOHlSQ28zR2JWM0lIREFGczJKTUd2WS1OTU5GLWVkRlBrZVIwcWhXcldEZ3FwSlBQaDF5S3hoQVJmWWlNUlNm?oc=5",
+   "published": "Fri, 01 Jan 2027 14:02:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi3AFBVV95cUxPa1BtNnJieGRsTmlHUTluWndSRGZ5U3VmaVFOVm1lbWtwajNwQzY0RGl5X0tnanFXNkZTajdvRVZObWpSMDFkb3NRTHlZTktkc2lhQUpvZVdkQnlzTW00NTdvc3J6N09lUmdXNWlhSldJeS1Hd3Nwa0k4WnBBOFZNQlhRdFhGMmFaTTFTbmY1TWFXSjB5VEtpdFFEaFVqOHlSQ28zR2JWM0lIREFGczJKTUd2WS1OTU5GLW",
+   "score": 6,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(SIM swap|identity (theft|fr"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "c57e52bc198a",
+   "source": "Google News: cyberattack customers",
+   "title": "AI Note-Taking Platform Plaud Hit by Cyberattack; Some Users' Recordings, Transcripts & AI Summaries Accessed - Goody Feed",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUGdXdkxWSTF5ZlczaG1uUmhseHJqYnpmYTNmWDg4V3Q1UDU5WmVLYmtQS3B6clI1Q0JNRlQ1RGs1cXJzUFJ5Y1FMdjdFUkxfWVVNUE1zaWVVTWdiLWFVcHRiZHBteVZCcGxmTlY2VktzVHc3VlItUHVwekI3Mll0bHlxTjJBWWNLZzZPN0VoT0xmSFdzWjAyV3FHZU90X01iOGdTdE9sVmJRd2dEY0d0cUs1alhuQ29vckpTUmh1REVTN1pIV2c?oc=5",
+   "published": "Fri, 01 Jan 2027 08:12:52 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMixgFBVV95cUxPUGdXdkxWSTF5ZlczaG1uUmhseHJqYnpmYTNmWDg4V3Q1UDU5WmVLYmtQS3B6clI1Q0JNRlQ1RGs1cXJzUFJ5Y1FMdjdFUkxfWVVNUE1zaWVVTWdiLWFVcHRiZHBteVZCcGxmTlY2VktzVHc3VlItUHVwekI3Mll0bHlxTjJBWWNLZzZPN0VoT0xmSFdzWjAyV3FHZU90X01iOGdTdE9sVmJRd2dEY0d0cUs1alhuQ29vck",
+   "score": 6,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "9fed1f96551c",
+   "source": "Google News: cyberattack customers",
+   "title": "TUI Airways warns passengers’ passport and bank details may have been accessed in cyberattack - Yahoo News New Zealand",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPeE5yMmkxU2JwMXlCaTRBTC0taEZFSnhNM3BXRldhVktmQ2dsMGgzUHUwZHJJNWQzMFlYWldvN29vWGdNNlh1RHRzRWtUY0tlODM1UlNzYUZ1ZGtNVVZZdUJoWEFBa0RmZ1J4cThqbV9aRFlTa0NlSUdxS1ItdVNjTjZoSGI?oc=5",
+   "published": "Thu, 31 Dec 2026 07:37:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMihAFBVV95cUxPeE5yMmkxU2JwMXlCaTRBTC0taEZFSnhNM3BXRldhVktmQ2dsMGgzUHUwZHJJNWQzMFlYWldvN29vWGdNNlh1RHRzRWtUY0tlODM1UlNzYUZ1ZGtNVVZZdUJoWEFBa0RmZ1J4cThqbV9aRFlTa0NlSUdxS1ItdVNjTjZoSGI?oc=5\" target=\"_blank\">TUI Airways warns passengers’ passport and bank ",
+   "score": 6,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "d5145d6e4067",
+   "source": "Google News: cyberattack customers",
+   "title": "Bank Cyberattacks: Is Your Money Safe? Know What Happens If Hackers Strike - The Hans India",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdGNqTU1GcUgtX2tuX1FLSWNjMlBxelJXaTFtQzdUNDdVREJVRVBDaXBfSlJIMDJ4SWRPZm1JRHhFaWhfTHdpbWRuYlgxYXl1UFNxQzVwWGdNZUhpLU9Td1dWbFB0bDF3YlNJY2FSN3RrUXE3TGhMdGVTTGF0dTR3OHBXRl83RVoxN3RMTlJqLXB2WF9zemowbC16X1ZXdjZwSXNSR1o5TGE4SlNZcGc5Nm16RlDSAboBQVVfeXFMUHRzZER0bkpaNDVXdmJoeVNUZDMwd24zUC1DME9CWjl5ekdLek9RaVRYYXBTM1FjRFlGY0VvQmsydG1IVnlOcE1hRjRGcVc4Q18tZlN1dDF3UkNBOGFmcXRCazBRSGJENzhmX0ZpNjZ4T2FXU011RW84QzBqNVYyeWVUZk53NEFTaHJUTFU2dGxINWtUQ0UzYlA1NFhNTWFfcmFoVm41bnQ2VEg0RFM5WmRvWkVEUVhYbExR?oc=5",
+   "published": "Fri, 01 Jan 2027 09:22:09 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxPdGNqTU1GcUgtX2tuX1FLSWNjMlBxelJXaTFtQzdUNDdVREJVRVBDaXBfSlJIMDJ4SWRPZm1JRHhFaWhfTHdpbWRuYlgxYXl1UFNxQzVwWGdNZUhpLU9Td1dWbFB0bDF3YlNJY2FSN3RrUXE3TGhMdGVTTGF0dTR3OHBXRl83RVoxN3RMTlJqLXB2WF9zemowbC16X1ZXdjZwSXNSR1o5TGE4SlNZcGc5Nm16RlDSAboBQV",
+   "score": 6,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\bhack(ed|ers?)\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "7d3864d090fa",
+   "source": "Google News: ARTEX",
+   "title": "Orlando Health is fending off an AI cyberattack. What does that mean? - Tampa Bay Times",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMk14cDlXM0JySnhITlBiT3ExWjFyMjRPdXRTME9HRllpWW84bFBKMzBiM2toelJPR0dPMkRILVUwcDZNZVhsSHRQVkpjZ05oRkpmX3lsbGF3QkFxeEgtbVZOb3ZjT2dkdnZVVzdNVFFhYUlzcU04aGdrRmJscEl5Y2hWSUMzekYzV0kwNTdlXzZxS0RuWDNjUzNmUVE?oc=5",
+   "published": "Thu, 31 Dec 2026 18:52:35 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxNMk14cDlXM0JySnhITlBiT3ExWjFyMjRPdXRTME9HRllpWW84bFBKMzBiM2toelJPR0dPMkRILVUwcDZNZVhsSHRQVkpjZ05oRkpmX3lsbGF3QkFxeEgtbVZOb3ZjT2dkdnZVVzdNVFFhYUlzcU04aGdrRmJscEl5Y2hWSUMzekYzV0kwNTdlXzZxS0RuWDNjUzNmUVE?oc=5\" target=\"_blank\">Orlando Health i",
+   "score": 5,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": "2026-12-orlando-health",
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "d2347204cb8b",
+   "source": "Google News: ARTEX",
+   "title": "Virginia declares state of emergency over escalating AI cyberattacks - BleepingComputer",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOc1dXd0NWTERnVTQ5TmR5RXB1d0hLUDZDZzRxTjNsMkJhYWVXSFJpZmdEUTZHN1VSVmtFVldmWUF0ODZpUDFwOHdFcnVfbUFhNk5aano4MmllS2s2Vzl3XzhCYVdpM3UxRHV4MFk4WVFOczJZM2pkZjMzNERiVDM0OUJwbG5aMTlLRWN1empOLThFNW5TaEc5bUNNeTJ1T011dndMSnhaWi1KNEhvRVhCTVZmVDNyZkU?oc=5",
+   "published": "Thu, 31 Dec 2026 20:56:54 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxOc1dXd0NWTERnVTQ5TmR5RXB1d0hLUDZDZzRxTjNsMkJhYWVXSFJpZmdEUTZHN1VSVmtFVldmWUF0ODZpUDFwOHdFcnVfbUFhNk5aano4MmllS2s2Vzl3XzhCYVdpM3UxRHV4MFk4WVFOczJZM2pkZjMzNERiVDM0OUJwbG5aMTlLRWN1empOLThFNW5TaEc5bUNNeTJ1T011dndMSnhaWi1KNEhvRVhCTVZmVDNyZkU?oc",
+   "score": 5,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "d1e986649352",
+   "source": "DataBreaches.net",
+   "title": "Info on thousands of Sotheby’s high-wealth bidders leaked after “nothing but silence and stalling”",
+   "link": "https://databreaches.net/2027/01/01/info-on-thousands-of-sothebys-high-wealth-bidders-leaked-after-nothing-but-silence-and-stalling/",
+   "published": "Fri, 01 Jan 2027 13:41:40 +0000",
+   "summary": "The Ransomnews Research Team reports: An extortion group calling itself CuckLeaks has published a file it says it took from Sotheby’s. Ransomnews went through it. It holds 4,622 client records, and 678 of them list the lots that client bought or lost at auction, with the amounts. One marks a client ",
+   "score": 4,
+   "matched_terms": [
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "0bc101e598df",
+   "source": "Google News: data breach",
+   "title": "Chemist Warehouse Breach Hits 4,300, Site Stays Offline - shattered.io",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNandJRzRCMzRhak9RZVhWRWNRUTJYczBkYjB2R01rWU9FY0JfOFEyaW52OXJhSDItc0pRaXozaWV3Y2FlbXBnTldFX0t0UDFEMVYtMmZoYWhWMEJ3a0YxMzVCLS1RRUlpYUpyaXdKYkpTTGY2OTRpVFlGRUJELURNRDJYNmVLcXA5dnlxa0JvdjBrUQ?oc=5",
+   "published": "Fri, 01 Jan 2027 14:00:54 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMikgFBVV95cUxNandJRzRCMzRhak9RZVhWRWNRUTJYczBkYjB2R01rWU9FY0JfOFEyaW52OXJhSDItc0pRaXozaWV3Y2FlbXBnTldFX0t0UDFEMVYtMmZoYWhWMEJ3a0YxMzVCLS1RRUlpYUpyaXdKYkpTTGY2OTRpVFlGRUJELURNRDJYNmVLcXA5dnlxa0JvdjBrUQ?oc=5\" target=\"_blank\">Chemist Warehouse Breach Hits",
+   "score": 4,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "e31bb77c6ebf",
+   "source": "Google News: data breach",
+   "title": "Vail Resorts Breach Exposes 8.9 Million Emails, Including Epic Pass Purchases - SnowBrains",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1tcUkwa0Z3NExJZ0FqZDZTcVlUeUxjcWZ3TE82SU14ekY2N0RxZk5xUWtpVWQ0WU1UdUVmeWhSbFBsUlpQY1BTd0VGSFNuWTQ3em1NSnIySERLUjVO?oc=5",
+   "published": "Thu, 31 Dec 2026 15:45:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiXEFVX3lxTE1tcUkwa0Z3NExJZ0FqZDZTcVlUeUxjcWZ3TE82SU14ekY2N0RxZk5xUWtpVWQ0WU1UdUVmeWhSbFBsUlpQY1BTd0VGSFNuWTQ3em1NSnIySERLUjVO?oc=5\" target=\"_blank\">Vail Resorts Breach Exposes 8.9 Million Emails, Including Epic Pass Purchases</a>&nbsp;&nbsp;<font colo",
+   "score": 4,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "009f3e023c39",
+   "source": "Google News: data breach",
+   "title": "Security breach on Idaho Fish and Game third-party site; multiple states potentially affected - KTVB",
+   "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOWGxjbFpUbENZWEVmMzcwaDhaQ2V1dDhHcW0zTWFuY0Q4RzNIeTVXSDhVb2xPMWgzX1BlamkxR0p4eEwtRDdrSm43WjlpOXVRSVZjWmhRcFEycnlqRVo0eDhjRGFZMGhyYW0zVHBPcTVraE9YemhiWDQ1OW9DdVU0eUVNczJBVVdvQzlFNjdYMWg3OUhGc3NObWpzZTAwTmd6Q1dWOVU2WFY1MWFxcG5jR2ppSkd0alJoZEVoTUhzYnVrUlZpLXB5bjlrcUVzWVAzYkp5OVpucWVpSHo1dzNhTi1PODd2NGtJaFg0ZHU5dkM0VDdheDdLcVdodmxpOUk?oc=5",
+   "published": "Thu, 31 Dec 2026 22:57:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi_wFBVV95cUxOWGxjbFpUbENZWEVmMzcwaDhaQ2V1dDhHcW0zTWFuY0Q4RzNIeTVXSDhVb2xPMWgzX1BlamkxR0p4eEwtRDdrSm43WjlpOXVRSVZjWmhRcFEycnlqRVo0eDhjRGFZMGhyYW0zVHBPcTVraE9YemhiWDQ1OW9DdVU0eUVNczJBVVdvQzlFNjdYMWg3OUhGc3NObWpzZTAwTmd6Q1dWOVU2WFY1MWFxcG5jR2ppSkd0alJoZE",
+   "score": 4,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "bfc258cbc6e6",
+   "source": "Google News: data breach",
+   "title": "Chemist Warehouse finds breach of declined payments dataset - iTnews",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMmo5aG1GMEpTMlJvOEFWMnRmV0I1RzV6bU9JVnBEOVJvZzN4cURFZTRwRUItcWFrMnA1UlhEd3ZkYVFtV2hwMHdlM0RSSFRFOElWWHVmaFowcDUyVThxN1lwTHdOLW1rSzUyaEluQ3RxN1NsdVlrM01RZEw1U0ZvZ0ZacWN1cGRNMUpsckJzaEQxUEFoNXcxVXR2RjB2Zw?oc=5",
+   "published": "Fri, 01 Jan 2027 05:58:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMingFBVV95cUxQMmo5aG1GMEpTMlJvOEFWMnRmV0I1RzV6bU9JVnBEOVJvZzN4cURFZTRwRUItcWFrMnA1UlhEd3ZkYVFtV2hwMHdlM0RSSFRFOElWWHVmaFowcDUyVThxN1lwTHdOLW1rSzUyaEluQ3RxN1NsdVlrM01RZEw1U0ZvZ0ZacWN1cGRNMUpsckJzaEQxUEFoNXcxVXR2RjB2Zw?oc=5\" target=\"_blank\">Chemist Wareh",
+   "score": 4,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "ed9872b7f261",
+   "source": "Google News: data breach",
+   "title": "Plaud discloses a breach exposing customer recordings, transcriptions and AI summaries - Online Tech Tips",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOVGNoeHBOSS1YOXc2Mzg5Q0ZKOWpxWjF6emZzb2ZRR01hYV80bjdLd0E4OXg3TXRZUURPcEpRYVRwakJJS2lwcXRjMDJrT0Q2RW5pY3VVZHJNVWJwUVFjcnVVQ2gybnR1WXJ2Z3ozZnFGOGxadXdaY3ZUZEJINm8zc2RWcS1ubWh0ZEFVZkVnbVN4eF9G?oc=5",
+   "published": "Fri, 01 Jan 2027 18:34:52 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMilAFBVV95cUxOVGNoeHBOSS1YOXc2Mzg5Q0ZKOWpxWjF6emZzb2ZRR01hYV80bjdLd0E4OXg3TXRZUURPcEpRYVRwakJJS2lwcXRjMDJrT0Q2RW5pY3VVZHJNVWJwUVFjcnVVQ2gybnR1WXJ2Z3ozZnFGOGxadXdaY3ZUZEJINm8zc2RWcS1ubWh0ZEFVZkVnbVN4eF9G?oc=5\" target=\"_blank\">Plaud discloses a breach ex",
+   "score": 4,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "8a19063f48d0",
+   "source": "Google News: cyberattack customers",
+   "title": "Why the cyberattack on Maybank Singapore has security experts worried - South China Morning Post",
+   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPTzhHUDI3MldycHlRckR1dEFKNDkyVFFJaWVYa0VyS2d6X21qekRVdGNObEVwYzNMOEtXWk5tU1dzd2N2TjBBUDU3Ni1DcDRDeTY2WFYwTTRUcnpnMGFESDF4S0NLUU5SMXVmZk1NVDE5QW1jZXRKREd2b2phRGxmSXk2eVhNdDI4ZHhQUnJhMVdlX2NQdVJjd1VJWUJqclptMTVORDNZUDZIT0NZUHppQnhzenQ3R2ZCa0FPZDB0aE1YeWpXZk9TUVdqZ3dpMGxZ0gHQAUFVX3lxTE1kV0tCaGNlQTl1a3R2MHRsLVdWb2ItNlFfZ0xVa2lDbjR5cjFfV1E0N2p2R1RRR0s1U1JFQXpMUG4yZ2JPSEEwN19oREMwSkdzeDlXT2ZqYWN1TXVmZkIzcE1jaXpMN2dlWHY0WHFBRlo1ak1hOEUzU2F6X0VMY0FEcE5WT1lkZTNOZDRucEtXb0dMTUpUZjgzeGQ3a2g5LU9ibXRiUU1YSE50WkZ2TE0wVzhaZVBqbTRIb0tiT1p4SFNzZXBQQ1d6dHNZS2NNSFM?oc=5",
+   "published": "Fri, 01 Jan 2027 00:00:16 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi0AFBVV95cUxPTzhHUDI3MldycHlRckR1dEFKNDkyVFFJaWVYa0VyS2d6X21qekRVdGNObEVwYzNMOEtXWk5tU1dzd2N2TjBBUDU3Ni1DcDRDeTY2WFYwTTRUcnpnMGFESDF4S0NLUU5SMXVmZk1NVDE5QW1jZXRKREd2b2phRGxmSXk2eVhNdDI4ZHhQUnJhMVdlX2NQdVJjd1VJWUJqclptMTVORDNZUDZIT0NZUHppQnhzenQ3R2ZCa0",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": "2026-12-maybank-singapore",
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "14d8ee76f7a8",
+   "source": "Google News: cyberattack customers",
+   "title": "Cyberattack in Moselle: Eaux de l’Est notifies the CNIL - FrenchBreaches",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQWElqMlYwVHlEbFQ0ZEdqVWRhWTNRM0Z6cWZick1tVzNVN3ZsTTIyS1UzdEFGaTlkY1h0Q0dQLW1SMm5ILTVTZF9HNDJZSGdHdngtbjRpQTZNaEIxb0NNOEJ3M0RkOTk0a1V1NkV1ZnZqTlJZNFg5ZDNjbjdCeWhyNFFjeUxFWmowZXFrUWEtUzNLTkw3Y2k3QlZ0MWF5bm8?oc=5",
+   "published": "Fri, 01 Jan 2027 13:08:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMinwFBVV95cUxQWElqMlYwVHlEbFQ0ZEdqVWRhWTNRM0Z6cWZick1tVzNVN3ZsTTIyS1UzdEFGaTlkY1h0Q0dQLW1SMm5ILTVTZF9HNDJZSGdHdngtbjRpQTZNaEIxb0NNOEJ3M0RkOTk0a1V1NkV1ZnZqTlJZNFg5ZDNjbjdCeWhyNFFjeUxFWmowZXFrUWEtUzNLTkw3Y2k3QlZ0MWF5bm8?oc=5\" target=\"_blank\">Cyberattack ",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "955fe12cee82",
+   "source": "Google News: cyberattack customers",
+   "title": "DCB Bank Reports Cybersecurity Incident Amid Bank Cyberattack Concerns, No Financial Impact on Customers - Kotak Neo",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOQm5mZUxhWWN3VG5hMTBNUzZoYXMybDFwUk55ZzhfSENLRE0za0s2UThwSHFUQVJTTGI0NFhhYjViYmtFMzNKSEN2dUtvYzRCU2x1blY5V0lFNU9lbGZtTlcySDBZY25xRDV4dzcydW9FUTB6RF9OWlc5NzBWM2RySXJWNGdScHIzZ2h1M2x0VXFVbHdTRXFILXVpUi0ySEZNb2UzRUZmNEJPeU1tWUgxOS14TVZkdkRmdUZWN3B2Rm1PdlJXajRpdm5tZUtqb2hUVzQzbXhnTHM?oc=5",
+   "published": "Fri, 01 Jan 2027 03:13:33 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi2AFBVV95cUxOQm5mZUxhWWN3VG5hMTBNUzZoYXMybDFwUk55ZzhfSENLRE0za0s2UThwSHFUQVJTTGI0NFhhYjViYmtFMzNKSEN2dUtvYzRCU2x1blY5V0lFNU9lbGZtTlcySDBZY25xRDV4dzcydW9FUTB6RF9OWlc5NzBWM2RySXJWNGdScHIzZ2h1M2x0VXFVbHdTRXFILXVpUi0ySEZNb2UzRUZmNEJPeU1tWUgxOS14TVZkdkRmdU",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "3ebb6241b5e3",
+   "source": "Google News: cyberattack customers",
+   "title": "Plaud, the AI voice recorder giant, hacked: customer conversations compromised - FrenchBreaches",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVWw0Vmo3NXZIWGNJZ0Z6dWoyZU11YjY5QzFFSDFqR0hodi02RjlEQ1BHMVd0OXUyaWdwQ2tNb1dWYlhwY3JOLVhrOUlPUlZ1OUpuUU91Z3lNc1dIWU5BM1RYTC1TRUxuRk0tcEZoakp3dVdUcVRlWkFRY3RzOWROdFItc2pOdS00cjFr?oc=5",
+   "published": "Fri, 01 Jan 2027 16:47:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVWw0Vmo3NXZIWGNJZ0Z6dWoyZU11YjY5QzFFSDFqR0hodi02RjlEQ1BHMVd0OXUyaWdwQ2tNb1dWYlhwY3JOLVhrOUlPUlZ1OUpuUU91Z3lNc1dIWU5BM1RYTC1TRUxuRk0tcEZoakp3dVdUcVRlWkFRY3RzOWROdFItc2pOdS00cjFr?oc=5\" target=\"_blank\">Plaud, the AI voice recorder giant, hac",
+   "score": 4,
+   "matched_terms": [
+    "\\bhack(ed|ers?)\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "bee938da15db",
+   "source": "Google News: cyberattack customers",
+   "title": "Brasil Bitcoin confirms no customer losses after cyberattack - grafa.com",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNX0ZoWFRUWks0aU9QX0w2YTVMaVJXVzVmWTVfTXNHZGlCRW5nbHNZNXRTRkNKb0hHcVF4RGtqSXYwcnFpYl9pMjBTQ20wWmFBTWFmOU9vUEJMbWF2OG8zcHltSEg3S3JFRUdTUGQ4dzBvWFgyWndCWWFyZWVhZWk3aTJUdFQ4SHBOeHgwZnlDOF9UQXFSUjFCSzNWb2toM3ZpeG1WUGViSGU1T0JKSU9yNXRJQlFna0pDcWMyQklDVjhrcHJSZEx4UjU4MmMyUWptY2lBX084TEFmYjZ1?oc=5",
+   "published": "Fri, 01 Jan 2027 07:27:21 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi3AFBVV95cUxNX0ZoWFRUWks0aU9QX0w2YTVMaVJXVzVmWTVfTXNHZGlCRW5nbHNZNXRTRkNKb0hHcVF4RGtqSXYwcnFpYl9pMjBTQ20wWmFBTWFmOU9vUEJMbWF2OG8zcHltSEg3S3JFRUdTUGQ4dzBvWFgyWndCWWFyZWVhZWk3aTJUdFQ4SHBOeHgwZnlDOF9UQXFSUjFCSzNWb2toM3ZpeG1WUGViSGU1T0JKSU9yNXRJQlFna0pDcW",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "28e8dd8a50a8",
+   "source": "Google News: cyberattack customers",
+   "title": "PTSB website taken offline after cyberattack - The Journal",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQaUN6TFZVREQ0UGwwOVNycnd1aWNWWW1HOHlIekhZNHkzczIwejRUUHVld2phWGdFbmpPODJuQUJ1cnpnMjhTaUtKV1pwZnJmeUxGOXdpZk96TmxiVTB6OTFUT0dlQ2NFcm5qNV9acEc4VFFPamtfYWl4MzFGZTJrblZR?oc=5",
+   "published": "Fri, 01 Jan 2027 14:19:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxQaUN6TFZVREQ0UGwwOVNycnd1aWNWWW1HOHlIekhZNHkzczIwejRUUHVld2phWGdFbmpPODJuQUJ1cnpnMjhTaUtKV1pwZnJmeUxGOXdpZk96TmxiVTB6OTFUT0dlQ2NFcm5qNV9acEc4VFFPamtfYWl4MzFGZTJrblZR?oc=5\" target=\"_blank\">PTSB website taken offline after cyberattack</a>&nb",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "009a4b32209b",
+   "source": "Google News: cyberattack customers",
+   "title": "ICICI Bank services restored after technical glitch; cyberattack concerns emerge - Business Today",
+   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNREY5Z1k4MGoxM3hIQkVveVFaM3M5WUZSSXh0Rldmb1RtY1BZbVpITTY1VnJOcnZaT3N3bmo1RTVPbm55ektObzQ0ajRWRG9mNUt4akpGTHZlcVdjem0tTU5uX1dibWRkQzdUMnlUYkZ0SXBDTVdDMmgzdU5jOTJBaU5SVWtEdEdyT2tXV1UxZ0t2WGQ5dElUWjk5aE90VExtdnlqZHcycl9PelhOMlpOWnNpenRKNjBQWTEtRVo1T1BNczhJY2lsc09pekp0Wk14bEMzS9IB2gFBVV95cUxNdHljZFRBSDJoTF82a1lSZ2RGdnlxQzd3WVBxN3ltQ0dGTHZ1TE5YMFF5d0RJTGwwdXllSHVQamkxcVRsd0JYVVRJaWJOWTViZjdEdnVRalg1cFYtRzFCbzNBOTh4U2xiSWVVXzVSeXlSUTVhdEJMdVpYUF9wcGxfNFo3Y05oV2stMjNuejNOZnZ6WFVIYkV1UXJIeFpQMUlvbVgzNDF5cGU2Z0o5aEJZM2w4OUVmaHZ2bmNVQm5DbFRQOVM4THhVUFhDd0F0RE50dHk5WUVidjJxZw?oc=5",
+   "published": "Fri, 01 Jan 2027 11:01:50 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi1AFBVV95cUxNREY5Z1k4MGoxM3hIQkVveVFaM3M5WUZSSXh0Rldmb1RtY1BZbVpITTY1VnJOcnZaT3N3bmo1RTVPbm55ektObzQ0ajRWRG9mNUt4akpGTHZlcVdjem0tTU5uX1dibWRkQzdUMnlUYkZ0SXBDTVdDMmgzdU5jOTJBaU5SVWtEdEdyT2tXV1UxZ0t2WGQ5dElUWjk5aE90VExtdnlqZHcycl9PelhOMlpOWnNpenRKNjBQWT",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "9d77695e7732",
+   "source": "Google News: cyberattack customers",
+   "title": "Foxit Provides Notice of Coordinated Cyberattack Affecting Foxit Systems - Business Wire",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQanZkUkQ4V2Q5S3drQ3RtU2tUUVc5V3Y3cmpUOVBCd1NtR1ZXTy1Qd1hwXy1tMVc0aHpob3F2QVhmdkRySXh4dHoySEJSSXd3TjU0RFEwTnFHQlFHOTZOQnE5RWY5V3V4dVlEdW8zZEk2c2hSSm1fQy1pX0ViQzYxR2l1WEpINV9wWTFEOHlPX1BTRENrMklRcWsyVldzUUNwbGhhdExPdnVESkllcFZkVE5LM0E1dnh2UktMQlZ3VWZHUnNCcU11dg?oc=5",
+   "published": "Thu, 31 Dec 2026 23:45:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiyAFBVV95cUxQanZkUkQ4V2Q5S3drQ3RtU2tUUVc5V3Y3cmpUOVBCd1NtR1ZXTy1Qd1hwXy1tMVc0aHpob3F2QVhmdkRySXh4dHoySEJSSXd3TjU0RFEwTnFHQlFHOTZOQnE5RWY5V3V4dVlEdW8zZEk2c2hSSm1fQy1pX0ViQzYxR2l1WEpINV9wWTFEOHlPX1BTRENrMklRcWsyVldzUUNwbGhhdExPdnVESkllcFZkVE5LM0E1dnh2Uk",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "659ee308a997",
+   "source": "Google News: cyberattack customers",
+   "title": "Chemist Warehouse customers hit by cybersecurity breach - AFR",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQaWJjSUZ3TzVwbGh3dEVGdkFlVDVEWDV2MXBVVGQzMjhsX2QxdTRWVldDVnpzSHlIOUJfSXpGRWg5NDFVV1VUbUlDZW1STWhfN0hIRFcxNnVHbGdOUUxaM1RLc1ZxQUNFMFVnS01UQ1ZOMmtzUnREUV83eThCR2J2ejctbTVCdWdpMEpBQ3VwcUc5OEhnSzItTmh2a1Q1c2FRVUlabEYxa2ZUTTEw?oc=5",
+   "published": "Fri, 01 Jan 2027 05:10:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMirAFBVV95cUxQaWJjSUZ3TzVwbGh3dEVGdkFlVDVEWDV2MXBVVGQzMjhsX2QxdTRWVldDVnpzSHlIOUJfSXpGRWg5NDFVV1VUbUlDZW1STWhfN0hIRFcxNnVHbGdOUUxaM1RLc1ZxQUNFMFVnS01UQ1ZOMmtzUnREUV83eThCR2J2ejctbTVCdWdpMEpBQ3VwcUc5OEhnSzItTmh2a1Q1c2FRVUlabEYxa2ZUTTEw?oc=5\" target=\"_bl",
+   "score": 4,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "d061c22bb84f",
+   "source": "Google News: cyberattack customers",
+   "title": "Osceola Water Works online payment restored after cyberattack disruption - weareiowa.com",
+   "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNTHQ3S3ptbHJsZVNVZ3ZsYXNBRm0yQVdUQXBvSUk3cGdfNWljYW50ZFZkV2NiWXlsYW1Ndm9ZRkRMT0tzQ1JqNGU4M3QzOWRNcWFrYi1Dbm9GVVhyYUN4SkE5VWtFODFjeFVaWV9UdmE4UlhSSjJkOG9sQUptZk9RSDZ6dkZRZWtrSmtfdGtKbml3dDJHeDBKTlZoUmhLYUtJYkVJeUROZmM2VkUyUkg2VWRnZTE2QWMzSHVhQ254Z3BNdVhQVVdMQWg3NkFFREFiOWczVmx5bkpDZjdzUGZnZ01QUWtCajBpSmRqRmhBMjRfdw?oc=5",
+   "published": "Wed, 30 Dec 2026 23:05:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi8gFBVV95cUxNTHQ3S3ptbHJsZVNVZ3ZsYXNBRm0yQVdUQXBvSUk3cGdfNWljYW50ZFZkV2NiWXlsYW1Ndm9ZRkRMT0tzQ1JqNGU4M3QzOWRNcWFrYi1Dbm9GVVhyYUN4SkE5VWtFODFjeFVaWV9UdmE4UlhSSjJkOG9sQUptZk9RSDZ6dkZRZWtrSmtfdGtKbml3dDJHeDBKTlZoUmhLYUtJYkVJeUROZmM2VkUyUkg2VWRnZTE2QWMzSH",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "50ef308369e9",
+   "source": "Google News: cyberattack customers",
+   "title": "Singapore banks will compensate customers for losses from cybersecurity breaches - VnExpress International",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNZmkybHp6clZrLW5MSEpneHEtRnZ1Ymx0LWJxS1E3SHJ0Q3phYVJtaFhEREJWYXNGUFk1Q2VkT1ZYT0ZJYmRlZWdFRHA5dzlldDlGelJVSnZOVTBXQTRVOW9qeWJsN3dyRFVsUHpQNUdibXpTT0VnWFkwRG1IMzluUzhYVXFMQWJKWThkaDZEZW5WdjMwXzJ4Skt2dzBvaWxsbVZwbEFHblBTWWtkc00wSmlSbzE4V3VtR2pja3BvT0ExbkxFSm5HT2R4aExYSzk1RHow?oc=5",
+   "published": "Fri, 01 Jan 2027 07:48:38 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi0wFBVV95cUxNZmkybHp6clZrLW5MSEpneHEtRnZ1Ymx0LWJxS1E3SHJ0Q3phYVJtaFhEREJWYXNGUFk1Q2VkT1ZYT0ZJYmRlZWdFRHA5dzlldDlGelJVSnZOVTBXQTRVOW9qeWJsN3dyRFVsUHpQNUdibXpTT0VnWFkwRG1IMzluUzhYVXFMQWJKWThkaDZEZW5WdjMwXzJ4Skt2dzBvaWxsbVZwbEFHblBTWWtkc00wSmlSbzE4V3VtR2",
+   "score": 4,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "4bf6f84d1a27",
+   "source": "Google News: cyberattack customers",
+   "title": "Chemist Warehouse shuts down website after cyberattack - Inner East Review",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPWElBWFE5Rk03MkpWSnQ0bUR3UHpWVjkxdEZJRnJ5REdoSm8wMzh0V2owU1lYMzNEZk9BYlh0TEQwWmo1cHpLVzBlMTIzZUNOTElxMUttUmF3Tm4yMURQcmNUSDBlTTNmZnlFc0ZXN29JQjA1SEREczdWUXQ4SzFFYzJ1UmVuQm1wR0w2NndzU202bHNPLThzTUJSeGplUk45WGRjSDhUaw?oc=5",
+   "published": "Fri, 01 Jan 2027 07:19:39 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxPWElBWFE5Rk03MkpWSnQ0bUR3UHpWVjkxdEZJRnJ5REdoSm8wMzh0V2owU1lYMzNEZk9BYlh0TEQwWmo1cHpLVzBlMTIzZUNOTElxMUttUmF3Tm4yMURQcmNUSDBlTTNmZnlFc0ZXN29JQjA1SEREczdWUXQ4SzFFYzJ1UmVuQm1wR0w2NndzU202bHNPLThzTUJSeGplUk45WGRjSDhUaw?oc=5\" target=\"_blank\">C",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "d222ac8296ef",
+   "source": "Google News: cyberattack customers",
+   "title": "Chemist Warehouse shuts down website after cyberattack - https://aapnews.aap.com.au/",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQdFBhSDFxSmYzVWlrUm5RNi1tNmMwb2pFeXg3bXpJT3pQa2lJY0poUFV5VS1EWWRoa2c2bnlOZnV6RnhCTGlvQURmZXh5NEdnU1pCQUtUQjQwRl9hbnNDZmVET0V5U0ZhbjY3VDM2Ylpmb0xnQ0hlUVhmOU9RYURhaUNGUjIxSkRtdDQ5dkY4bw?oc=5",
+   "published": "Fri, 01 Jan 2027 07:16:38 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMijwFBVV95cUxQdFBhSDFxSmYzVWlrUm5RNi1tNmMwb2pFeXg3bXpJT3pQa2lJY0poUFV5VS1EWWRoa2c2bnlOZnV6RnhCTGlvQURmZXh5NEdnU1pCQUtUQjQwRl9hbnNDZmVET0V5U0ZhbjY3VDM2Ylpmb0xnQ0hlUVhmOU9RYURhaUNGUjIxSkRtdDQ5dkY4bw?oc=5\" target=\"_blank\">Chemist Warehouse shuts down webs",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "2905c1149380",
+   "source": "Google News: cyberattack customers",
+   "title": "PTSB and Accor hotels among new cyber-attack targets - Irish Independent",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPaktldEp2VDBVdVY2M0ZMMjVpNDdFaS15ZjBnbWFmQkFCekdTNXd6TE56UlJabjRJWlE4MnkyblAwaUl6b280NWFmWnNkSjg2LUVNOXJaVEtxejZ1M3R2WU5DbFhXcWZXMEp6dVNPMnpzY0ItekJLN3JVREZOaWVycXU4ZGRxRWw0UHotZWk3Z0QxUE1Ld1ZRRFZzbzd0bzlSaDJwVHFVUm4?oc=5",
+   "published": "Fri, 01 Jan 2027 11:45:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqAFBVV95cUxPaktldEp2VDBVdVY2M0ZMMjVpNDdFaS15ZjBnbWFmQkFCekdTNXd6TE56UlJabjRJWlE4MnkyblAwaUl6b280NWFmWnNkSjg2LUVNOXJaVEtxejZ1M3R2WU5DbFhXcWZXMEp6dVNPMnpzY0ItekJLN3JVREZOaWVycXU4ZGRxRWw0UHotZWk3Z0QxUE1Ld1ZRRFZzbzd0bzlSaDJwVHFVUm4?oc=5\" target=\"_blank\">",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
+  },
+  {
+   "id": "9f0af3ac6503",
+   "source": "Google News: Kenya data breach",
+   "title": "Hackers got card data at a Visa company in Argentina, and banks are blocking cards - Techish Kenya",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE93THY1SWRjVXJYYlhPVDJlREsyZGlMVHZRMXFCclhqYkVRZHlMUG9jVGRGVjJXZEUzRk8xX0JyT01GWVhtYkFtRm5nVzhWY3EyNmtzdm5pMExEQmdlZERuNzBDUXhWSS1WR3FUdmt3cmlra3JQ?oc=5",
+   "published": "Fri, 01 Jan 2027 18:06:04 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMidEFVX3lxTE93THY1SWRjVXJYYlhPVDJlREsyZGlMVHZRMXFCclhqYkVRZHlMUG9jVGRGVjJXZEUzRk8xX0JyT01GWVhtYkFtRm5nVzhWY3EyNmtzdm5pMExEQmdlZERuNzBDUXhWSS1WR3FUdmt3cmlra3JQ?oc=5\" target=\"_blank\">Hackers got card data at a Visa company in Argentina, and banks are blo",
+   "score": 3,
+   "matched_terms": [
+    "\\bhack(ed|ers?)\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-01",
+   "status": "new"
   }
  ],
- "updated": "2027-01-01T07:08:25.634Z"
+ "updated": "2027-01-01T19:58:11.005Z"
 }
