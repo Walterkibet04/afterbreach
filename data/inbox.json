@@ -16535,7 +16535,1162 @@
    "related_incident": null,
    "first_seen": "2027-01-02",
    "status": "new"
+  },
+  {
+   "id": "a7f78aec5da1",
+   "source": "Google News: cyberattack customers",
+   "title": "AI-Driven Cyberattack Breaches A2A Energia Customer Data in Italy - OECD AI Policy Observatory",
+   "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBmc3FBQ2wxbWhWem5LMEE2bzNNUGVlNG5jaUcwYTdDOFFRaDRqdTNFRUVYRVdxZjRHdWdsSmZmYXFTcUZpNk54WlRLQ3JZNlg3bGVIc1lVUQ?oc=5",
+   "published": "Sat, 02 Jan 2027 10:28:52 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTFBmc3FBQ2wxbWhWem5LMEE2bzNNUGVlNG5jaUcwYTdDOFFRaDRqdTNFRUVYRVdxZjRHdWdsSmZmYXFTcUZpNk54WlRLQ3JZNlg3bGVIc1lVUQ?oc=5\" target=\"_blank\">AI-Driven Cyberattack Breaches A2A Energia Customer Data in Italy</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">OECD A",
+   "score": 20,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(customer|patient|passenger|",
+    "\\bAI[- ](assisted|driven|power"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "93136301a54c",
+   "source": "Google News: data breach",
+   "title": "SBI Data Breach Probe Widens: Second Arrest Over 3.75 Lakh Leaked Customer Records - NDTV Profit",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNb18xaHhwWUtOY21BaFF2dTFBdDNKcjR4d2pEOEVLUjBKdExWZG9CeGZ3dDhYaGZsM3pKQjFKTzVXUWl4emN3U0dreXJqUXdqak1MaUo5UmxlOUx4aE9xOUMzc1BnNElyODhtSk5CcWlfZHA4a2dKZEFUU0dZd256ZUl4ZUpYNGJFWUJQc1V4QkplVVVMTXFvQ2haSWQzeEQzTTI3RVI5YzlRYlljVG5Jd082ZlRTUmNJeFF6ZnlSTG9iZ3p40gHMAUFVX3lxTE1fQWVEN2NkcC14VERrREd2YkN6NC01VWJ1cVNWbmNMSGZVbFVYc2pkbWJnamk4di1JOHVwNmNrTDN4enR5Qm5vOW93T2lOb2xuZW5XTS1sMzVvLU1FQzFBOUpnZmhTMWtTbHRST3ViOF9GZnJDbndZOEVvb0Y4VmM5NHRYWkRTYzVnNDVlTDN0VXRHLXF0dkdGRWZQZ2pvbm5TU1BfelRLQy1GR2Y5TXFwQ1BLRHBfLVl2eTduTTVEbFQtTk5SbWZ5eDI2Uw?oc=5",
+   "published": "Sat, 02 Jan 2027 16:18:36 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMixAFBVV95cUxNb18xaHhwWUtOY21BaFF2dTFBdDNKcjR4d2pEOEVLUjBKdExWZG9CeGZ3dDhYaGZsM3pKQjFKTzVXUWl4emN3U0dreXJqUXdqak1MaUo5UmxlOUx4aE9xOUMzc1BnNElyODhtSk5CcWlfZHA4a2dKZEFUU0dZd256ZUl4ZUpYNGJFWUJQc1V4QkplVVVMTXFvQ2haSWQzeEQzTTI3RVI5YzlRYlljVG5Jd082ZlRTUmNJeF",
+   "score": 18,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(customer|patient|passenger|",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "023396931f8e",
+   "source": "Google News: data breach",
+   "title": "SBI data breach: Maharashtra Cyber arrests second suspect as investigation into leaked customer data widens - Livemint",
+   "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNZVJrYTIzWlA2WXhEU3luOVAyck8zcnYzbFE4RlFLVmM5WllGcF9zNlN1LS1yOU5CRmQ1RFpNRW9nWlplTFhILUJ2d21FUEVmcU5OVkFCeG9ydjVvbmdQRXVER1RNMGZTVU9HZWFUZUdBUS1ic1BucjVYbTc4c0drdmVhMDVZVEdGSkRFcjRzdG5ldjZiUnhsS0E2ZmdVV1YyQUNQaDU2dFplYVRnSllyR1k5TWRfcnNqa2hvQXphOVdYVV94T0tqdk9HLVZPZVRfVTBYZHdpdE03VF9EQy1zTXJDTXVhVWoza1dULTJ3Q0ZSY3Q20gH6AUFVX3lxTFAyN215TTZtRVZOVmMxQ0ZqWmF3Ung2SHZNUmtIbi1DaG5mdHdpZldlV3d0UkJxRG04LUpKNkJnZFdtMnJwTUJUc3Zfd3BGQmdiLVhobXdDWGhEeHE3ZUM1cjZFcDZHMnBPOHVVSWt2azl5cnBSOFFmd2t5QU5TeXY3SExkdTd4SzRoNHUzUzhJQmRlS0FYYXNQUGpYQXlJalVCWC04WHBXQ2dvTnlJd0VaTEZ6aE5wQ2Y3TWhmVFZ5VVd3dDNrbjFwYk9Kbjh3RUt5Q2JtZWMxZ2RXZ1o2UjhkanVpUWxCbHJsbVV0TC1aZG1ZbWRWOVNhRUE?oc=5",
+   "published": "Sat, 02 Jan 2027 15:01:26 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi9AFBVV95cUxNZVJrYTIzWlA2WXhEU3luOVAyck8zcnYzbFE4RlFLVmM5WllGcF9zNlN1LS1yOU5CRmQ1RFpNRW9nWlplTFhILUJ2d21FUEVmcU5OVkFCeG9ydjVvbmdQRXVER1RNMGZTVU9HZWFUZUdBUS1ic1BucjVYbTc4c0drdmVhMDVZVEdGSkRFcjRzdG5ldjZiUnhsS0E2ZmdVV1YyQUNQaDU2dFplYVRnSllyR1k5TWRfcnNqa2",
+   "score": 18,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(customer|patient|passenger|",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "8ca07b59cea6",
+   "source": "Google News: cyberattack customers",
+   "title": "AI-Assisted Cyberattack Hits Italian Utility A2A, Customer Data Stolen - The 420.in",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBNbU00WnNMNk1aWnVMUDJhZVJOMEs3N1RxVU1hOHBDYkxabTBqYmxNZFQxTGhIUDZvR0tqckZNZWgxSjBjQ3RyUnR6bTlzeE9lRmducG02VzNVckNiN2xRYldzRQ?oc=5",
+   "published": "Sat, 02 Jan 2027 04:33:36 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiY0FVX3lxTFBNbU00WnNMNk1aWnVMUDJhZVJOMEs3N1RxVU1hOHBDYkxabTBqYmxNZFQxTGhIUDZvR0tqckZNZWgxSjBjQ3RyUnR6bTlzeE9lRmducG02VzNVckNiN2xRYldzRQ?oc=5\" target=\"_blank\">AI-Assisted Cyberattack Hits Italian Utility A2A, Customer Data Stolen</a>&nbsp;&nbsp;<font c",
+   "score": 18,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(customer|patient|passenger|",
+    "\\b(exposed|leaked|stolen|exfil",
+    "\\bAI[- ](assisted|driven|power"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "d12dce62229e",
+   "source": "Google News: data breach",
+   "title": "Cybersecurity: DigitalSignage.com Data Breach Affects 349,000 Users - Sixteen:Nine",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNT0VIZU5IQTRVWHRWTWpOV3l4Q0xjWWhuMWpvSDlKbVY2QjAxMTY0UnJfMFU5VlBteEhhT2RGN0lWSHF2RzJTTGZ1R0hHMGNJeXdOU29FSHp4RHpLMVktRHI4dmlBWC14R0MzSm5qdDFSTWh4SjFsRWRGUmdfVnZIZlBRTDVweWFqRlhjTk9ZQUEzUFo4RWZyOTlRREoyajg4?oc=5",
+   "published": "Sat, 02 Jan 2027 07:32:45 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMioAFBVV95cUxNT0VIZU5IQTRVWHRWTWpOV3l4Q0xjWWhuMWpvSDlKbVY2QjAxMTY0UnJfMFU5VlBteEhhT2RGN0lWSHF2RzJTTGZ1R0hHMGNJeXdOU29FSHp4RHpLMVktRHI4dmlBWC14R0MzSm5qdDFSTWh4SjFsRWRGUmdfVnZIZlBRTDVweWFqRlhjTk9ZQUEzUFo4RWZyOTlRREoyajg4?oc=5\" target=\"_blank\">Cybersecuri",
+   "score": 16,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(\\d{1,3}(,\\d{3})+|\\d+(\\.\\d+)"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "657ed8f7e761",
+   "source": "Google News: data breach",
+   "title": "Lithuania data breach exposes information of 2.9 million users - Latest news from Azerbaijan",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQaTVjbkFCOWR2dTdHUU9kWlo4aDROSS1OUVdQNjB0ZlQtVDFKSktWbUdkeHZtWFJXX0hVbUp4QS1XTlFSamZrRmZZM3B4SE1DZm1Eem9yVjJHcC1LR2E5N2VRWWdFTUpHdFIzSm5McEJTc0lPd3F4TVZDajBBbmtydTN0VnVyUnNsTnc?oc=5",
+   "published": "Sat, 02 Jan 2027 17:18:33 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiigFBVV95cUxQaTVjbkFCOWR2dTdHUU9kWlo4aDROSS1OUVdQNjB0ZlQtVDFKSktWbUdkeHZtWFJXX0hVbUp4QS1XTlFSamZrRmZZM3B4SE1DZm1Eem9yVjJHcC1LR2E5N2VRWWdFTUpHdFIzSm5McEJTc0lPd3F4TVZDajBBbmtydTN0VnVyUnNsTnc?oc=5\" target=\"_blank\">Lithuania data breach exposes informatio",
+   "score": 16,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(\\d{1,3}(,\\d{3})+|\\d+(\\.\\d+)"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "bec40dc40db7",
+   "source": "Google News: data breach",
+   "title": "Foodpanda Hong Kong data breach affects more than 61,600 individuals - China Labour Bulletin",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQel9Tcm5rTnctWWtlOVFyRGpnSHF6UDFzazVsZG0waGRDOHd3MDdsRnlTdWdVVldNd0JlNWdOeThmM0FkaHg2blJjaC1rRERtTFdEOW90NmF0SU1MbUg2a3JCcnhHN0dIcmJjaVFnbjNMWE91ZW9QTHZyS0NOWThJaFdKczRkbzFxWG04MURNeWsyUkcwdUdScjFYRWEyNWJM?oc=5",
+   "published": "Sat, 02 Jan 2027 14:55:39 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMioAFBVV95cUxQel9Tcm5rTnctWWtlOVFyRGpnSHF6UDFzazVsZG0waGRDOHd3MDdsRnlTdWdVVldNd0JlNWdOeThmM0FkaHg2blJjaC1rRERtTFdEOW90NmF0SU1MbUg2a3JCcnhHN0dIcmJjaVFnbjNMWE91ZW9QTHZyS0NOWThJaFdKczRkbzFxWG04MURNeWsyUkcwdUdScjFYRWEyNWJM?oc=5\" target=\"_blank\">Foodpanda H",
+   "score": 16,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(\\d{1,3}(,\\d{3})+|\\d+(\\.\\d+)"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "676a064e46b5",
+   "source": "Google News: cyberattack customers",
+   "title": "Chemist Warehouse Data Breach: 4,300 Customers Affected - KarloBag.eu",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPeWFBd09Oa0M4bkdCWURLM1hrTG9zRl9LbGxOc3NWZHlRM3VfUnBTQUNVbEcxWWtQRldScl9NRHh1SEstT2NwZ2N0dXM5eXVwSk9qeEVISVEzR09sVzZDd20wMjh4cjVpNXFIajBseWpTQW5nandxSk1zZlZRSWw5RUV6bjBQaFFkWFoyeEg1Vkdsc0FWWUlIeDVUV3RKdU16aXBZZ0dTRUwwY1Y0XzdscUYta19QNmNDeDQwcDZB?oc=5",
+   "published": "Fri, 01 Jan 2027 07:11:37 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMivgFBVV95cUxPeWFBd09Oa0M4bkdCWURLM1hrTG9zRl9LbGxOc3NWZHlRM3VfUnBTQUNVbEcxWWtQRldScl9NRHh1SEstT2NwZ2N0dXM5eXVwSk9qeEVISVEzR09sVzZDd20wMjh4cjVpNXFIajBseWpTQW5nandxSk1zZlZRSWw5RUV6bjBQaFFkWFoyeEg1Vkdsc0FWWUlIeDVUV3RKdU16aXBZZ0dTRUwwY1Y0XzdscUYta19QNmNDeD",
+   "score": 16,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b",
+    "\\b(\\d{1,3}(,\\d{3})+|\\d+(\\.\\d+)"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "c243d6bee378",
+   "source": "Google News: cyberattack customers",
+   "title": "Italian Utility A2A Says AI-Assisted Cyberattack Stole Customer Data - UrduPoint",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPblVlX3dSWERLRHJHdVNaUFhrMlJodGdyaUVIZ3VoeXNLSGFhMUpfMktCaXhzUElyM09nYVk1SHVrVlRBbVAyRENOYTA2MnpHOUtCc0pHcDRRdmNZX1F0MF96LWFIMHJmV2szQXJDODNNNHBuQVhVMHpUUVVFdDFtdHRseVpuV0Utcnd4d25TVG9nZXJsbWtKX1BYVDU0UDZsY0R0NnBQWlJiSkZlNlpGN01YOTRISWlnT01Bb2ktalIyMUN3SlZNd1A5WVlDTDYzZ3RqNXRB?oc=5",
+   "published": "Sat, 02 Jan 2027 07:25:01 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi1gFBVV95cUxPblVlX3dSWERLRHJHdVNaUFhrMlJodGdyaUVIZ3VoeXNLSGFhMUpfMktCaXhzUElyM09nYVk1SHVrVlRBbVAyRENOYTA2MnpHOUtCc0pHcDRRdmNZX1F0MF96LWFIMHJmV2szQXJDODNNNHBuQVhVMHpUUVVFdDFtdHRseVpuV0Utcnd4d25TVG9nZXJsbWtKX1BYVDU0UDZsY0R0NnBQWlJiSkZlNlpGN01YOTRISWlnT0",
+   "score": 16,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(customer|patient|passenger|",
+    "\\bAI[- ](assisted|driven|power"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "9da891cb1648",
+   "source": "Google News: Kenya data breach",
+   "title": "Deloitte Hit by Major Cyberattack, Exposing Sensitive Data of Nearly 390,000 People - UG Diplomat",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaXVhYURFcTF4LXFuNGctYkZYeFd4Tzh4WndTRWszbzJKbUpieHl0UGVFdDFxNlpGWm83X0FsU19fZm56YzB0a0l1UWNyZ1lDRG8yRjA3N3l2dTd0U1c1V2E1TWlLcm84TjR5S3VCVkNBdlhHamhKcFpnQ1pEV1U5Mk1TMUdYUTJMOVpqanN3VFFnQk42bDJVYlFmejdxc254VlFHRU9FSnpYRFVUM05RdTNVMGNyQQ?oc=5",
+   "published": "Fri, 01 Jan 2027 15:58:50 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxOaXVhYURFcTF4LXFuNGctYkZYeFd4Tzh4WndTRWszbzJKbUpieHl0UGVFdDFxNlpGWm83X0FsU19fZm56YzB0a0l1UWNyZ1lDRG8yRjA3N3l2dTd0U1c1V2E1TWlLcm84TjR5S3VCVkNBdlhHamhKcFpnQ1pEV1U5Mk1TMUdYUTJMOVpqanN3VFFnQk42bDJVYlFmejdxc254VlFHRU9FSnpYRFVUM05RdTNVMGNyQQ?oc=",
+   "score": 15,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(personal|sensitive) (data|i",
+    "\\b(\\d{1,3}(,\\d{3})+|\\d+(\\.\\d+)"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "5f6e940efa59",
+   "source": "Google News: data breach",
+   "title": "South Korean disability program breach exposes bank and health data of 15,888 people - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQeWZwYXR4dUkwY2kyM2t5Q2pobkFwWDY2YWprYzVVM1liQzVuc0U3STlINUJaTXN2SHRaVk9fOFlrSmdyU0l4Ujh6eThxODYxem9yUXBOS0VLcDB5bWd1UVlFOG90cmlPazMtSW5Eal96U2ZoM0tsNmIxMFdkUVFJcEd0dEUwUG8?oc=5",
+   "published": "Sat, 02 Jan 2027 11:15:03 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxQeWZwYXR4dUkwY2kyM2t5Q2pobkFwWDY2YWprYzVVM1liQzVuc0U3STlINUJaTXN2SHRaVk9fOFlrSmdyU0l4Ujh6eThxODYxem9yUXBOS0VLcDB5bWd1UVlFOG90cmlPazMtSW5Eal96U2ZoM0tsNmIxMFdkUVFJcEd0dEUwUG8?oc=5\" target=\"_blank\">South Korean disability program breach expos",
+   "score": 12,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b",
+    "\\b(\\d{1,3}(,\\d{3})+|\\d+(\\.\\d+)"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "d975c1fad5c0",
+   "source": "Google News: data breach",
+   "title": "Aytemiz fuel dealer portal breach affects about 24,000 people in Türkiye - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5XN0JfX3RtbmdiZnYwVVRCenMwM3VaME02N2NzYThqUGt6VWw0OUZPakpNaDlGcVhwRjFKQXZqblhpUzNWWkt1M2JSanRObHJCUlVkM1NNazVmbS1nYUhQUGFIcTlRTEdIZUUwaUJqekk?oc=5",
+   "published": "Sat, 02 Jan 2027 07:46:02 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMicEFVX3lxTE5XN0JfX3RtbmdiZnYwVVRCenMwM3VaME02N2NzYThqUGt6VWw0OUZPakpNaDlGcVhwRjFKQXZqblhpUzNWWkt1M2JSanRObHJCUlVkM1NNazVmbS1nYUhQUGFIcTlRTEdIZUUwaUJqekk?oc=5\" target=\"_blank\">Aytemiz fuel dealer portal breach affects about 24,000 people in Türkiye</a>",
+   "score": 12,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b",
+    "\\b(\\d{1,3}(,\\d{3})+|\\d+(\\.\\d+)"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "bb61edfa8b80",
+   "source": "Google News: data breach",
+   "title": "Turkish courier firm’s breach affects 24,620 people, including job applicants - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE10NjUzSDVxYmFWajZSV0RWS093WGRsTVNRcG5EZDNsRmhfWmpreGFWbEZJYlFvQlRkVmtlQ1dfSlkwQWpDRmNSZTRZYVZKNnBkRXB5UUZjVDNmNFVYUlMwWkd6RHdjT29vMmx4UGwwYTBlbGhMYlE?oc=5",
+   "published": "Sat, 02 Jan 2027 07:46:04 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMidkFVX3lxTE10NjUzSDVxYmFWajZSV0RWS093WGRsTVNRcG5EZDNsRmhfWmpreGFWbEZJYlFvQlRkVmtlQ1dfSlkwQWpDRmNSZTRZYVZKNnBkRXB5UUZjVDNmNFVYUlMwWkd6RHdjT29vMmx4UGwwYTBlbGhMYlE?oc=5\" target=\"_blank\">Turkish courier firm’s breach affects 24,620 people, including job a",
+   "score": 12,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b",
+    "\\b(\\d{1,3}(,\\d{3})+|\\d+(\\.\\d+)"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "a566f91be9a0",
+   "source": "Google News: cyberattack customers",
+   "title": "Zendesk hacked: the customer service giant hit by an AI-assisted cyberattack - FrenchBreaches",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbmlCX1pPSHBpUEJnb3ItR3dKQ3Z0X1pibjB3eHI5RjFwb24walI0ZTRZX0p4R1NaTVNlb0JhYW51UGw3MTdtY3dyR0hPWjFwRS1lWGVMNG82bS1SRFQ4OGxhOWluaVVPNEhRU0ZFd3duWW1UQXlZUVN3R2tlN19jNkpTb2tUYTVyQWYtSHpkR1RIVWEzTlVuTUhLREhteWlTRXdkdGMxYVRFQjR1cVY4?oc=5",
+   "published": "Sat, 02 Jan 2027 07:58:42 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMirwFBVV95cUxPbmlCX1pPSHBpUEJnb3ItR3dKQ3Z0X1pibjB3eHI5RjFwb24walI0ZTRZX0p4R1NaTVNlb0JhYW51UGw3MTdtY3dyR0hPWjFwRS1lWGVMNG82bS1SRFQ4OGxhOWluaVVPNEhRU0ZFd3duWW1UQXlZUVN3R2tlN19jNkpTb2tUYTVyQWYtSHpkR1RIVWEzTlVuTUhLREhteWlTRXdkdGMxYVRFQjR1cVY4?oc=5\" target=",
+   "score": 12,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\bhack(ed|ers?)\\b",
+    "\\bAI[- ](assisted|driven|power"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "baa3a986766b",
+   "source": "Google News: Kenya data breach",
+   "title": "Plaud confirms data breach affecting user recordings and AI summaries - Techloy",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUGpZTkIxRFJ1VldJdXFucVVRbUVVVGN5NWpqZjJTb05DQUNNYjF5Wk8waFJ4ek01LW1TSnhGT3FBMFBLWi1XeHg4SEF3YXBZQjNWRWtsVkRzOUwxbVpUYVFCN1N2ck1NdlRGZjBwZ3FuVDlKS1dVMHFUTFBIQWJOWWFDN1EzLTAxWFpURHFmaDRkd1pRcTFtekk0b3lrQi1FQUswUERRd2VCd0k?oc=5",
+   "published": "Sat, 02 Jan 2027 01:32:48 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUGpZTkIxRFJ1VldJdXFucVVRbUVVVGN5NWpqZjJTb05DQUNNYjF5Wk8waFJ4ek01LW1TSnhGT3FBMFBLWi1XeHg4SEF3YXBZQjNWRWtsVkRzOUwxbVpUYVFCN1N2ck1NdlRGZjBwZ3FuVDlKS1dVMHFUTFBIQWJOWWFDN1EzLTAxWFpURHFmaDRkd1pRcTFtekk0b3lrQi1FQUswUERRd2VCd0k?oc=5\" target=\"_bla",
+   "score": 11,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "2d3624073700",
+   "source": "Google News: data breach",
+   "title": "Foodpanda Hong Kong data breach may affect 61,000 couriers, applicants - South China Morning Post",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPdkw1el9FVnRmM1N6VEtxTTBsNXN5QzJES1VnSnMzZjN3anBuSHA3d2Q0czAwOU1pMlZDMVZlM1lEUzJWMVhzNzY3bFVOeVpDbXM0U3Nmdi1jR2dUMUtEdVlrd2xwNVBrd0JaZVdPcVRZWm0xbTRWbFIwR0lkV0lPMnhaaVpDNGFtSk5GMFYtVkR4eUFDNjFFM0pJWVBGTl9yamtiWjVQWXdub0s5UHpBU1pnY1oyMGRIM2VKM2c3QlV4dTBpUU400gHHAUFVX3lxTE8wT3EzdHhVaUlNNk45VE1vTWhHaTl1Zjh4QXBIRFB1UnhQaENQWEJ6SzJiS1Nab2I1ZHNrMjF0a0M3eTdrWU82bl9YWFdwYy1PeW5Gd3hkemRJaGp2QVZGS3FGdjZqNl8tTjc2cVZiRVlnMTlDaVZIaE9UTkZRU0hFUy1KYmcxbi1wbnhDT0JIbnpMUFJZNE9zWUNHWmxWSmQ2cFRJdVJyT0o2b0Z1M29kVEk2enROM0VTTFEtc2RIT0phdkRDN3M?oc=5",
+   "published": "Sat, 02 Jan 2027 13:18:04 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMixwFBVV95cUxPdkw1el9FVnRmM1N6VEtxTTBsNXN5QzJES1VnSnMzZjN3anBuSHA3d2Q0czAwOU1pMlZDMVZlM1lEUzJWMVhzNzY3bFVOeVpDbXM0U3Nmdi1jR2dUMUtEdVlrd2xwNVBrd0JaZVdPcVRZWm0xbTRWbFIwR0lkV0lPMnhaaVpDNGFtSk5GMFYtVkR4eUFDNjFFM0pJWVBGTl9yamtiWjVQWXdub0s5UHpBU1pnY1oyMGRIM2",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "7e0bbc777eac",
+   "source": "Google News: data breach",
+   "title": "Vail Resorts data breach exposes 8.9 million emails and Epic Pass purchases - Pasquale Pillitteri",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZ2RvUU1HMk54dkFVS2x4dFltQU9DZFdNMjRHdktoN3M2Vlp2N1FiS0o3emdZYzVUX1U2VllQd1g1b3JaS3pycUVoOVY3aWc1cjlyVkV0MUdaLTFCTTJZVWZTb0s5RmQ4bVAxNGJHRWg3MFpLdE5FRkVVVkNuX0NuVEVGbUU?oc=5",
+   "published": "Sat, 02 Jan 2027 14:08:54 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMihAFBVV95cUxOZ2RvUU1HMk54dkFVS2x4dFltQU9DZFdNMjRHdktoN3M2Vlp2N1FiS0o3emdZYzVUX1U2VllQd1g1b3JaS3pycUVoOVY3aWc1cjlyVkV0MUdaLTFCTTJZVWZTb0s5RmQ4bVAxNGJHRWg3MFpLdE5FRkVVVkNuX0NuVEVGbUU?oc=5\" target=\"_blank\">Vail Resorts data breach exposes 8.9 million ema",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "625b80d7df0f",
+   "source": "Google News: data breach",
+   "title": "Italian Utility A2A Confirms Data Theft After AI-Assisted Cyberattack, Italian Customers Face Fraud Risks - Security Affairs",
+   "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOS2JwOE1MWThOTDFwUmZvbFhsNU1JbFlaWHBvYjZuNXF0a0xJZDg1SXdydjUxaHM5QnRsOHhBdThVbGlMd21pR0hLenlmejFkUWZLNlhuQXJUa0JCQzJRVUE3aHFhaWwtaVh6bGVfVVRYZjROSlhyZWFRbFJJZVNyS1Q1QkRtb0dXTFQ4U3hVMklvckJYc09qOFlRTnIza1ZIWUYzelpfcUwwU04xMWdDeWpWSFl0bzRYY0dTSjJxc0xTM0lmUnJBeEV6ZzBMakxBS2FYSXNkeTg2ZjJIaUpqVHlkVzJVYjYxU01GN9IB8gFBVV95cUxOV3dwRDA0RmJlUDNURV9BR3hDZnNQSEJWU002NDRpUldVYTRNVnU1TWZtbF9GaDdyeENHak1iWVF2dXFEMW9Tc2VBWGZSRWVTREI2OUk3UHZmV3dUOXVsdVlQeHduNUNwU0VaWXAyWUF0WTF4c0xpM0Y2SFhFUlFiaHdVM2t4V1gtaWxxZHV0M212a2gwcFJlWmNJYnFYRnN3ajBzNkFRWkstdWZxSU9xVG9zak1pak00aVppNGVzZXV2ZU5kX0o3ckJpX0JTbXhPbmJKWjh4czQ4cmphSjRYOGpVT0dBUDVyVldwSTIzV2FaUQ?oc=5",
+   "published": "Sat, 02 Jan 2027 11:26:15 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi7AFBVV95cUxOS2JwOE1MWThOTDFwUmZvbFhsNU1JbFlaWHBvYjZuNXF0a0xJZDg1SXdydjUxaHM5QnRsOHhBdThVbGlMd21pR0hLenlmejFkUWZLNlhuQXJUa0JCQzJRVUE3aHFhaWwtaVh6bGVfVVRYZjROSlhyZWFRbFJJZVNyS1Q1QkRtb0dXTFQ4U3hVMklvckJYc09qOFlRTnIza1ZIWUYzelpfcUwwU04xMWdDeWpWSFl0bzRYY0",
+   "score": 10,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\bAI[- ](assisted|driven|power"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "fa2a0e815809",
+   "source": "Google News: data breach",
+   "title": "Gov. Gordon declares state of emergency following data breach; Miners still hot after holidays - WyomingNews.com",
+   "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQSmhGdFcwMVptRHUyUDd0VXpCelktbXJkNmtFNjlfdnBDUE02Z05nbkJXRmNBTW51SkFUaV9UbGdUMXVuN2w0TU1CTnRWMG9TWEM1eVhETVNpemh2eHVRNGxGMWgwemdoLUFuaWVIMkFwcUpNbEhjWVRmQmVmbHYwOFBHbTFpbVJGU2RBbG4teHNhVHdQSFMyV29WX29LNU5YNzlNLURROWM4bWxmWGVXQWxKODZsdHpqZkM5ZWtJQlZrZGpQcTBjMHZJZm02OVBJcnp2eGpfdFozTFBoREd3UnB4cF9tQV9vdXhLeUVYSTJTUDJrZjI4aUZEUmlGdE9hY2JyalJGNHduX0VwdEpr?oc=5",
+   "published": "Sat, 02 Jan 2027 12:00:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMijwJBVV95cUxQSmhGdFcwMVptRHUyUDd0VXpCelktbXJkNmtFNjlfdnBDUE02Z05nbkJXRmNBTW51SkFUaV9UbGdUMXVuN2w0TU1CTnRWMG9TWEM1eVhETVNpemh2eHVRNGxGMWgwemdoLUFuaWVIMkFwcUpNbEhjWVRmQmVmbHYwOFBHbTFpbVJGU2RBbG4teHNhVHdQSFMyV29WX29LNU5YNzlNLURROWM4bWxmWGVXQWxKODZsdHpqZk",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "3d0a778cd1d7",
+   "source": "Google News: data breach",
+   "title": "Marriott International’s Data Breach Exposes Records of 5.2 Million Guests - CISO Mag",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQNEZWTUVoZlpaYmFHbUVwcENZcmRCMmpET3RiUG5VVS1YVFJqYjQ3b0hNZlpBb0drd0FWQWNWVUNPRVZiRU9IR0RrWWVFOUppMjFXTzJwOHFvVko5WmpacU1kZXpURUJjQmVyc2JMclY3YTV6d1ZXeUlVeGFvazJBVXRRUjNFQQ?oc=5",
+   "published": "Sat, 02 Jan 2027 10:16:32 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMihgFBVV95cUxQNEZWTUVoZlpaYmFHbUVwcENZcmRCMmpET3RiUG5VVS1YVFJqYjQ3b0hNZlpBb0drd0FWQWNWVUNPRVZiRU9IR0RrWWVFOUppMjFXTzJwOHFvVko5WmpacU1kZXpURUJjQmVyc2JMclY3YTV6d1ZXeUlVeGFvazJBVXRRUjNFQQ?oc=5\" target=\"_blank\">Marriott International’s Data Breach Exposes ",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "e8a27d9c7d7a",
+   "source": "Google News: data breach",
+   "title": "Baylor Scott and White Health data breach affects almost 8 million Texans - Texas Public Radio | TPR",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQMG9qT2JqTXJhYXZpWWVHVWZlRjZGM0g5azNrNlN0TmdvbFFrLTFzRmc5cTZwUlBmdXBseXJvSE43MTEtT2ZtN3pCVDNzNVJwQ0dJbHR2UEZNVFB6X01tcktxUEh4eVlDZnhPNGdoMHJ3OVplcVRvSkprWGlVUzg0eUlxa0hINUNaTVRmYUdCNUVEQUpZUzdsVmI3RGJhaUNOOGFfTERQM1RSemVJY1E?oc=5",
+   "published": "Thu, 31 Dec 2026 19:26:31 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxQMG9qT2JqTXJhYXZpWWVHVWZlRjZGM0g5azNrNlN0TmdvbFFrLTFzRmc5cTZwUlBmdXBseXJvSE43MTEtT2ZtN3pCVDNzNVJwQ0dJbHR2UEZNVFB6X01tcktxUEh4eVlDZnhPNGdoMHJ3OVplcVRvSkprWGlVUzg0eUlxa0hINUNaTVRmYUdCNUVEQUpZUzdsVmI3RGJhaUNOOGFfTERQM1RSemVJY1E?oc=5\" target=\"",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "dfc3690f2535",
+   "source": "Google News: data breach",
+   "title": "Japan says data on 300,000 people may be exposed, even from unfinished forms - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSHFSSl95b0ViOXVMRnpqekVYdk04MFBiSkJuMHlzenpzV2ZBVmpoTC1Va2owN1FjdEhLU3hMOUo0SWIteVozcE9mWHItcUdaLU1wYkRESnNwT1B0YXU5em83WFhKRHVzTzFvdEVCbFFGY2FXTXI5NGhPQVlBV3RUSg?oc=5",
+   "published": "Sat, 02 Jan 2027 05:17:57 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMigAFBVV95cUxNSHFSSl95b0ViOXVMRnpqekVYdk04MFBiSkJuMHlzenpzV2ZBVmpoTC1Va2owN1FjdEhLU3hMOUo0SWIteVozcE9mWHItcUdaLU1wYkRESnNwT1B0YXU5em83WFhKRHVzTzFvdEVCbFFGY2FXTXI5NGhPQVlBV3RUSg?oc=5\" target=\"_blank\">Japan says data on 300,000 people may be exposed, eve",
+   "score": 10,
+   "matched_terms": [
+    "\\bhack(ed|ers?)\\b",
+    "\\b(exposed|leaked|stolen|exfil",
+    "\\b(\\d{1,3}(,\\d{3})+|\\d+(\\.\\d+)"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "282cc9cbdd03",
+   "source": "Google News: data breach",
+   "title": "Plaud suffers data breach exposing user recordings and transcripts - CyberInsider",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DWW51dlJFWmEzSmNETGM1S28zbUY5S1h5S0JnSm5pUXlhM3BtRmwwR3NoaFVXN2xjMGVkX0FFajZJTzhtNngybDJpS0J1ejI1VDVaUWJhaHNYbkVvZldfaTQyc3k3SXplNlZncnJNQ2o3YjR2T2RTb1hDZzRCa0U?oc=5",
+   "published": "Sat, 02 Jan 2027 09:01:34 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9DWW51dlJFWmEzSmNETGM1S28zbUY5S1h5S0JnSm5pUXlhM3BtRmwwR3NoaFVXN2xjMGVkX0FFajZJTzhtNngybDJpS0J1ejI1VDVaUWJhaHNYbkVvZldfaTQyc3k3SXplNlZncnJNQ2o3YjR2T2RTb1hDZzRCa0U?oc=5\" target=\"_blank\">Plaud suffers data breach exposing user recordings and t",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "a3f39c6bc728",
+   "source": "Google News: data breach",
+   "title": "Virginia declares cyber emergency, confirms food card data breach - The Tech Buzz",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPT1pVR19BQmI4S21PQlVlT2sxLVNwVXVuUVdubmQ0Q0lpWWhaSkNGZGo5emlUR3NmWVMtekxQMFRjMHdYVzZEcVhsQlp4bURLeUV6RU1fVkFYMkhReVE5LUROVzg4YVB3aEtkVjhUbENBRDhpNGhIZlFNdmhySkRLSXFfYXVDc1FmZlBBNXZWaV9iRVpNSXk1N3V3dmhndw?oc=5",
+   "published": "Sat, 02 Jan 2027 12:21:48 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMingFBVV95cUxPT1pVR19BQmI4S21PQlVlT2sxLVNwVXVuUVdubmQ0Q0lpWWhaSkNGZGo5emlUR3NmWVMtekxQMFRjMHdYVzZEcVhsQlp4bURLeUV6RU1fVkFYMkhReVE5LUROVzg4YVB3aEtkVjhUbENBRDhpNGhIZlFNdmhySkRLSXFfYXVDc1FmZlBBNXZWaV9iRVpNSXk1N3V3dmhndw?oc=5\" target=\"_blank\">Virginia decl",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "625b80d7df0f",
+   "source": "Google News: cyberattack customers",
+   "title": "Italian Utility A2A Confirms Data Theft After AI-Assisted Cyberattack, Italian Customers Face Fraud Risks - Security Affairs",
+   "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOS2JwOE1MWThOTDFwUmZvbFhsNU1JbFlaWHBvYjZuNXF0a0xJZDg1SXdydjUxaHM5QnRsOHhBdThVbGlMd21pR0hLenlmejFkUWZLNlhuQXJUa0JCQzJRVUE3aHFhaWwtaVh6bGVfVVRYZjROSlhyZWFRbFJJZVNyS1Q1QkRtb0dXTFQ4U3hVMklvckJYc09qOFlRTnIza1ZIWUYzelpfcUwwU04xMWdDeWpWSFl0bzRYY0dTSjJxc0xTM0lmUnJBeEV6ZzBMakxBS2FYSXNkeTg2ZjJIaUpqVHlkVzJVYjYxU01GN9IB8gFBVV95cUxOV3dwRDA0RmJlUDNURV9BR3hDZnNQSEJWU002NDRpUldVYTRNVnU1TWZtbF9GaDdyeENHak1iWVF2dXFEMW9Tc2VBWGZSRWVTREI2OUk3UHZmV3dUOXVsdVlQeHduNUNwU0VaWXAyWUF0WTF4c0xpM0Y2SFhFUlFiaHdVM2t4V1gtaWxxZHV0M212a2gwcFJlWmNJYnFYRnN3ajBzNkFRWkstdWZxSU9xVG9zak1pak00aVppNGVzZXV2ZU5kX0o3ckJpX0JTbXhPbmJKWjh4czQ4cmphSjRYOGpVT0dBUDVyVldwSTIzV2FaUQ?oc=5",
+   "published": "Sat, 02 Jan 2027 11:26:15 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi7AFBVV95cUxOS2JwOE1MWThOTDFwUmZvbFhsNU1JbFlaWHBvYjZuNXF0a0xJZDg1SXdydjUxaHM5QnRsOHhBdThVbGlMd21pR0hLenlmejFkUWZLNlhuQXJUa0JCQzJRVUE3aHFhaWwtaVh6bGVfVVRYZjROSlhyZWFRbFJJZVNyS1Q1QkRtb0dXTFQ4U3hVMklvckJYc09qOFlRTnIza1ZIWUYzelpfcUwwU04xMWdDeWpWSFl0bzRYY0",
+   "score": 10,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\bAI[- ](assisted|driven|power"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "4436b6afa236",
+   "source": "Google News: cyberattack customers",
+   "title": "4,300 customers affected in latest Chemist Warehouse cyberattack - The Australian",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOeW1qY0pnRmVfX0Mxc2tzRDR1TTFyM3JuaC1HckxmdVd2ZzI4aURGT1pjVE9DZktUUUZldWI0LWJzNFNRRlNHSUYtdGllYVpfdFltdDctUFNzZWVGUGRWT0Rzc0NWODF2SVp5NWYzQXJieTl2cXdieWp4ZGNVbTd6NzdGdWJGOFBGdm1Ca0h4bnNMMWJFcjNHenBJTE45WGdFQXlZYmFCZlIyQjBwWldzMW9MM0ZoVThlMUlCNjZ4Yk5zMzZ2MF8tT3YyaDhfdFJSdXMzQ2JfVQ?oc=5",
+   "published": "Sat, 02 Jan 2027 11:41:58 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi1wFBVV95cUxOeW1qY0pnRmVfX0Mxc2tzRDR1TTFyM3JuaC1HckxmdVd2ZzI4aURGT1pjVE9DZktUUUZldWI0LWJzNFNRRlNHSUYtdGllYVpfdFltdDctUFNzZWVGUGRWT0Rzc0NWODF2SVp5NWYzQXJieTl2cXdieWp4ZGNVbTd6NzdGdWJGOFBGdm1Ca0h4bnNMMWJFcjNHenBJTE45WGdFQXlZYmFCZlIyQjBwWldzMW9MM0ZoVThlMU",
+   "score": 10,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\b(\\d{1,3}(,\\d{3})+|\\d+(\\.\\d+)"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "c96a94d8687d",
+   "source": "Google News: cyberattack customers",
+   "title": "Chemist Warehouse confirms data breach as it pulls website offline - Daily Mail",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxONGQtVUdhdlVlbUNQUkIyX0E2cXluc1NTX2Q4NVd2Y2hRLVRvZTF2RHhJRnBFLTJ3Zlo0bExhTVVldnpaR05sLUptY2hrRmE3SzhQNFBzVHZnNGMyZVo5T2t2RnZJeWFfVmRUT01Ud1VCYXR6cXVCaUhQNE1jb3U4Z1M1S0NOUl9PaHZyVldNRlZtU0ZuVVZvbkNRZmVtU3dLQk5XTmo4MV9SX3BCcWF2UEJ5Nm5lTlFWdXpv?oc=5",
+   "published": "Fri, 01 Jan 2027 01:37:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxONGQtVUdhdlVlbUNQUkIyX0E2cXluc1NTX2Q4NVd2Y2hRLVRvZTF2RHhJRnBFLTJ3Zlo0bExhTVVldnpaR05sLUptY2hrRmE3SzhQNFBzVHZnNGMyZVo5T2t2RnZJeWFfVmRUT01Ud1VCYXR6cXVCaUhQNE1jb3U4Z1M1S0NOUl9PaHZyVldNRlZtU0ZuVVZvbkNRZmVtU3dLQk5XTmo4MV9SX3BCcWF2UEJ5Nm5lTlFWdX",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "ea373c9cacf9",
+   "source": "Google News: cyberattack customers",
+   "title": "Italian utility giant A2A suffers a major data breach - NewsBytes",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPeWVmdllLUGRiemc1REV3TExoVkluc09BZm0wdy1nV3VQM1NuWUY3eGNPMUlMN2hQUUItVjhCSWpYbTJMN3NvWEk3X2xRZzktVGtpN2hIZ3N3U2VTNVN2bXNlaHU0bHdqSE9HZjJaT19iakcxaUJjTWt2Q3h4S2l0Uk5RYnlvUnViWUtJdzFhTDk2OWI5cVpQbW0xNjk0Wm5JRFI2RTdtSzZhcVN5Q2M0?oc=5",
+   "published": "Sat, 02 Jan 2027 07:04:45 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMirwFBVV95cUxPeWVmdllLUGRiemc1REV3TExoVkluc09BZm0wdy1nV3VQM1NuWUY3eGNPMUlMN2hQUUItVjhCSWpYbTJMN3NvWEk3X2xRZzktVGtpN2hIZ3N3U2VTNVN2bXNlaHU0bHdqSE9HZjJaT19iakcxaUJjTWt2Q3h4S2l0Uk5RYnlvUnViWUtJdzFhTDk2OWI5cVpQbW0xNjk0Wm5JRFI2RTdtSzZhcVN5Q2M0?oc=5\" target=",
+   "score": 10,
+   "matched_terms": [
+    "\\bdata breach\\b",
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "9fe2446d4f51",
+   "source": "BleepingComputer",
+   "title": "The biggest cybersecurity and cyberattack stories of 2026",
+   "link": "https://www.bleepingcomputer.com/news/security/the-biggest-cybersecurity-and-cyberattack-stories-of-2026/",
+   "published": "Sat, 02 Jan 2027 10:11:21 -0500",
+   "summary": "2026 marked a transformation in cybersecurity, with the emergence of autonomous AI-powered cyberattacks, widespread software supply-chain attacks, data breaches, and an unprecedented increase in discovered security vulnerabilities. This article covers 15 of what BleepingComputer believes are the mos",
+   "score": 9,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bcyber-?attack(s|ed)?\\b",
+    "\\bAI[- ](assisted|driven|power",
+    "\\b(patch(ed|es)?|vulnerabilit("
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "50b470f99bc6",
+   "source": "Google News: data breach",
+   "title": "AirHost hotel check-in breach may have exposed passport images and stay dates - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE02SFJZcTdLWk50WkNaMnZMWTZQdEFjWVlZQXlCMUFRY2wzTkNzYUtoYTRSM2x5THQySTd6dWtjdjN3bHhRZFdwSGoxeFhvRHB1a1BHRHVFVW8zdk5yeGtmRWVtMi1BMDBEbUdVajNra1kwa1E?oc=5",
+   "published": "Sat, 02 Jan 2027 15:46:41 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMic0FVX3lxTE02SFJZcTdLWk50WkNaMnZMWTZQdEFjWVlZQXlCMUFRY2wzTkNzYUtoYTRSM2x5THQySTd6dWtjdjN3bHhRZFdwSGoxeFhvRHB1a1BHRHVFVW8zdk5yeGtmRWVtMi1BMDBEbUdVajNra1kwa1E?oc=5\" target=\"_blank\">AirHost hotel check-in breach may have exposed passport images and stay ",
+   "score": 8,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "ae58c3f1e980",
+   "source": "Google News: data breach",
+   "title": "Turkish universities warn exam answers and messages may be exposed in Eğitim365 breach - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9ya284UDNldHVLQVF0Z3UwUGhQSDVjTFZzNnJCNng2ZGVYRlllb0lFUHFxb1YwMlJNQV9rZjFUQnVhSjRudUlMV01SenVHWkZyd3JrRVV3TG9yZnQ4SU9KNG9Rc2l6STdfS2FIXzVmU0kzUQ?oc=5",
+   "published": "Sat, 02 Jan 2027 07:47:13 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMickFVX3lxTE9ya284UDNldHVLQVF0Z3UwUGhQSDVjTFZzNnJCNng2ZGVYRlllb0lFUHFxb1YwMlJNQV9rZjFUQnVhSjRudUlMV01SenVHWkZyd3JrRVV3TG9yZnQ4SU9KNG9Rc2l6STdfS2FIXzVmU0kzUQ?oc=5\" target=\"_blank\">Turkish universities warn exam answers and messages may be exposed in Eği",
+   "score": 8,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "e5addf0e1618",
+   "source": "Google News: data breach",
+   "title": "H-E-B Mexico says online order breach exposed delivery addresses and shopping histories - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE0xYl9adG1YTUN4MjFPTy0wTXh4UWZSVE9oVEZsYjRILWx0YUYteHhLZlQzZWZzZGV1RnBWNTlYUC1YY3lZNW5ZVlZ6cl9HTl8xTXdBdk0yc0RPNXp2eGpURFhPT2pSQ0RDUnlib1AyU1p0WkpUX19jU0NWM1Y?oc=5",
+   "published": "Sat, 02 Jan 2027 05:46:50 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMifEFVX3lxTE0xYl9adG1YTUN4MjFPTy0wTXh4UWZSVE9oVEZsYjRILWx0YUYteHhLZlQzZWZzZGV1RnBWNTlYUC1YY3lZNW5ZVlZ6cl9HTl8xTXdBdk0yc0RPNXp2eGpURFhPT2pSQ0RDUnlib1AyU1p0WkpUX19jU0NWM1Y?oc=5\" target=\"_blank\">H-E-B Mexico says online order breach exposed delivery addre",
+   "score": 8,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "93a959d6e3c7",
+   "source": "Google News: data breach",
+   "title": "Toku confirms personal data copied in contact centre software breach, two clients notified - Gizmo Times",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOV3AtTlpxbWJMQkc1VHhaM2dMdV9OX0p5R0JQRS1nTkl6UnYyMl9IVm8tTUUtbzJSUWV6ZHpYSDlvbHZXU2FfNTRybEJkU3pfU05lZ2hpWTQ2Zm1Pekt3T0t4U1Zlcmg1QThBaWI4SmlWWjhxM1VPYVJhbzl5eU9fVGhiX0FPcm5zdXlPcVFUY3JFZFczWkkw?oc=5",
+   "published": "Sat, 02 Jan 2027 14:33:39 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMilwFBVV95cUxOV3AtTlpxbWJMQkc1VHhaM2dMdV9OX0p5R0JQRS1nTkl6UnYyMl9IVm8tTUUtbzJSUWV6ZHpYSDlvbHZXU2FfNTRybEJkU3pfU05lZ2hpWTQ2Zm1Pekt3T0t4U1Zlcmg1QThBaWI4SmlWWjhxM1VPYVJhbzl5eU9fVGhiX0FPcm5zdXlPcVFUY3JFZFczWkkw?oc=5\" target=\"_blank\">Toku confirms personal ",
+   "score": 8,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\b(personal|sensitive) (data|i"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "39653b799f3b",
+   "source": "Google News: cyberattack customers",
+   "title": "Cyberattack at SUEZ: Gaz et Eaux alerts its customers in turn - French Breaches",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVVFWUnVJcld3NnIxQ3dkY1lBQmZhNVdRY01tdUpXUl9hanZRUTFYMHJUc3Nxcm04UWZsTzJIUFN6S3JfRmhVWmlwTjIwNGp1UFhfdkVKeHZfbG5DRVUtcE1jWHFaVTlCckt5QnBkMWg4NXJwcVVjTy1HMVJGRnZIdQ?oc=5",
+   "published": "Sat, 02 Jan 2027 12:22:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMigAFBVV95cUxNVVFWUnVJcld3NnIxQ3dkY1lBQmZhNVdRY01tdUpXUl9hanZRUTFYMHJUc3Nxcm04UWZsTzJIUFN6S3JfRmhVWmlwTjIwNGp1UFhfdkVKeHZfbG5DRVUtcE1jWHFaVTlCckt5QnBkMWg4NXJwcVVjTy1HMVJGRnZIdQ?oc=5\" target=\"_blank\">Cyberattack at SUEZ: Gaz et Eaux alerts its customers",
+   "score": 8,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "79ca087724c9",
+   "source": "Google News: cyberattack customers",
+   "title": "Cyberattack at SUEZ: SEOP subscribers in Île-de-France - French Breaches",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9nUGpQNGdwM3RkNnZhYU0wb3dPeGZ0Sjhnb3BqZzhzUmx1YWF2TDRLdmN1SE1XbmVTeV85T1lyV0VnQWFzdURxM3R0ZklhNlpuRW0ybzRZYkQ0VWFQNjhQaGxSMmNGWjFfTm1uTk02N3FUcGd5TUc0?oc=5",
+   "published": "Sat, 02 Jan 2027 11:50:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMid0FVX3lxTE9nUGpQNGdwM3RkNnZhYU0wb3dPeGZ0Sjhnb3BqZzhzUmx1YWF2TDRLdmN1SE1XbmVTeV85T1lyV0VnQWFzdURxM3R0ZklhNlpuRW0ybzRZYkQ0VWFQNjhQaGxSMmNGWjFfTm1uTk02N3FUcGd5TUc0?oc=5\" target=\"_blank\">Cyberattack at SUEZ: SEOP subscribers in Île-de-France</a>&nbsp;&nb",
+   "score": 8,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "f9b9ea7c4e75",
+   "source": "Google News: cyberattack customers",
+   "title": "Eaux de Normandie – a cyberattack paralyzes online services - French Breaches",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPWUYzVXdhcGdPbGFHd2dRdDZjbUNXTVJnYkNZQnMwZ01Bbkg3RGRuSktpRnNpZm91YnZ0Unp1SlUwOXpGcXRYVVo5N0RBa0QxVzFEN3d1WW1salE1cGVTLWhiSmIwM0VOSjNuT09CcUhUSUFEOFh2SktxY21Ud3NXajVBWUxDTmdfakNDWGdLMGpJQnlHdU9Z?oc=5",
+   "published": "Sat, 02 Jan 2027 15:08:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMilwFBVV95cUxPWUYzVXdhcGdPbGFHd2dRdDZjbUNXTVJnYkNZQnMwZ01Bbkg3RGRuSktpRnNpZm91YnZ0Unp1SlUwOXpGcXRYVVo5N0RBa0QxVzFEN3d1WW1salE1cGVTLWhiSmIwM0VOSjNuT09CcUhUSUFEOFh2SktxY21Ud3NXajVBWUxDTmdfakNDWGdLMGpJQnlHdU9Z?oc=5\" target=\"_blank\">Eaux de Normandie – a c",
+   "score": 8,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "d391fc4cb914",
+   "source": "DataBreaches.net",
+   "title": "NZ: Aged-care provider Oceania Healthcare gets court order after hackers claim data leak",
+   "link": "https://databreaches.net/2027/01/02/nz-aged-care-provider-oceania-healthcare-gets-court-order-after-hackers-claim-data-leak/",
+   "published": "Sat, 02 Jan 2027 15:58:46 +0000",
+   "summary": "Chris Marriner of Stuff reports: One of New Zealand’s largest providers of retirement living and aged care has confirmed it has been targeted by a cyber attack. Oceania Healthcare has obtained a High Court injunction to prevent anyone publishing or sharing any information illegally taken during the ",
+   "score": 6,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "2f69a6d5e779",
+   "source": "Google News: data breach",
+   "title": "Coworking breach in Japan exposes billing records and profile photos - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9sM3l2VlBMNkV6c0J0Y2hBUGpTX1FfaEFWOEJYaWJFWlpQNnNVaEt0SGJIOVlGY0xGQ3V2bGpCV3dWcy02WjVVNWhCRm1tSENBS1lfUmZOU1FsMVdzd09KR3dNajhRbGZlUHNwVGVlRWhVeDBmUS1JRw?oc=5",
+   "published": "Sat, 02 Jan 2027 14:46:43 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMieEFVX3lxTE9sM3l2VlBMNkV6c0J0Y2hBUGpTX1FfaEFWOEJYaWJFWlpQNnNVaEt0SGJIOVlGY0xGQ3V2bGpCV3dWcy02WjVVNWhCRm1tSENBS1lfUmZOU1FsMVdzd09KR3dNajhRbGZlUHNwVGVlRWhVeDBmUS1JRw?oc=5\" target=\"_blank\">Coworking breach in Japan exposes billing records and profile pho",
+   "score": 6,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "0b39c4c5308e",
+   "source": "Google News: data breach",
+   "title": "French water utility breach exposes bank details of 191,000 subscribers - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBHcHJGcHRxdWhLYjJ3cUdDSkFUaHFVS2hSNW9UU1JvcV9xTktnbkNwcW1tTzcyYk1CSWs2TWllaUs3bUFYVnJSYWZ1TVZlZ0VDRG9tNGtrS0RoZU4tN2RKY19PWE45WU9fZHB5YzRCeWRjaWNDc1pVMUhWQ3ZTaUU?oc=5",
+   "published": "Sat, 02 Jan 2027 13:18:06 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBHcHJGcHRxdWhLYjJ3cUdDSkFUaHFVS2hSNW9UU1JvcV9xTktnbkNwcW1tTzcyYk1CSWs2TWllaUs3bUFYVnJSYWZ1TVZlZ0VDRG9tNGtrS0RoZU4tN2RKY19PWE45WU9fZHB5YzRCeWRjaWNDc1pVMUhWQ3ZTaUU?oc=5\" target=\"_blank\">French water utility breach exposes bank details of 191,",
+   "score": 6,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "10d4704ff999",
+   "source": "Google News: data breach",
+   "title": "About 2.6 million hit by ezTaxReturn breach involving Social Security numbers - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE42U3E3YTZBOHRNZTBLQk5YNXptcm4wckh3bzJPdF9IdUlON0xzM1pObHVSR0huR1FhS01hWFZCREFUNHdWdjczUVJUT0R3M19teXRuT3dXWEhaWU9kbTdKWUp0ZnVkRnlWX3NaRjRNRldTY1VrekE?oc=5",
+   "published": "Sat, 02 Jan 2027 07:46:05 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMidkFVX3lxTE42U3E3YTZBOHRNZTBLQk5YNXptcm4wckh3bzJPdF9IdUlON0xzM1pObHVSR0huR1FhS01hWFZCREFUNHdWdjczUVJUT0R3M19teXRuT3dXWEhaWU9kbTdKWUp0ZnVkRnlWX3NaRjRNRldTY1VrekE?oc=5\" target=\"_blank\">About 2.6 million hit by ezTaxReturn breach involving Social Securit",
+   "score": 6,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "b1f67be6fc18",
+   "source": "Google News: data breach",
+   "title": "Japanese manufacturer KIMOTO to change invoice sender after breach - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBOb3V5cEJ4VEN5RG5Rd3h1MjBtTmNUQV9tb0xQSjloVmFGSFZ0NDJybDBQdVRKZEpDXzhBekIzQXdSS05nNVJZSV8tWFNvbHlDNW43MHUxUXVQSDVRSUhtQVY3SS01UkE4cVNsUC1lUDhfbDN3em1n?oc=5",
+   "published": "Sat, 02 Jan 2027 15:46:40 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMid0FVX3lxTFBOb3V5cEJ4VEN5RG5Rd3h1MjBtTmNUQV9tb0xQSjloVmFGSFZ0NDJybDBQdVRKZEpDXzhBekIzQXdSS05nNVJZSV8tWFNvbHlDNW43MHUxUXVQSDVRSUhtQVY3SS01UkE4cVNsUC1lUDhfbDN3em1n?oc=5\" target=\"_blank\">Japanese manufacturer KIMOTO to change invoice sender after breach<",
+   "score": 6,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "b0376c50a350",
+   "source": "Google News: data breach",
+   "title": "Sellsy CRM and Invoicing Breach Exposed Bank Details and SEPA Mandates: Watch for Payment Fraud Now - Rescana",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYUNyd01nUDJwVklkQkx3Mkl5OU9IUGtrbHA2bDI5anljNE9RRTY5V3JhRU1fTFBYT0NQbExOYUk1VkwyTEQ0TTYxVk01ODFFSmw0Q2VkbklMRldaSEc5Y29XZFRFYlZpQXFPbWZkLU1SSmVlY0FiN3k2UHVGNzdCTUhfaDk4QUZBa3BWQWpMMVFXZ2NEYUUtS1c4YjE1V0pGV29Ga3FpRlNKSXVJcUE4djB5N2xZME1ReU5ZVUR5cE8?oc=5",
+   "published": "Sat, 02 Jan 2027 14:59:56 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYUNyd01nUDJwVklkQkx3Mkl5OU9IUGtrbHA2bDI5anljNE9RRTY5V3JhRU1fTFBYT0NQbExOYUk1VkwyTEQ0TTYxVk01ODFFSmw0Q2VkbklMRldaSEc5Y29XZFRFYlZpQXFPbWZkLU1SSmVlY0FiN3k2UHVGNzdCTUhfaDk4QUZBa3BWQWpMMVFXZ2NEYUUtS1c4YjE1V0pGV29Ga3FpRlNKSXVJcUE4djB5N2xZME1ReU",
+   "score": 6,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "ff4e0f3c2ba4",
+   "source": "Google News: data breach",
+   "title": "Norwegian fertility clinic Klinikk Hausken shuts patient portal after breach - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1oaGtEVlgyaGZOMDBoRUpuTlRULWhoaFpwQkx4akd2TkdrRGktMjRWNDdQUXBlUW94Vnd2UW94Y0JiYUVIeWZpcFh5eGpUNXVoVXJaRF9ia1R6cmk2MHdFb3c2RjFPWldvM3g4OWl6RU5RSWkzQTJDeFluczg0Zw?oc=5",
+   "published": "Sat, 02 Jan 2027 10:17:35 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMifkFVX3lxTE1oaGtEVlgyaGZOMDBoRUpuTlRULWhoaFpwQkx4akd2TkdrRGktMjRWNDdQUXBlUW94Vnd2UW94Y0JiYUVIeWZpcFh5eGpUNXVoVXJaRF9ia1R6cmk2MHdFb3c2RjFPWldvM3g4OWl6RU5RSWkzQTJDeFluczg0Zw?oc=5\" target=\"_blank\">Norwegian fertility clinic Klinikk Hausken shuts patient ",
+   "score": 6,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "05dc56f298e2",
+   "source": "Google News: data breach",
+   "title": "Sellsy Breach: IBANs Leaked, Platform Down Until Jan 4 - shattered.io",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOMHMyNTV6RE5qNWRzNHNBZWdFZEpuLWJjeDQ3Z011c2VWalhXZmk1Q0NiRWFLaC1DNU9HLTNWRXJCTnA3Ym16dzZNdGNCQjN5UXJUcmZQZ2hhRFBrelpTWUw3anp3YTJtWDFRR2N5LWF0NlMyU2FBcWowRGxkMkhqS1BBREVrenZ3c2lCNENualFvX2V6VEtZTEFn?oc=5",
+   "published": "Sat, 02 Jan 2027 18:25:42 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMimgFBVV95cUxOMHMyNTV6RE5qNWRzNHNBZWdFZEpuLWJjeDQ3Z011c2VWalhXZmk1Q0NiRWFLaC1DNU9HLTNWRXJCTnA3Ym16dzZNdGNCQjN5UXJUcmZQZ2hhRFBrelpTWUw3anp3YTJtWDFRR2N5LWF0NlMyU2FBcWowRGxkMkhqS1BBREVrenZ3c2lCNENualFvX2V6VEtZTEFn?oc=5\" target=\"_blank\">Sellsy Breach: IBAN",
+   "score": 6,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "1485bfe2138b",
+   "source": "Google News: data breach",
+   "title": "Japan finds 61,000 personal data entries at risk in shared government files - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE56emZPMU5FNEs0RGRveTZNTVVaZHFFMVZRUVI0RXJvNnVRZnE1Qlk1RTBYWnZLd3RWYVJfUzBNVU1QeWZXRnFCYVp4SnlBR3c2cWRVS1p2dGN5a0p1X2xULUM3cE9aLTZTcFVYOGhMZUE3dDNHZ05tbkZMVTNyZw?oc=5",
+   "published": "Sat, 02 Jan 2027 05:17:56 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMifkFVX3lxTE56emZPMU5FNEs0RGRveTZNTVVaZHFFMVZRUVI0RXJvNnVRZnE1Qlk1RTBYWnZLd3RWYVJfUzBNVU1QeWZXRnFCYVp4SnlBR3c2cWRVS1p2dGN5a0p1X2xULUM3cE9aLTZTcFVYOGhMZUE3dDNHZ05tbkZMVTNyZw?oc=5\" target=\"_blank\">Japan finds 61,000 personal data entries at risk in share",
+   "score": 6,
+   "matched_terms": [
+    "\\bhack(ed|ers?)\\b",
+    "\\b(personal|sensitive) (data|i"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "ed0a9246dd27",
+   "source": "Google News: data breach",
+   "title": "Manitoba workers’ compensation board says attackers shared personal information - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNeWNVeDNJek85dTVQVFFhbHFKdUM1Vm9tcVRNdEFZaHhMeUsxeTdzanFSX1ZTcS1jQmJKNWY5QnZ1SldUWDZRZk11Y3RkSkR0S3d6WE1uUW42SUlsaFZocVR2c09oX2kyb1MtTGl2ckF5QjlPeEpoYlZRWTRWS29RRXdrT1Y?oc=5",
+   "published": "Sat, 02 Jan 2027 06:50:08 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMihAFBVV95cUxNeWNVeDNJek85dTVQVFFhbHFKdUM1Vm9tcVRNdEFZaHhMeUsxeTdzanFSX1ZTcS1jQmJKNWY5QnZ1SldUWDZRZk11Y3RkSkR0S3d6WE1uUW42SUlsaFZocVR2c09oX2kyb1MtTGl2ckF5QjlPeEpoYlZRWTRWS29RRXdrT1Y?oc=5\" target=\"_blank\">Manitoba workers’ compensation board says attack",
+   "score": 6,
+   "matched_terms": [
+    "\\bhack(ed|ers?)\\b",
+    "\\b(personal|sensitive) (data|i"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "3f3ff9f334b2",
+   "source": "Google News: data breach",
+   "title": "Smiggle and Peter Alexander warn shoppers of breaches exposing names and email addresses - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1NRjZyMHVfSzZmN3dvVjV4OER2WUtGYTlfRXZTSXlud2tNN3FEXzZRWDlnZTZqX1BObjJVQ0JZT05XRWVpUzFHRkNlU2JiSU16US1pVDJDUTBpVk9iVlFEX2NTZlN2aHR6M3VoMGpDbU5KRERsbzJxY0FKNA?oc=5",
+   "published": "Sat, 02 Jan 2027 02:17:40 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMie0FVX3lxTE1NRjZyMHVfSzZmN3dvVjV4OER2WUtGYTlfRXZTSXlud2tNN3FEXzZRWDlnZTZqX1BObjJVQ0JZT05XRWVpUzFHRkNlU2JiSU16US1pVDJDUTBpVk9iVlFEX2NTZlN2aHR6M3VoMGpDbU5KRERsbzJxY0FKNA?oc=5\" target=\"_blank\">Smiggle and Peter Alexander warn shoppers of breaches exposin",
+   "score": 6,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\bhack(ed|ers?)\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "28c633d57b3d",
+   "source": "Google News: cyberattack customers",
+   "title": "Accor hack: customer reservation data exposed - French Breaches",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOSEJiaWt1Ym5vWWFPOVhadHo1dk5tVEJsWkI5MDFOeDI1eEExWlNQOVctejQ3aThCakhXT0haUzZWNlBiRWxsYTFwdkh0QTFhVm9jUVgtWUNfeF83NEtMMnNVY1R0dEtqbGQ3Y3QyenctdS1oMFJRX01oSUZjTTBhQmRwWFpKdGRScE9waVVnUlhEZy0zZkVOdXY1bWYxZnl3N2c?oc=5",
+   "published": "Fri, 01 Jan 2027 17:15:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiogFBVV95cUxOSEJiaWt1Ym5vWWFPOVhadHo1dk5tVEJsWkI5MDFOeDI1eEExWlNQOVctejQ3aThCakhXT0haUzZWNlBiRWxsYTFwdkh0QTFhVm9jUVgtWUNfeF83NEtMMnNVY1R0dEtqbGQ3Y3QyenctdS1oMFJRX01oSUZjTTBhQmRwWFpKdGRScE9waVVnUlhEZy0zZkVOdXY1bWYxZnl3N2c?oc=5\" target=\"_blank\">Accor ha",
+   "score": 6,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "1d2ae8c703d8",
+   "source": "Google News: ARTEX",
+   "title": "AI Hacking Tool Involved in Orlando Health Cyberattack as Epic Nears Return - NewsBreak: Local News & Alerts",
+   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPN2ZJTmFYQk5ma2xRU01rLXZqQzJ4M0RqdFFseDAxTmQ5R2V5OHpYZ2JqOG85VG05bnEzcnFaMEhldXZhMWlKanV4QUh6bDVsY0pHbGdzRGtPb1htSUNZTVFOQnZTbENmUHlDcF80M0lMTWVkMHhWUzZaRlNoOE9EVmtESF9jbi1FS2d6clFubTZBR2F5T0h4Y0lpME5xMFdraVVpNk5XcVBTTEt2My1OdzFrcVExTDFIUUg1Z1B3cDgxS3JPejZ2YXV1QjhmRk1IMVpVdw?oc=5",
+   "published": "Wed, 30 Dec 2026 02:38:36 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi1AFBVV95cUxPN2ZJTmFYQk5ma2xRU01rLXZqQzJ4M0RqdFFseDAxTmQ5R2V5OHpYZ2JqOG85VG05bnEzcnFaMEhldXZhMWlKanV4QUh6bDVsY0pHbGdzRGtPb1htSUNZTVFOQnZTbENmUHlDcF80M0lMTWVkMHhWUzZaRlNoOE9EVmtESF9jbi1FS2d6clFubTZBR2F5T0h4Y0lpME5xMFdraVVpNk5XcVBTTEt2My1OdzFrcVExTDFIUU",
+   "score": 5,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": "2026-12-orlando-health",
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "de75b0000169",
+   "source": "DataBreaches.net",
+   "title": "IN: Malware attack disrupts MP’s Dial-112 system, delays emergency response by up to 40 seconds",
+   "link": "https://databreaches.net/2027/01/02/in-malware-attack-disrupts-mps-dial-112-system-delays-emergency-response-by-up-to-40-seconds/",
+   "published": "Sat, 02 Jan 2027 14:51:19 +0000",
+   "summary": "Express News Service reports: Emergency response to distress calls in Madhya Pradesh could take longer after a malware attack disrupted the automated dispatch system of the state’s Dial-112 service, forcing operators to relay information manually to district control rooms and police response vehicle",
+   "score": 4,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "f3bfb583840f",
+   "source": "Google News: data breach",
+   "title": "Nestlé says outsiders accessed employee, consumer and business partner data - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9KdmJpRG81eDlYQ01MbWZzNmxaMk1YU0lQU0lDTjJfemh4UUd5LXVrOHVLZER3Wjh6ZG1hbmJFd29qaFphQ2tyWVNrc0Y1NDFNeWh2TENRN2RXcFlvU0xwSG5Hb3o5cEdmRFE3bWZkWElJa3RGazNMRS1IOGY?oc=5",
+   "published": "Sat, 02 Jan 2027 05:46:53 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMifEFVX3lxTE9KdmJpRG81eDlYQ01MbWZzNmxaMk1YU0lQU0lDTjJfemh4UUd5LXVrOHVLZER3Wjh6ZG1hbmJFd29qaFphQ2tyWVNrc0Y1NDFNeWh2TENRN2RXcFlvU0xwSG5Hb3o5cEdmRFE3bWZkWElJa3RGazNMRS1IOGY?oc=5\" target=\"_blank\">Nestlé says outsiders accessed employee, consumer and busine",
+   "score": 4,
+   "matched_terms": [
+    "\\bhack(ed|ers?)\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "9eb7e4c4d623",
+   "source": "Google News: data breach",
+   "title": "Japan’s Belc turns to texts after 780,667 email addresses leaked - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9xbXk0Q1FVcjUtSHhIaDkxTGdITDJubzNPXzZqOVRwdTZ5QzFfX3l6ZjJLUUNqRWpXVzlubW5qZ1dkaUJyczhoSjE3eV9iY1l5WUhTWDdiNFQ2bUxPNzNSZi1DRUhGaldfOG1HSGxvcVY3N196N2NV?oc=5",
+   "published": "Sat, 02 Jan 2027 04:45:32 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMid0FVX3lxTE9xbXk0Q1FVcjUtSHhIaDkxTGdITDJubzNPXzZqOVRwdTZ5QzFfX3l6ZjJLUUNqRWpXVzlubW5qZ1dkaUJyczhoSjE3eV9iY1l5WUhTWDdiNFQ2bUxPNzNSZi1DRUhGaldfOG1HSGxvcVY3N196N2NV?oc=5\" target=\"_blank\">Japan’s Belc turns to texts after 780,667 email addresses leaked</a",
+   "score": 4,
+   "matched_terms": [
+    "\\bhack(ed|ers?)\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "b51e51e964ce",
+   "source": "Google News: data breach",
+   "title": "Veracode security breached, IT admin claims - Neowin",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1KUWQya3lrZGgwRVozbWdGbkRBSFUwSnNOcG00OUJGZnhXRUdVYWVkbllIS3NDRkJBZnJTbFU5RmxFX3pEaGtMWUFxY1lPcXNBZmU1bHp0SFhiWXZscElYUXVSUnA2VDJ5T1I4cGNVX3V1N3U5eHUzSnREUQ?oc=5",
+   "published": "Sat, 02 Jan 2027 07:22:01 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMie0FVX3lxTE1KUWQya3lrZGgwRVozbWdGbkRBSFUwSnNOcG00OUJGZnhXRUdVYWVkbllIS3NDRkJBZnJTbFU5RmxFX3pEaGtMWUFxY1lPcXNBZmU1bHp0SFhiWXZscElYUXVSUnA2VDJ5T1I4cGNVX3V1N3U5eHUzSnREUQ?oc=5\" target=\"_blank\">Veracode security breached, IT admin claims</a>&nbsp;&nbsp;<f",
+   "score": 4,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "beee6b19bea8",
+   "source": "Google News: data breach",
+   "title": "Virtualex says stolen cloud files exposed business contacts’ names and addresses - Hacked.com",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9rWFFzTGRoVktlNGxoUXNOLURFY1pSd1FTLU55d1VtRWk4RUZQNVBHUFZFNDZqaXFaXzhKb3JHSnEteUFUT2w3VDJyenJsX29JMDRfeThSbFhBc0RPdkZkRVlpWlZacjB2cC1EcnYtdDlzaHJrR1k3UTZR?oc=5",
+   "published": "Sat, 02 Jan 2027 03:14:30 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiekFVX3lxTE9rWFFzTGRoVktlNGxoUXNOLURFY1pSd1FTLU55d1VtRWk4RUZQNVBHUFZFNDZqaXFaXzhKb3JHSnEteUFUT2w3VDJyenJsX29JMDRfeThSbFhBc0RPdkZkRVlpWlZacjB2cC1EcnYtdDlzaHJrR1k3UTZR?oc=5\" target=\"_blank\">Virtualex says stolen cloud files exposed business contacts’ na",
+   "score": 4,
+   "matched_terms": [
+    "\\bhack(ed|ers?)\\b",
+    "\\b(exposed|leaked|stolen|exfil"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "4c3add91f019",
+   "source": "Google News: cyberattack customers",
+   "title": "Malaysia's largest bank Maybank restricts web banking after cyberattack; reports unauthorised fund transf - The Times of India",
+   "link": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxNenlTVm45Q2dINVVuaDRFcGw3THYxbXZTSm5LaUJhTmx1bW5WLXlFdVNmdHZWVHA5Yi10cGxRbkhLQzZoWk8xeEhqVnlMQm1IbWdCZE1KQUI0cFN0ZEdGeHhDd0ZLQ1VMc1Z4UXY5VkxZNDlFZGtTblhXYWF1My1fZDZfYlpreVBoUnlzM3lvNUp2bnlRa05memVacWo5bVVGQWdmdTdlRzNkbnJkTllidVNabWRvR1lUa2V0VXVCd190NjBxMmMxOGx3NzNBS0h4NjdFbXphdEQ5LUs5THlsNHJXdDI1YnlGM3FicVQtSFl5aVRjdjRMc0pzLWdVd0xDZHFOTEJQb0g5Y0s3SlVjMmNfUk5CV3BmTGZLTFBQeklXZmZ0bGdlbzdmeEhDcHJySDlkMTlqVy1raHR1R0hVVEt4ZkY4eHZxVlFFa3dvMHptUnNQV0ZmOS1VRWgxcUxDWFc0eHZFRk43R3dq0gHyAkFVX3lxTE1pT2dJMVlMSG9ZeWh1OVotd2EtRlhfR01BdE9hWnF2T3BZMHhNbEJDRWhoaHlwbW5faTQySk9GU3dSYXd2Mm9Pd1k0dWZtQ1RRcGpkdHdJaWtYajdyMWJIS3QzUVZPUldPWW90Ql9oeXB2S3lZZEkxNEp5V0hRMXgyTGF3M3gwZmVycW1oVVhQWDJwUVpuWTd1eHctcTBkOUNkcGdzZlpvOWxXcmlWcjFiUVJ6ZmxOWFJURkFWUDU5TENEU092V1gzNXBIQ3lDM0xkNjIxX1ZYbG5FRlRvQ1IzOEUwWTk5UzNfU0k5aXI0eDNSUThma0tOQlBUVE5NQzdfM1JKaGxHQVh2c09uYUhVU0RfZVlyT2Y1d0QzZ19RRmZvUjBtakVRRkRfaWJsZWpuOE83V3dER1p2MkdoS2ZxUHcxX3lpNm14MWZwUEt3VHVJcTlHWHlCYVhkTkhodzlvYlB1YWVocmRvUDB0X0NCbmc?oc=5",
+   "published": "Sat, 02 Jan 2027 09:26:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi7AJBVV95cUxNenlTVm45Q2dINVVuaDRFcGw3THYxbXZTSm5LaUJhTmx1bW5WLXlFdVNmdHZWVHA5Yi10cGxRbkhLQzZoWk8xeEhqVnlMQm1IbWdCZE1KQUI0cFN0ZEdGeHhDd0ZLQ1VMc1Z4UXY5VkxZNDlFZGtTblhXYWF1My1fZDZfYlpreVBoUnlzM3lvNUp2bnlRa05memVacWo5bVVGQWdmdTdlRzNkbnJkTllidVNabWRvR1lUa2",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "eb22a7f8bfdb",
+   "source": "Google News: cyberattack customers",
+   "title": "Cyberattack at SUEZ: La Seynoise des Eaux alerts its subscribers - FrenchBreaches",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPMzc3Z1lmX0hxM2hlWVVudU5wRW83OXY3THdYd2RCYTlfU0d6dXQweVJZQ0ZLLXVsdTJ0Q2Q3VTZTVjMwdUhOT3BYbmE3ci1vLVV2amJVV2I2eWlTdGJ6N2ZMc0NWX1JwWk5kNGIyNktwNnZzUk9SLThLUzJxUEVOUHk2bWhKa2RYOEt4Yw?oc=5",
+   "published": "Sat, 02 Jan 2027 11:56:00 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMijAFBVV95cUxPMzc3Z1lmX0hxM2hlWVVudU5wRW83OXY3THdYd2RCYTlfU0d6dXQweVJZQ0ZLLXVsdTJ0Q2Q3VTZTVjMwdUhOT3BYbmE3ci1vLVV2amJVV2I2eWlTdGJ6N2ZMc0NWX1JwWk5kNGIyNktwNnZzUk9SLThLUzJxUEVOUHk2bWhKa2RYOEt4Yw?oc=5\" target=\"_blank\">Cyberattack at SUEZ: La Seynoise des ",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "ec4eed81a85d",
+   "source": "Google News: cyberattack customers",
+   "title": "Cyberattack on IT provider affects dozens of Italian financial firms, sources say - Jamaica Gleaner",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOcW5VSzNndmxWdFpfWGctbGozbUFHeW5ma08zM05hS1lYY0w0dUhiSDNfb3lkUlBfYml0OUd5Q2liMk9TcFBjaUo3a2dDWUNzZ0Z6TTFFQzdaNVdaMG1NYzV5TXFMRkNFa3RyTEhtUnJ0cWtVWlZTd0JVVW1YXzZkZjlzZTM0NG0tN3pJcTBKWmxnemFkeFdVZTZkNl9Dc196MHkyd3NPMFNmbENiN1ZqWXUzejRqa0FveGdFMGppWjQ?oc=5",
+   "published": "Fri, 01 Jan 2027 20:09:02 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxOcW5VSzNndmxWdFpfWGctbGozbUFHeW5ma08zM05hS1lYY0w0dUhiSDNfb3lkUlBfYml0OUd5Q2liMk9TcFBjaUo3a2dDWUNzZ0Z6TTFFQzdaNVdaMG1NYzV5TXFMRkNFa3RyTEhtUnJ0cWtVWlZTd0JVVW1YXzZkZjlzZTM0NG0tN3pJcTBKWmxnemFkeFdVZTZkNl9Dc196MHkyd3NPMFNmbENiN1ZqWXUzejRqa0FveG",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "bb4e6f839d48",
+   "source": "Google News: cyberattack customers",
+   "title": "PTSB has updated its customers after its website was targeted in a cyberattack on Friday night. - Extra.ie",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5JSURQUzJPNHJPU3hiWjdlMFdKdW15bzl6c2g1RG9DNkZqcUxEMTRsMXBMS004VWVINFpPQkRVWnNnS2pkVUVTRFpKZ2E3aXhjeWdIejB2TURreGpETEJFRWhwYXRKWWs?oc=5",
+   "published": "Sat, 02 Jan 2027 13:37:10 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5JSURQUzJPNHJPU3hiWjdlMFdKdW15bzl6c2g1RG9DNkZqcUxEMTRsMXBMS004VWVINFpPQkRVWnNnS2pkVUVTRFpKZ2E3aXhjeWdIejB2TURreGpETEJFRWhwYXRKWWs?oc=5\" target=\"_blank\">PTSB has updated its customers after its website was targeted in a cyberattack on Friday",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "a82509d7143d",
+   "source": "Google News: cyberattack customers",
+   "title": "SBP orders banks to ‘immediately compensate’ customers for cyberattack losses - Business Recorder",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9aSFBFN01PWkZYYkJDUFl4N0dWWnZKWUN2a0wxNWFfY1ptTkNJYVRJaHZpUEFMeTFWQlZaRFpFNjRnVTNZN0t1UGxCYlJjYTZT0gFWQVVfeXFMTnNjRmtBblRQSzBZUEJSWmxVUlV5WVdnVEdlWGd0OGEybExYQ0NTS3lJVFR3TUZKTjEyY2c2TTg2VERzNVpNVmIwOGxNZUxBQm41c2FNX1E?oc=5",
+   "published": "Sat, 02 Jan 2027 10:37:28 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiUEFVX3lxTE9aSFBFN01PWkZYYkJDUFl4N0dWWnZKWUN2a0wxNWFfY1ptTkNJYVRJaHZpUEFMeTFWQlZaRFpFNjRnVTNZN0t1UGxCYlJjYTZT0gFWQVVfeXFMTnNjRmtBblRQSzBZUEJSWmxVUlV5WVdnVEdlWGd0OGEybExYQ0NTS3lJVFR3TUZKTjEyY2c2TTg2VERzNVpNVmIwOGxNZUxBQm41c2FNX1E?oc=5\" target=\"_blank\">",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "27aa37151a03",
+   "source": "Google News: cyberattack customers",
+   "title": "Sellsy suspends invoicing platform after cyberattack exposes business and banking information - Gizmo Times",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVjFYWlc5RXlMQjR2czAxUm95WE1YUVJNUWhVTVc1dUM0QlliOGxGamphbjhFa3ZzdUh5RWg3amtPQUk2R2R1VHZPZ1ctVk1uU2xzQmFLaEhOdlpiLUFZbmJ6V0gzNkc3TmxzWkNOLVRxZGctWWtMMW4tY1YybVozVW5rVE45T0o1aDFKVGI2c2p6dUpCZWhQckRIMA?oc=5",
+   "published": "Sat, 02 Jan 2027 06:37:49 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMimwFBVV95cUxNVjFYWlc5RXlMQjR2czAxUm95WE1YUVJNUWhVTVc1dUM0QlliOGxGamphbjhFa3ZzdUh5RWg3amtPQUk2R2R1VHZPZ1ctVk1uU2xzQmFLaEhOdlpiLUFZbmJ6V0gzNkc3TmxzWkNOLVRxZGctWWtMMW4tY1YybVozVW5rVE45T0o1aDFKVGI2c2p6dUpCZWhQckRIMA?oc=5\" target=\"_blank\">Sellsy suspends i",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "b6aff6e58b39",
+   "source": "Google News: cyberattack customers",
+   "title": "Pakistan’s central bank orders banks to repay cyberattack losses when customers are not at fault - Traders Union",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNcDNEeEtld3ZQRG8tZElhbkZuZVc4VzJ2ZEdCTVE0WjJ5V2k2QXZmYzlWelJjZExLSHo1dFZLSXhNOFVSaE1ITTN4Vm5uaHVNR0prZ3kzYldIVTN3Y3lLNGE1US0yZGRLSzVCbkt0QnJhQ0VhWmthdnFUYlI2ZWsxc2l5UVVpeHhvLVlMZEFYQWtUcE9V?oc=5",
+   "published": "Sat, 02 Jan 2027 14:12:38 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMilAFBVV95cUxNcDNEeEtld3ZQRG8tZElhbkZuZVc4VzJ2ZEdCTVE0WjJ5V2k2QXZmYzlWelJjZExLSHo1dFZLSXhNOFVSaE1ITTN4Vm5uaHVNR0prZ3kzYldIVTN3Y3lLNGE1US0yZGRLSzVCbkt0QnJhQ0VhWmthdnFUYlI2ZWsxc2l5UVVpeHhvLVlMZEFYQWtUcE9V?oc=5\" target=\"_blank\">Pakistan’s central bank ord",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "b31ba4146300",
+   "source": "Google News: cyberattack customers",
+   "title": "Michelin Cyberattack Disrupts IT Systems and Services - KarloBag.eu",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOWkQxemFfUms3c1dJMGNvR05jWkZGUzFaMVBUZTJabnlITkkyY2JMVjgxYjQtZnZiMXRBeGdfQ2lHTVlTZlhuVVU1Q2hwQWxTMmdTam5TVVdfUUdpYVpCRTU5aVFoeXdHamVKQVNhUlNYVG9yZXVMbXkxb0FsTllSNHVmenR4Qzdoay1QcmR1bFl5UkdWTG0xWFh6V2dDUXdFRGMwX0Q3cWlhNXotc1ExRXJ4LUd1ODAwdkFCdWJB?oc=5",
+   "published": "Sat, 02 Jan 2027 10:10:37 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMivgFBVV95cUxOWkQxemFfUms3c1dJMGNvR05jWkZGUzFaMVBUZTJabnlITkkyY2JMVjgxYjQtZnZiMXRBeGdfQ2lHTVlTZlhuVVU1Q2hwQWxTMmdTam5TVVdfUUdpYVpCRTU5aVFoeXdHamVKQVNhUlNYVG9yZXVMbXkxb0FsTllSNHVmenR4Qzdoay1QcmR1bFl5UkdWTG0xWFh6V2dDUXdFRGMwX0Q3cWlhNXotc1ExRXJ4LUd1ODAwdk",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "548d3f46303a",
+   "source": "Google News: cyberattack customers",
+   "title": "Italian banks switch off their apps until Monday out of fear of cyberattacks: could it happen in Spain? - Demócrata",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNT3Nxal9Cd0E0QmI1dDk5WGxPNnUzckFabkFlNV92YzQ4V25LSm5HV2FfZWJHRm5kbjNxN3BiTVA2Rmg5cC1Qd1hrVkV5YVp0b2dXdG8zS1JRQlQ1UTZuWS1DbGxSbHEyVFdHNUcxSXhUWkNPVGVreGZtR3A3VnNPNnR5UXptZE9WeEp3c2wtZ3d3RHZrNXhwZFpaWGdZVDlaVGtYWDN3eUdBUjFuczQwdVZQa1BxM085OWdYZ2tlNlg0M0ltZlFGd2JLNTVZdkh3Y09LYlBfZkTSAd4BQVVfeXFMT1ZIVTFFazRHRmdFZXRIdTF0Z0FlUklxRDN2aG9jT18xNTlIRVREQ0x5eHZ0emlpYUhGRlY4NW9OOHh2QVQxZl9VQnlrY1JiOU1oX1d1U0ZBeFRRZ3lsS1VYMEsyMmVBRzBpRkVNS292YlYwUFJGbW16MFRsb0Iza0c3dTZlMFZEZ1NhNmFmTkxwOEtzNFlWblA3dlJweWFsQkhMZmFLaGRqNzU0ck9oQkNibzB3c1pfR1hFQmp3a25weFVwaWV2TDUycENVRGhPa1EzVXRLcVpFMjRWbk9B?oc=5",
+   "published": "Sat, 02 Jan 2027 10:01:34 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMi2AFBVV95cUxNT3Nxal9Cd0E0QmI1dDk5WGxPNnUzckFabkFlNV92YzQ4V25LSm5HV2FfZWJHRm5kbjNxN3BiTVA2Rmg5cC1Qd1hrVkV5YVp0b2dXdG8zS1JRQlQ1UTZuWS1DbGxSbHEyVFdHNUcxSXhUWkNPVGVreGZtR3A3VnNPNnR5UXptZE9WeEp3c2wtZ3d3RHZrNXhwZFpaWGdZVDlaVGtYWDN3eUdBUjFuczQwdVZQa1BxM085OW",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "588bc90efccd",
+   "source": "Google News: cyberattack customers",
+   "title": "Singapore banks pledge compensation for losses arising from cyber breaches - The Edge Malaysia",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1kdnRRWXI4aE8yNndfWURwaUl4RGZST0x0ZFNJeHVjbEs3WnlVNWUzbGVIMzBackFEMlk2bVNJek9GbFVVcGRjMGRya01JZXUt?oc=5",
+   "published": "Sat, 02 Jan 2027 12:30:27 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiUEFVX3lxTE1kdnRRWXI4aE8yNndfWURwaUl4RGZST0x0ZFNJeHVjbEs3WnlVNWUzbGVIMzBackFEMlk2bVNJek9GbFVVcGRjMGRya01JZXUt?oc=5\" target=\"_blank\">Singapore banks pledge compensation for losses arising from cyber breaches</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Edg",
+   "score": 4,
+   "matched_terms": [
+    "\\bbreach(ed|es)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "674c8011663d",
+   "source": "Google News: cyberattack customers",
+   "title": "Digital Banking Cyberattacks in Bangladesh | Keeping customers’ money safe - The Daily Star",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOZjJDMjJhWUJPTndTU2RRaE9Wc3dZbTFLaklkVFZXUFp3ZUlRbGI2dGx1dlJJTlNZTVdURWlVQnZXYkdVWmswem1sWlFBdW5Sb3l3dml1Ym9raUJyOTJYZU96bHpvZmpuMzJSWEZMRG5EeFZMakNzVElEZkJDMEIxNjhDUXhnZw?oc=5",
+   "published": "Fri, 01 Jan 2027 17:41:27 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMihgFBVV95cUxOZjJDMjJhWUJPTndTU2RRaE9Wc3dZbTFLaklkVFZXUFp3ZUlRbGI2dGx1dlJJTlNZTVdURWlVQnZXYkdVWmswem1sWlFBdW5Sb3l3dml1Ym9raUJyOTJYZU96bHpvZmpuMzJSWEZMRG5EeFZMakNzVElEZkJDMEIxNjhDUXhnZw?oc=5\" target=\"_blank\">Digital Banking Cyberattacks in Bangladesh | ",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "13a1e4370a19",
+   "source": "Google News: cyberattack customers",
+   "title": "Cyberattack on Sellsy exposes company IBANs and business data stored on the French invoicing platform - KarloBag.eu",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNYTVlWnlnT2pmQ2JqUnlEeVVGMUVHTjhkbWVoeXQ1ZnpUZkxhd0NIT1U0c1NPb0N5Z05NUTVUV2lPYXBROWFNQ1RpeDM4bWplazVWdW9FVFdMMEJFT3dObDZMYzBDM0FteWktR1U5R01SaEp3VlNQYzZrNUc0OERmUmFzMDVuaW1oZWhoSDk0UWJLbGhvOHQ5R3FqTlZHVWJfb3JYTGg0U2FIaWpzY3l0SHF6bkMybTlHaDV5RmNR?oc=5",
+   "published": "Sat, 02 Jan 2027 09:27:20 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMivgFBVV95cUxNYTVlWnlnT2pmQ2JqUnlEeVVGMUVHTjhkbWVoeXQ1ZnpUZkxhd0NIT1U0c1NPb0N5Z05NUTVUV2lPYXBROWFNQ1RpeDM4bWplazVWdW9FVFdMMEJFT3dObDZMYzBDM0FteWktR1U5R01SaEp3VlNQYzZrNUc0OERmUmFzMDVuaW1oZWhoSDk0UWJLbGhvOHQ5R3FqTlZHVWJfb3JYTGg0U2FIaWpzY3l0SHF6bkMybTlHaD",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "0c9ad7b2a4c7",
+   "source": "Google News: cyberattack customers",
+   "title": "TJSB Bank thwarts Cyberattack on Mob Banking System - Indian Cooperative",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOSjRyaGlJUjdPVnI5WmhhR29zdmZIa1h6UGVPRm93UEZFdmZab1JaY0w2REVqMnB5UVJPc2xUYkNTNjUxNkJPTFZLOHhlWDJuemI5ZlBObnpWOHNDVDE4RjVrbVAwZlEzazNVUHZ6WGZBdlFOejJMWEh1RGtLVmNXeWctM1JITkNoak5XQl9aQjgxNHJQc3VpRzE4UVM5TmlGUnBDR0t5ZUppQQ?oc=5",
+   "published": "Sat, 02 Jan 2027 06:50:46 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxOSjRyaGlJUjdPVnI5WmhhR29zdmZIa1h6UGVPRm93UEZFdmZab1JaY0w2REVqMnB5UVJPc2xUYkNTNjUxNkJPTFZLOHhlWDJuemI5ZlBObnpWOHNDVDE4RjVrbVAwZlEzazNVUHZ6WGZBdlFOejJMWEh1RGtLVmNXeWctM1JITkNoak5XQl9aQjgxNHJQc3VpRzE4UVM5TmlGUnBDR0t5ZUppQQ?oc=5\" target=\"_blan",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "57604f3c8e99",
+   "source": "Google News: cyberattack customers",
+   "title": "SBP orders banks to ‘immediately compensate’ customers for cyberattack losses - Investify",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNSTlPMmpWVUdSR29mMkVfZ2p5ZWxIMXVZQjZ1ZzJWdk0yOEJJejdwX1Y2WFZjUWU4TVFrQUcwY2U2WFZidzlQZkdhaFc0QmxpWHVIY0NHdVJxT3NVY2htVlFsOHdHdFN2RHhUeW02UjdFdnZiX0Q5TWp3MmRmY19VaEpYYmFWaWp6eW1UNkZhTVBNNVhMMWdfRUV6cnNQTjF3bkZwcHdqdE5rQnFwNFowMHd3RkJIRlhUNnc?oc=5",
+   "published": "Sat, 02 Jan 2027 10:37:28 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiugFBVV95cUxNSTlPMmpWVUdSR29mMkVfZ2p5ZWxIMXVZQjZ1ZzJWdk0yOEJJejdwX1Y2WFZjUWU4TVFrQUcwY2U2WFZidzlQZkdhaFc0QmxpWHVIY0NHdVJxT3NVY2htVlFsOHdHdFN2RHhUeW02UjdFdnZiX0Q5TWp3MmRmY19VaEpYYmFWaWp6eW1UNkZhTVBNNVhMMWdfRUV6cnNQTjF3bkZwcHdqdE5rQnFwNFowMHd3RkJIRlhUNn",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "063fdb2be816",
+   "source": "Google News: cyberattack customers",
+   "title": "Chemist Warehouse shuts down website after cyberattack - The North West Star",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPdzhZNlJMbXpubGdFb1VqeUMxZTNjSkotREw3WlJDcmhwZF9EU2M2UEFpY092VlU0azBoTFdNaF9IckZBeGhmOUk4MlE1a3ozaE11blFHOUk5WGgwNW9vTU44TDBQbnF2bHBWVTUwckVoTElDSEJacF94RTZPTkdJa2FMcjNMMGFLOFd3U1ZZQUJuTTRXTVVPVVhjYnh5VEpDOUp1TQ?oc=5",
+   "published": "Fri, 01 Jan 2027 07:20:11 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMipAFBVV95cUxPdzhZNlJMbXpubGdFb1VqeUMxZTNjSkotREw3WlJDcmhwZF9EU2M2UEFpY092VlU0azBoTFdNaF9IckZBeGhmOUk4MlE1a3ozaE11blFHOUk5WGgwNW9vTU44TDBQbnF2bHBWVTUwckVoTElDSEJacF94RTZPTkdJa2FMcjNMMGFLOFd3U1ZZQUJuTTRXTVVPVVhjYnh5VEpDOUp1TQ?oc=5\" target=\"_blank\">Chemi",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "1fdc11cedc09",
+   "source": "Google News: cyberattack customers",
+   "title": "Chemist Warehouse shuts down website after cyberattack - Hunter Valley News",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOc01MdHpiZGNPSFVLQnlJMUh2X0VnVmFQSEtrZDl5WF9ocDk2WjBiSkNZeUk4YzNLSHpvMlVLX3l1MDRUVlRVNUhUTDBIbWZ6QjVuMjFkTjFGNHcyYkdKXzFSTHg5b1JYdTJLb2RJMjl6b1IyMjVUX3pwYmZIWDVSZzZFdTI1WjVRbHkxQWhzeGhyY2txaEZtdW96NVNBNXdlSlg0bTdlUS0?oc=5",
+   "published": "Fri, 01 Jan 2027 07:18:19 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMiqAFBVV95cUxOc01MdHpiZGNPSFVLQnlJMUh2X0VnVmFQSEtrZDl5WF9ocDk2WjBiSkNZeUk4YzNLSHpvMlVLX3l1MDRUVlRVNUhUTDBIbWZ6QjVuMjFkTjFGNHcyYkdKXzFSTHg5b1JYdTJLb2RJMjl6b1IyMjVUX3pwYmZIWDVSZzZFdTI1WjVRbHkxQWhzeGhyY2txaEZtdW96NVNBNXdlSlg0bTdlUS0?oc=5\" target=\"_blank\">",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "6cba79719ba6",
+   "source": "Google News: cyberattack customers",
+   "title": "Woolworths Targets January Recovery After Cyberattack - www.suaralandak.co.id",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE4wSXd3QmJNckZYTWJUZWlOSVdkU2duUjZaeVRlMXBOS01NN1dPUWFKOXgwVEVlLW9xcUF3bnJ0YTM0cVJFNUp1UzRyeFpCdHJ1LXpuZldYRzZpclpLUElIeV9IM3hRSHNKRVRXcm95cTM3dGwwQjlqVU4wbW0?oc=5",
+   "published": "Fri, 01 Jan 2027 00:31:30 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMifEFVX3lxTE4wSXd3QmJNckZYTWJUZWlOSVdkU2duUjZaeVRlMXBOS01NN1dPUWFKOXgwVEVlLW9xcUF3bnJ0YTM0cVJFNUp1UzRyeFpCdHJ1LXpuZldYRzZpclpLUElIeV9IM3hRSHNKRVRXcm95cTM3dGwwQjlqVU4wbW0?oc=5\" target=\"_blank\">Woolworths Targets January Recovery After Cyberattack</a>&nb",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": "2026-12-woolworths-everyday-rewards",
+   "first_seen": "2027-01-02",
+   "status": "new"
+  },
+  {
+   "id": "90ecd6d79e71",
+   "source": "Google News: cyberattack customers",
+   "title": "SBP orders banks to compensate cyberattack victims - Daily Times",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNblJUYlNNSy1pRWNyZTFtRGUxaUdwSmVNMVRTVnA2UUdxUFBUTjZkZGF0TkVjTExmN1AxWmpQOXVOaVlrRnN2NnpnWTBaNm1MMl9lc3BKcVdobTZ5eVlJLXBwNEhJbUhHY3ViVXpDZmY3NGhNOFh5N1NCRGJENUtWY1Y2QjA2a1ZyN0d5dTN3?oc=5",
+   "published": "Sat, 02 Jan 2027 11:01:41 GMT",
+   "summary": "<a href=\"https://news.google.com/rss/articles/CBMijgFBVV95cUxNblJUYlNNSy1pRWNyZTFtRGUxaUdwSmVNMVRTVnA2UUdxUFBUTjZkZGF0TkVjTExmN1AxWmpQOXVOaVlrRnN2NnpnWTBaNm1MMl9lc3BKcVdobTZ5eVlJLXBwNEhJbUhHY3ViVXpDZmY3NGhNOFh5N1NCRGJENUtWY1Y2QjA2a1ZyN0d5dTN3?oc=5\" target=\"_blank\">SBP orders banks to compensate cybe",
+   "score": 4,
+   "matched_terms": [
+    "\\bcyber-?attack(s|ed)?\\b"
+   ],
+   "related_incident": null,
+   "first_seen": "2027-01-02",
+   "status": "new"
   }
  ],
- "updated": "2027-01-02T06:39:40.814Z"
+ "updated": "2027-01-02T18:31:25.388Z"
 }
